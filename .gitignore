@@ -1,0 +1,17 @@
+# 本地工作区数据（WorkBuddy 项目日志等）
+.workbuddy/
+
+# 已发布应用的归属标记
+.wbapp_*.genie
+
+# 原始资料抽取的中间文本
+extract/
+
+# 临时文件
+*.tmp
+*.log
+.edge-profile*/
+.tmp-edge*/
+node_modules/
+.DS_Store
+Thumbs.db

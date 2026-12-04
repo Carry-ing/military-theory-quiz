@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<title>军事理论 · 刷题与模考</title>
+<style>
+/* ============ 基础与主题 ============ */
+:root{
+  --bg:#f4f1ea;
+  --card:#fffefb;
+  --ink:#1b2430;
+  --ink-2:#3b4654;
+  --navy:#16324f;
+  --navy-2:#22496e;
+  --red:#b4232a;
+  --red-2:#d24a45;
+  --red-soft:#fbeeec;
+  --green:#1f7a53;
+  --green-soft:#e9f5ee;
+  --gold:#b08a2e;
+  --gold-soft:#fbf4e2;
+  --line:#e4dece;
+  --line-2:#d3cbb8;
+  --muted:#6f7682;
+  --shadow:0 1px 2px rgba(22,50,79,.05),0 10px 30px rgba(22,50,79,.07);
+  --shadow-lg:0 2px 4px rgba(22,50,79,.06),0 24px 60px rgba(22,50,79,.12);
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+  font-size:15px;line-height:1.7;
+  background:
+    radial-gradient(1100px 520px at 8% -8%,#e9eef6 0%,rgba(233,238,246,0) 62%),
+    radial-gradient(900px 480px at 102% 2%,#f8efe1 0%,rgba(248,239,225,0) 58%),
+    var(--bg);
+  min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(22,50,79,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(22,50,79,.035) 1px,transparent 1px);
+  background-size:34px 34px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 78%);
+}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:none;background:none}
+input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+::selection{background:#16324f;color:#fff}
+.app{position:relative;z-index:1}
+
+/* ============ 顶栏 ============ */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px 26px;
+  background:rgba(250,248,243,.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(22,50,79,.1);
+}
+.brand{display:flex;align-items:center;gap:11px;cursor:pointer;min-width:0;flex:0 1 auto;overflow:hidden}
+.mark{
+  width:34px;height:34px;flex:none;border-radius:10px;
+  background:linear-gradient(145deg,var(--navy),#0d1f33);
+  display:grid;place-items:center;color:#e8c977;
+  box-shadow:0 4px 12px rgba(22,50,79,.28);
+}
+.mark svg{width:19px;height:19px}
+.brand-t{font-weight:700;letter-spacing:.04em;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-s{font-size:11px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;line-height:1}
+.top-actions{display:flex;align-items:center;gap:8px;flex:none}
+.tlink{
+  padding:7px 13px;border-radius:9px;font-size:13.5px;color:var(--ink-2);
+  border:1px solid transparent;transition:.18s;white-space:nowrap;
+}
+.tlink:hover{background:#fff;border-color:var(--line);color:var(--navy)}
+.tlink.on{background:#fff;border-color:var(--line-2);color:var(--navy);font-weight:600}
+
+/* ============ 通用容器 ============ */
+.shell{max-width:1120px;margin:0 auto;padding:30px 24px 90px}
+.shell.narrow{max-width:920px}
+.eyebrow{
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  font-weight:600;display:flex;align-items:center;gap:9px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);display:inline-block}
+
+/* ============ 首页 ============ */
+.hero{padding:34px 0 10px;position:relative}
+.hero h1{
+  font-family:"Songti SC","SimSun",serif;
+  font-size:clamp(30px,4.2vw,46px);line-height:1.25;margin:12px 0 10px;
+  letter-spacing:.02em;font-weight:700;color:var(--navy);
+}
+.hero h1 em{font-style:normal;color:var(--red);position:relative}
+.hero h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:4px;height:8px;
+  background:rgba(180,35,42,.12);z-index:-1;border-radius:2px;
+}
+.hero p.lead{max-width:640px;color:var(--ink-2);font-size:15.5px;margin:0}
+.hero-line{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);font-size:12.5px;color:var(--ink-2);
+}
+.chip b{color:var(--navy);font-weight:700}
+.chip.red b{color:var(--red)}
+.chip.gold{border-color:#eadfc3;background:var(--gold-soft);color:#7a5f1d}
+
+.section-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin:46px 0 18px}
+.section-h h2{margin:0;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);font-weight:700}
+.section-h span{font-size:12.5px;color:var(--muted)}
+
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mode{
+  position:relative;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:24px 22px 20px;text-align:left;transition:.24s cubic-bezier(.2,.7,.3,1);
+  box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:248px;
+}
+.mode:hover{transform:translateY(-4px);border-color:#b9c6d6;box-shadow:var(--shadow-lg)}
+.mode::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--navy),#5b7d9e)}
+.mode.m2::before{background:linear-gradient(90deg,var(--red),#d98a63)}
+.mode.m3::before{background:linear-gradient(90deg,var(--gold),#d8bb72)}
+.mode-no{
+  font-family:Georgia,serif;font-size:12px;letter-spacing:.2em;color:var(--muted);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.mode-no .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#f1f4f9;color:var(--navy)}
+.mode.m2 .mode-no .ic{background:#fdf0ee;color:var(--red)}
+.mode.m3 .mode-no .ic{background:var(--gold-soft);color:var(--gold)}
+.mode-no .ic svg{width:18px;height:18px}
+.mode h3{margin:16px 0 7px;font-size:19px;color:var(--navy);letter-spacing:.02em}
+.mode p{margin:0;font-size:13.3px;color:var(--muted);line-height:1.72;flex:1}
+.mode .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.mode .meta span{font-size:11.5px;padding:3px 8px;border-radius:6px;background:#f4f1e9;color:#7c7159;border:1px solid #ece5d6}
+.mode .go{
+  margin-top:14px;display:flex;align-items:center;justify-content:space-between;
+  font-size:12.5px;font-weight:600;color:var(--navy);letter-spacing:.06em;
+}
+.mode .go svg{width:16px;height:16px;transition:.2s}
+.mode:hover .go svg{transform:translateX(4px)}
+.mode.off{opacity:.72}
+.mode.off::before{background:linear-gradient(90deg,#c9c2b2,#ddd7c9)}
+
+.foot-note{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.foot-note b{color:var(--ink-2)}
+
+/* ============ 工具条 / 标签页 ============ */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.bar-l{display:flex;align-items:center;gap:12px;min-width:0}
+.bar-r{display:flex;align-items:center;gap:8px}
+.back{
+  display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);
+  padding:6px 10px 6px 6px;border-radius:8px;transition:.18s;
+}
+.back:hover{background:#fff;color:var(--navy)}
+.back svg{width:15px;height:15px}
+.page-title{font-size:15.5px;font-weight:700;color:var(--navy);letter-spacing:.02em}
+
+.tabs{display:flex;gap:4px;background:#eae4d7;padding:4px;border-radius:11px;overflow:auto;max-width:100%}
+.tab{
+  padding:6px 12px;border-radius:8px;font-size:13px;color:#6d6656;white-space:nowrap;
+  transition:.18s;display:flex;align-items:center;gap:6px;
+}
+.tab:hover{color:var(--navy)}
+.tab.on{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 1px 3px rgba(22,50,79,.12)}
+.tab i{font-style:normal;font-size:11px;color:var(--muted)}
+
+/* ============ 按钮 ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:600;
+  border:1px solid var(--line-2);background:#fff;color:var(--navy);
+  transition:.18s;white-space:nowrap;
+}
+.btn:hover{border-color:#a9b8c9;background:#fbfcfe;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn svg{width:15px;height:15px}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 14px rgba(22,50,79,.22)}
+.btn.primary:hover{background:var(--navy-2);border-color:var(--navy-2)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:#a01d24}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{background:#fff;border-color:var(--line);color:var(--navy)}
+.btn.gold{background:var(--gold-soft);border-color:#e4d3a6;color:#7a5f1d}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn.lg{padding:12px 24px;font-size:14.5px;border-radius:12px}
+
+/* ============ 题目卡片 ============ */
+.qcard{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:26px 30px 22px;box-shadow:var(--shadow);position:relative;
+  transition:border-color .25s;
+}
+.qcard.flash-ok{border-color:#a9d4bd}
+.qcard.flash-bad{border-color:#e8b3af}
+.qhead{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.qmeta{font-size:11.5px;letter-spacing:.1em;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qmeta .dot{width:3px;height:3px;border-radius:50%;background:#c3bba8}
+.tag{font-size:11px;letter-spacing:.06em;padding:2px 8px;border-radius:5px;background:#eef2f8;color:var(--navy);border:1px solid #dfe7f1;font-weight:600}
+.tag.judge{background:#fdf0ee;color:var(--red);border-color:#f3d9d5}
+.tag.material{background:#f5f1e3;color:#82661f;border-color:#eaddb9}
+.tag.discuss{background:#eef5f1;color:var(--green);border-color:#d6e9de}
+.qno{font-family:Georgia,serif;color:var(--navy);font-weight:700}
+.qstem{
+  font-family:"Songti SC","SimSun",serif;
+  font-size:18.5px;line-height:1.95;margin:14px 0 20px;color:#141c26;
+  letter-spacing:.01em;
+}
+.qstem .blank{color:var(--muted)}
+
+.opts{display:grid;gap:10px}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+  padding:13px 16px;border:1px solid var(--line);border-radius:11px;background:#fff;
+  transition:.16s;position:relative;padding-right:52px;
+}
+.opt:hover{border-color:#b6c3d3;background:#fcfdff;transform:translateX(2px)}
+.opt .k{
+  width:26px;height:26px;flex:none;border-radius:8px;background:#f1ede4;
+  display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--navy);
+  transition:.16s;margin-top:1px;
+}
+.opt .t{flex:1;font-size:14.6px;line-height:1.65;color:#26313d}
+.opt.sel{border-color:var(--navy);background:#f3f7fb}
+.opt.sel .k{background:var(--navy);color:#fff}
+.opt.ok{border-color:#7fbf9f;background:var(--green-soft)}
+.opt.ok .k{background:var(--green);color:#fff}
+.opt.bad{border-color:#d98d88;background:var(--red-soft)}
+.opt.bad .k{background:var(--red);color:#fff}
+.opt.lock{cursor:default}
+.opt.lock:hover{transform:none;background:inherit}
+.opt .mark{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;color:#fff;
+}
+.opt .mark.ok{background:var(--green)}
+.opt .mark.bad{background:var(--red)}
+
+/* 判断按钮 */
+.judge-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+.jbtn{
+  padding:22px 18px;border-radius:13px;border:1.5px solid var(--line);background:#fff;
+  display:flex;flex-direction:column;align-items:center;gap:8px;transition:.18s;position:relative;
+}
+.jbtn:hover{border-color:#b6c3d3;transform:translateY(-2px);box-shadow:var(--shadow)}
+.jbtn .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transition:.18s}
+.jbtn .ic svg{width:26px;height:26px}
+.jbtn.yes .ic{background:var(--green-soft);color:var(--green)}
+.jbtn.no .ic{background:var(--red-soft);color:var(--red)}
+.jbtn span{font-size:13.5px;font-weight:600;letter-spacing:.06em;color:var(--ink-2)}
+.jbtn.sel.yes{border-color:var(--green);background:var(--green-soft)}
+.jbtn.sel.no{border-color:var(--red);background:var(--red-soft)}
+.jbtn.sel .ic{transform:scale(1.06)}
+.jbtn.ok{border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 3px rgba(31,122,83,.08)}
+.jbtn.bad{border-color:var(--red);background:var(--red-soft);box-shadow:0 0 0 3px rgba(180,35,42,.08)}
+.jbtn.dim{opacity:.5}
+
+/* 主观题 */
+.subj{margin-top:6px}
+.stem-note{font-size:12.5px;color:var(--muted);margin:-6px 0 12px}
+.ta-wrap{position:relative;margin-bottom:12px}
+.ta-wrap textarea{
+  width:100%;min-height:132px;padding:14px 16px 30px;border:1px solid var(--line);
+  border-radius:11px;background:#fff;line-height:1.8;font-size:14.5px;resize:vertical;
+  outline:none;transition:.18s;
+}
+.ta-wrap textarea:focus{border-color:#8fa6be;box-shadow:0 0 0 3px rgba(22,50,79,.07);background:#fff}
+.ta-wrap textarea::placeholder{color:#b0ac9f}
+.ta-wrap .count{position:absolute;right:12px;bottom:9px;font-size:11px;color:var(--muted);letter-spacing:.04em;pointer-events:none}
+.ask{margin:18px 0 4px;display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:600;color:var(--navy)}
+.ask .n{font-family:Georgia,serif;color:var(--red);flex:none}
+.material-box{
+  border:1px solid #e6dfcd;background:linear-gradient(180deg,#fbf9f3,#fdfcf8);
+  border-radius:11px;padding:16px 18px;margin:6px 0 18px;font-size:13.8px;line-height:1.85;color:#3d4350;
+}
+.material-box p{margin:0 0 8px}
+.material-box p:last-child{margin-bottom:0}
+.material-box b{color:var(--navy);font-weight:700}
+
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+
+/* 答案面板 */
+.ans-panel{
+  margin-top:20px;border-top:1px dashed var(--line-2);padding-top:18px;
+  animation:slideDown .3s ease;
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.ans-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ans-head .lbl{font-size:12px;letter-spacing:.14em;color:var(--gold);font-weight:700;text-transform:uppercase}
+.ans-key{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2)}
+.ans-key b{
+  display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:8px;
+  background:var(--navy);color:#fff;font-size:14px;letter-spacing:.04em;
+}
+.ans-key b.tf-yes{background:var(--green)}
+.ans-key b.tf-no{background:var(--red)}
+.ans-note{font-size:13.4px;color:#4a5360;line-height:1.8;margin-top:8px}
+.ans-note .strong{color:var(--navy);font-weight:600}
+.points{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.points li{
+  display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:9px;
+  background:#faf8f2;border:1px solid #efe9db;font-size:13.5px;line-height:1.78;color:#3c4552;
+  position:relative;
+}
+.points li .idx{
+  flex:none;width:20px;height:20px;border-radius:50%;background:#e9e2d1;color:#7a6a45;
+  display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:3px;
+}
+.points li.hit{background:var(--green-soft);border-color:#cfe7da}
+.points li.hit .idx{background:var(--green);color:#fff}
+.points li.half{background:#fdf8e9;border-color:#ecdfba}
+.points li.half .idx{background:var(--gold);color:#fff}
+.points li .got{flex:none;font-size:11.5px;font-weight:600;color:#8a8477;margin-left:auto;padding-left:8px;white-space:nowrap}
+.points li .txt{flex:1}
+
+.ref-framework{
+  font-size:12.5px;color:#7a6a45;background:var(--gold-soft);border:1px solid #eadfc3;
+  padding:8px 12px;border-radius:8px;margin-bottom:10px;line-height:1.7;
+}
+
+.score-strip{
+  display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:11px;
+  background:#f6f9fc;border:1px solid #e2ebf4;margin-top:16px;flex-wrap:wrap;
+}
+.score-strip .big{font-family:Georgia,serif;font-size:26px;color:var(--navy);font-weight:700;line-height:1}
+.score-strip .big small{font-size:13px;color:var(--muted);font-weight:400}
+.score-strip .hint{font-size:12.5px;color:var(--muted);flex:1;min-width:180px}
+.score-strip.good{background:var(--green-soft);border-color:#cfe7da}
+.score-strip.mid{background:var(--gold-soft);border-color:#ecdfba}
+.score-strip.low{background:var(--red-soft);border-color:#f0d3d0}
+
+/* 特效 */
+.fx-badge{
+  position:absolute;right:10px;top:-11px;padding:3px 8px;border-radius:999px;
+  font-size:11.5px;font-weight:700;color:#fff;pointer-events:none;z-index:3;
+  animation:floatUp .72s cubic-bezier(.2,.7,.3,1) forwards;white-space:nowrap;
+  box-shadow:0 4px 12px rgba(0,0,0,.16);
+}
+.fx-badge.ok{background:var(--green)}
+.fx-badge.bad{background:var(--red)}
+@keyframes floatUp{
+  0%{opacity:0;transform:translateY(8px) scale(.8)}
+  22%{opacity:1;transform:translateY(-4px) scale(1.02)}
+  70%{opacity:1;transform:translateY(-14px) scale(1)}
+  100%{opacity:0;transform:translateY(-26px) scale(1)}
+}
+@keyframes shake{
+  10%,90%{transform:translateX(-1px)}
+  20%,80%{transform:translateX(2px)}
+  30%,50%,70%{transform:translateX(-5px)}
+  40%,60%{transform:translateX(5px)}
+}
+@keyframes popIn{
+  0%{transform:scale(.92)}
+  55%{transform:scale(1.015)}
+  100%{transform:scale(1)}
+}
+.fx-shake{animation:shake .42s ease}
+.fx-pop{animation:popIn .38s ease}
+.qcard.fx-ring-ok::after,.qcard.fx-ring-bad::after{
+  content:"";position:absolute;inset:-1px;border-radius:var(--r);pointer-events:none;
+  animation:ringFade .8s ease forwards;
+}
+.qcard.fx-ring-ok::after{box-shadow:inset 0 0 0 2px rgba(31,122,83,.5)}
+.qcard.fx-ring-bad::after{box-shadow:inset 0 0 0 2px rgba(180,35,42,.45)}
+@keyframes ringFade{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+
+/* ============ 练习页脚 ============ */
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.pfoot .mid{display:flex;gap:8px;align-items:center}
+.pbar{height:3px;background:#e6dfd0;border-radius:3px;overflow:hidden;margin-bottom:16px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),#6d8fae);transition:width .3s}
+.pstat{font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.pstat b{color:var(--navy)}
+.kbd{font-size:11px;color:var(--muted);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;background:#fff;font-family:ui-monospace,monospace}
+
+/* 答题卡 */
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px}
+.pal{
+  aspect-ratio:1;border-radius:7px;border:1px solid var(--line);background:#fff;
+  font-size:11.5px;color:var(--ink-2);display:grid;place-items:center;transition:.15s;
+  font-family:ui-monospace,monospace;padding:0;
+}
+.pal:hover{border-color:var(--navy);color:var(--navy)}
+.pal.done{background:var(--navy);border-color:var(--navy);color:#fff}
+.pal.right{background:var(--green);border-color:var(--green);color:#fff}
+.pal.wrong{background:var(--red);border-color:var(--red);color:#fff}
+.pal.cur{box-shadow:0 0 0 2px rgba(22,50,79,.28)}
+
+/* ============ 考试 ============ */
+.exam-shell{max-width:1180px;margin:0 auto;padding:22px 24px 90px}
+.exam-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+  padding:8px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap;
+}
+.exam-head h1{font-family:"Songti SC","SimSun",serif;font-size:26px;margin:6px 0 4px;color:var(--navy);letter-spacing:.02em}
+.exam-head p{margin:0;font-size:12.5px;color:var(--muted)}
+.exam-timer{display:flex;align-items:center;gap:12px}
+.clock{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:22px;color:var(--navy);
+  letter-spacing:.04em;background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:9px;
+}
+.clock.warn{color:var(--red);border-color:#e6bdb9;background:var(--red-soft)}
+.exam-wrap{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:22px;align-items:start}
+.paper{min-width:0}
+.paper-sec{margin-bottom:26px}
+.sec-h{
+  display:flex;align-items:baseline;gap:10px;padding:10px 16px;margin-bottom:14px;
+  background:linear-gradient(90deg,#16324f,#2b4d70);color:#fff;border-radius:9px;
+}
+.sec-h b{font-size:14.5px;letter-spacing:.1em;font-weight:700}
+.sec-h span{font-size:12px;color:rgba(255,255,255,.72);margin-left:auto}
+.paper .qcard{margin-bottom:14px;padding:22px 24px 18px;box-shadow:none}
+.paper .qstem{font-size:17.5px;margin:10px 0 16px}
+.paper .opt .t{font-size:14.2px}
+
+.side{position:sticky;top:76px;display:grid;gap:12px}
+.side-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:var(--shadow)}
+.side-h{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--navy);margin-bottom:12px}
+.side-h span{font-weight:400;color:var(--muted);letter-spacing:0}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 14px;font-size:11px;color:var(--muted)}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:4px;border:1px solid var(--line)}
+.legend .l1 i{background:#fff}
+.legend .l2 i{background:var(--navy);border-color:var(--navy)}
+.legend .l3 i{background:var(--red);border-color:var(--red)}
+.side .btn{width:100%}
+.side-tip{font-size:11.5px;color:var(--muted);line-height:1.7;padding:0 2px}
+
+.exam-actions{display:flex;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+
+/* ============ 成绩页 ============ */
+.result-hero{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:32px;box-shadow:var(--shadow);display:flex;gap:34px;align-items:center;flex-wrap:wrap;
+}
+.ring{position:relative;width:172px;height:172px;flex:none}
+.ring svg{transform:rotate(-90deg);display:block}
+.ring .track{stroke:#ece6d8}
+.ring .val{stroke:var(--navy);transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.3,1);stroke-linecap:round}
+.ring .core{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .core .num{font-family:Georgia,serif;font-size:46px;font-weight:700;color:var(--navy);line-height:1}
+.ring .core .num small{font-size:14px;color:var(--muted);font-weight:400}
+.ring .core .cap{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-top:6px}
+.result-main{flex:1;min-width:240px}
+.result-main .grade{font-size:26px;color:var(--navy);margin:0 0 6px;font-family:"Songti SC","SimSun",serif}
+.result-main .grade em{font-style:normal;color:var(--red)}
+.result-main p{margin:0;color:var(--muted);font-size:13.5px}
+.result-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.rstat{background:#faf8f2;border:1px solid #eee7d8;border-radius:11px;padding:12px 14px}
+.rstat b{display:block;font-family:Georgia,serif;font-size:22px;color:var(--navy);line-height:1.2}
+.rstat span{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.table-wrap{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+table.bt{width:100%;border-collapse:collapse;font-size:13.5px}
+table.bt th,table.bt td{padding:13px 16px;text-align:left;border-bottom:1px solid #f0ebdf}
+table.bt th{background:#f7f4ec;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#7a7365;font-weight:700}
+table.bt td b{color:var(--navy);font-size:15px}
+table.bt tr:last-child td{border-bottom:none}
+table.bt td.num,table.bt th.num{text-align:right;font-family:ui-monospace,monospace}
+.bar-mini{height:5px;background:#eee9dc;border-radius:3px;overflow:hidden;width:90px;display:inline-block;vertical-align:middle}
+.bar-mini i{display:block;height:100%;background:var(--navy);border-radius:3px}
+
+/* ============ 错题回顾 ============ */
+.review-banner{
+  display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:11px;
+  background:var(--red-soft);border:1px solid #f0d3d0;margin-bottom:20px;flex-wrap:wrap;
+}
+.review-banner .ico{width:32px;height:32px;border-radius:9px;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.review-banner .ico svg{width:17px;height:17px}
+.review-banner b{font-size:14px;color:#8c1b21}
+.review-banner span{font-size:12.5px;color:#9c5a56;margin-left:auto}
+.sol{margin-top:14px;padding:14px 16px;border-radius:10px;background:#faf8f2;border:1px solid #eee7d8}
+.sol-h{font-size:11.5px;letter-spacing:.14em;color:var(--gold);font-weight:700;margin-bottom:8px}
+.sol p{margin:0 0 6px;font-size:13.4px;line-height:1.8;color:#3c4552}
+.sol p:last-child{margin:0}
+.sol .mine{color:var(--red)}
+.sol .right{color:var(--green)}
+.answer-quote{
+  font-size:13.5px;line-height:1.85;color:#3c4552;white-space:pre-wrap;
+  background:#fff;border:1px dashed var(--line-2);border-radius:9px;padding:12px 14px;margin:6px 0 10px;
+}
+.answer-quote.empty{color:#b0ac9f;font-style:italic}
+.score-pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#eef2f8;color:var(--navy)}
+.score-pill.low{background:var(--red-soft);color:var(--red)}
+.score-pill.mid{background:var(--gold-soft);color:#7a5f1d}
+.score-pill.good{background:var(--green-soft);color:var(--green)}
+
+/* ============ 空状态 ============ */
+.empty{
+  background:var(--card);border:1px dashed var(--line-2);border-radius:16px;
+  padding:56px 30px;text-align:center;box-shadow:var(--shadow);
+}
+.empty .ic{width:56px;height:56px;border-radius:16px;background:#f4f1e8;color:var(--gold);display:grid;place-items:center;margin:0 auto 16px}
+.empty .ic svg{width:26px;height:26px}
+.empty h3{margin:0 0 8px;font-size:19px;color:var(--navy)}
+.empty p{margin:0 auto;max-width:420px;font-size:13.5px;color:var(--muted)}
+.empty .actions{justify-content:center;margin-top:20px}
+
+/* ============ 弹窗 ============ */
+.overlay{
+  position:fixed;inset:0;z-index:80;background:rgba(16,25,36,.42);
+  backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px;
+  animation:fadeIn .18s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--card);border-radius:16px;max-width:460px;width:100%;
+  padding:26px 26px 20px;box-shadow:0 30px 80px rgba(0,0,0,.3);
+  animation:modalIn .22s cubic-bezier(.2,.8,.3,1);border:1px solid rgba(255,255,255,.6);
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal h3{margin:0 0 8px;font-size:18px;color:var(--navy)}
+.modal p{margin:0 0 6px;font-size:13.5px;color:var(--ink-2);line-height:1.8}
+.modal .m-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.modal .m-list{background:#faf8f2;border:1px solid #eee7d8;border-radius:9px;padding:10px 14px;margin:12px 0;font-size:13px}
+.modal .m-list div{display:flex;justify-content:space-between;padding:3px 0;color:var(--muted)}
+.modal .m-list div b{color:var(--navy)}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{
+  background:rgba(22,50,79,.94);color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);animation:toastIn .25s ease;
+}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* 加载 */
+.loading{display:grid;place-items:center;height:60vh;color:var(--muted);font-size:13px}
+
+/* ============ 响应式 ============ */
+@media (max-width:980px){
+  .modes{grid-template-columns:1fr;gap:12px}
+  .mode{min-height:auto;padding:20px}
+  .exam-wrap{grid-template-columns:1fr}
+  .side{position:static;grid-row:1}
+  .side-card{padding:12px}
+  .palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr))}
+  .side .palette{max-height:132px;overflow:auto}
+  .result-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .shell,.exam-shell{padding:18px 14px 70px}
+  .topbar{padding:10px 14px;gap:8px}
+  .brand-t{font-size:13.5px}
+  .tlink{padding:6px 8px;font-size:12.5px}
+  .tab{padding:6px 9px;font-size:12.5px;gap:4px}
+  .section-h span{font-size:11.5px;line-height:1.6}
+  .pfoot + .foot-note{display:none}
+  .brand-s{display:none}
+  .qcard{padding:20px 16px 16px;border-radius:13px}
+  .qstem{font-size:16.5px;line-height:1.85}
+  .paper .qcard{padding:18px 15px 14px}
+  .judge-wrap{grid-template-columns:1fr 1fr;gap:10px}
+  .jbtn{padding:16px 10px}
+  .result-hero{padding:22px;gap:20px;justify-content:center;text-align:center}
+  .result-main{text-align:center}
+  .ring{width:150px;height:150px}
+  .exam-head h1{font-size:21px}
+  .clock{font-size:18px}
+}
+@media print{
+  .topbar,.side,.exam-actions,.pfoot{display:none!important}
+}
+
+/* 禁用态保持原样 */
+button:disabled{opacity:1;cursor:default}
+.opt:disabled,.jbtn:disabled{cursor:default}
+.jbtn.lock{pointer-events:none}
+.jbtn.lock:hover{transform:none;box-shadow:none}
+
+/* 答题结果浮标 */
+.fx-chip{
+  position:absolute;right:18px;top:-26px;z-index:5;
+  padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;
+  background:var(--green);box-shadow:0 6px 18px rgba(31,122,83,.28);
+  white-space:nowrap;pointer-events:none;
+  animation:chipFloat .9s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.fx-chip.bad{background:var(--red);box-shadow:0 6px 18px rgba(180,35,42,.26)}
+@keyframes chipFloat{
+  0%{opacity:0;transform:translateY(8px) scale(.85)}
+  18%{opacity:1;transform:translateY(0) scale(1.02)}
+  30%{transform:translateY(0) scale(1)}
+  72%{opacity:1;transform:translateY(-3px)}
+  100%{opacity:0;transform:translateY(-10px)}
+}
+
+/* 判断题选中后的图标配色 */
+.jbtn.ok .ic{background:var(--green);color:#fff}
+.jbtn.bad .ic{background:var(--red);color:#fff}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand" data-act="home">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l2.95 6.2 6.75.92-4.95 4.72 1.23 6.66L12 17.72 6.02 20.9l1.23-6.66L2.3 9.52l6.75-.92z"/></svg>
+      </div>
+      <div>
+        <div class="brand-t">军事理论 · 刷题系统</div>
+        <div class="brand-s">Military Theory Trainer</div>
+      </div>
+    </div>
+    <div class="top-actions" id="topActions"></div>
+  </header>
+  <main id="view"></main>
+</div>
+<div id="modal-root"></div>
+<div id="toast"></div>
+<script>
+window.__QUESTIONS__ = {"choice":[{"id":"C1","no":1,"chapter":"第一章　中国国防","stem":"国防的主体是（　　）。","options":[{"k":"A","t":"政府"},{"k":"B","t":"国家"},{"k":"C","t":"公民"},{"k":"D","t":"军队"}],"answer":"B","explain":""},{"id":"C2","no":2,"chapter":"第一章　中国国防","stem":"国防是随着（　　）而产生的。","options":[{"k":"A","t":"阶级"},{"k":"B","t":"军队"},{"k":"C","t":"国家"},{"k":"D","t":"法规制度"}],"answer":"C","explain":""},{"id":"C3","no":3,"chapter":"第一章　中国国防","stem":"国防目的中居第一位的是（　　）。","options":[{"k":"A","t":"主权"},{"k":"B","t":"领土"},{"k":"C","t":"统一"},{"k":"D","t":"安全"}],"answer":"A","explain":""},{"id":"C4","no":4,"chapter":"第一章　中国国防","stem":"国防的重要任务是（　　）。","options":[{"k":"A","t":"主权"},{"k":"B","t":"领土"},{"k":"C","t":"统一"},{"k":"D","t":"安全"}],"answer":"C","explain":""},{"id":"C5","no":5,"chapter":"第一章　中国国防","stem":"国家行使主权的对象是（　　）。","options":[{"k":"A","t":"主权"},{"k":"B","t":"领土"},{"k":"C","t":"统一"},{"k":"D","t":"安全"}],"answer":"B","explain":""},{"id":"C6","no":6,"chapter":"第一章　中国国防","stem":"中国古代国防是从（　　）时代开始的。","options":[{"k":"A","t":"夏朝"},{"k":"B","t":"黄帝"},{"k":"C","t":"周朝"},{"k":"D","t":"清朝"}],"answer":"A","explain":""},{"id":"C7","no":7,"chapter":"第一章　中国国防","stem":"中国古代国防延续时间较长，约有（　　）年。","options":[{"k":"A","t":"1000"},{"k":"B","t":"2000"},{"k":"C","t":"3000"},{"k":"D","t":"4000"}],"answer":"C","explain":""},{"id":"C8","no":8,"chapter":"第一章　中国国防","stem":"中国古代（　　）时期国家有了统一的军队。","options":[{"k":"A","t":"夏朝"},{"k":"B","t":"商朝"},{"k":"C","t":"春秋战国"},{"k":"D","t":"秦朝"}],"answer":"D","explain":""},{"id":"C9","no":9,"chapter":"第一章　中国国防","stem":"边防和海防是国防的（　　）。","options":[{"k":"A","t":"首要条件"},{"k":"B","t":"重要环节"},{"k":"C","t":"前提条件"},{"k":"D","t":"重要内容"}],"answer":"D","explain":""},{"id":"C10","no":10,"chapter":"第一章　中国国防","stem":"中国古代海军（水师）建设是从（　　）开始的。","options":[{"k":"A","t":"宋朝"},{"k":"B","t":"元朝"},{"k":"C","t":"明朝"},{"k":"D","t":"清朝"}],"answer":"C","explain":""},{"id":"C11","no":11,"chapter":"第一章　中国国防","stem":"明朝年间平定倭寇的将领是（　　）。","options":[{"k":"A","t":"郑成功"},{"k":"B","t":"朱元璋"},{"k":"C","t":"郑和"},{"k":"D","t":"戚继光"}],"answer":"D","explain":""},{"id":"C12","no":12,"chapter":"第一章　中国国防","stem":"中国近代国防的时间跨度是（　　）。","options":[{"k":"A","t":"1830—1949 年"},{"k":"B","t":"1840—1949 年"},{"k":"C","t":"1850—1949 年"},{"k":"D","t":"1860—1949 年"}],"answer":"B","explain":""},{"id":"C13","no":13,"chapter":"第一章　中国国防","stem":"根据国家法律规定，在军队中服役或在军队之外承担有关军事方面责任的是公民的（　　）。","options":[{"k":"A","t":"保密义务"},{"k":"B","t":"维护国家安全义务"},{"k":"C","t":"接受国防教育义务"},{"k":"D","t":"兵役义务"}],"answer":"D","explain":""},{"id":"C14","no":14,"chapter":"第一章　中国国防","stem":"（　　）是国防的物质屏障。","options":[{"k":"A","t":"经济"},{"k":"B","t":"科技"},{"k":"C","t":"领土"},{"k":"D","t":"国防设施"}],"answer":"D","explain":""},{"id":"C15","no":15,"chapter":"第一章　中国国防","stem":"在平时，（　　）具有制约敌对力量的威慑作用。","options":[{"k":"A","t":"强硬外交"},{"k":"B","t":"核武器"},{"k":"C","t":"国防设施"},{"k":"D","t":"综合国力"}],"answer":"C","explain":""},{"id":"C16","no":16,"chapter":"第一章　中国国防","stem":"（　　）是建设和巩固国防的基础，是增强民族凝聚力、提高全民素质的重要途径。","options":[{"k":"A","t":"政治教育"},{"k":"B","t":"人生观教育"},{"k":"C","t":"健康教育"},{"k":"D","t":"国防教育"}],"answer":"D","explain":""},{"id":"C17","no":17,"chapter":"第一章　中国国防","stem":"九届全国人大常委会决定，将每年九月的第三个星期（　　）定为\"全民国防教育日\"。","options":[{"k":"A","t":"一"},{"k":"B","t":"三"},{"k":"C","t":"六"},{"k":"D","t":"日"}],"answer":"C","explain":""},{"id":"C18","no":18,"chapter":"第一章　中国国防","stem":"中央军委实行（　　）负责制。","options":[{"k":"A","t":"国家主席"},{"k":"B","t":"人民代表大会"},{"k":"C","t":"军委主席"},{"k":"D","t":"国务院总理"}],"answer":"C","explain":""},{"id":"C19","no":19,"chapter":"第一章　中国国防","stem":"中国奉行的是（　　）国防政策。","options":[{"k":"A","t":"扩张型"},{"k":"B","t":"防御型"},{"k":"C","t":"自卫型"},{"k":"D","t":"中立型"}],"answer":"B","explain":""},{"id":"C20","no":20,"chapter":"第一章　中国国防","stem":"中国人民解放军的宗旨是（　　）。","options":[{"k":"A","t":"保卫祖国"},{"k":"B","t":"统一祖国"},{"k":"C","t":"全心全意为人民服务"},{"k":"D","t":"巩固国防"}],"answer":"C","explain":""},{"id":"C21","no":21,"chapter":"第一章　中国国防","stem":"中国人民解放军是中华人民共和国武装力量的（　　）。","options":[{"k":"A","t":"一部分"},{"k":"B","t":"主体"},{"k":"C","t":"基本部队"},{"k":"D","t":"主要力量"}],"answer":"B","explain":""},{"id":"C22","no":22,"chapter":"第一章　中国国防","stem":"国家将军队及其他武装力量由平时体制转为战时体制所采取的措施叫（　　）。","options":[{"k":"A","t":"人民武装动员"},{"k":"B","t":"国民经济动员"},{"k":"C","t":"人民防空动员"},{"k":"D","t":"交通战备动员"}],"answer":"A","explain":""},{"id":"C23","no":23,"chapter":"第一章　中国国防","stem":"国民经济动员是战争动员的（　　）。","options":[{"k":"A","t":"前提"},{"k":"B","t":"基础"},{"k":"C","t":"保证"},{"k":"D","t":"条件"}],"answer":"B","explain":""},{"id":"C24","no":24,"chapter":"第一章　中国国防","stem":"人民武装动员是战争动员的（　　）。","options":[{"k":"A","t":"前提"},{"k":"B","t":"基础"},{"k":"C","t":"核心"},{"k":"D","t":"保证"}],"answer":"C","explain":""},{"id":"C25","no":25,"chapter":"第一章　中国国防","stem":"我国近代的第一个不平等条约是（　　）。","options":[{"k":"A","t":"《北京条约》"},{"k":"B","t":"《南京条约》"},{"k":"C","t":"《瑷珲条约》"},{"k":"D","t":"《伊犁条约》"}],"answer":"B","explain":""},{"id":"C26","no":26,"chapter":"第二章　军事思想","stem":"人们对战争、军队和国防基本问题的理性认识就是（　　）。","options":[{"k":"A","t":"军事思想"},{"k":"B","t":"军事问题"},{"k":"C","t":"军事理论"},{"k":"D","t":"军事实践"}],"answer":"A","explain":""},{"id":"C27","no":27,"chapter":"第二章　军事思想","stem":"人类的军事思想是在激烈的竞争中相互借鉴的，这是指军事思想的（　　）。","options":[{"k":"A","t":"深刻的实践性"},{"k":"B","t":"强烈的时代性"},{"k":"C","t":"鲜明的阶级性"},{"k":"D","t":"客观的继承性"}],"answer":"D","explain":""},{"id":"C28","no":28,"chapter":"第二章　军事思想","stem":"中国古代军事思想中最杰出的代表著作是（　　）。","options":[{"k":"A","t":"《吴子》"},{"k":"B","t":"《孙子兵法》"},{"k":"C","t":"《司马法》"},{"k":"D","t":"《尉缭子》"}],"answer":"B","explain":""},{"id":"C29","no":29,"chapter":"第二章　军事思想","stem":"中国古代军事思想的成熟阶段是指（　　）。","options":[{"k":"A","t":"夏商周时期"},{"k":"B","t":"春秋战国时期"},{"k":"C","t":"秦至五代时期"},{"k":"D","t":"宋元明清时期"}],"answer":"B","explain":""},{"id":"C30","no":30,"chapter":"第二章　军事思想","stem":"我国第一部专讲战略的兵书是（　　）。","options":[{"k":"A","t":"《六韬》"},{"k":"B","t":"《吴子》"},{"k":"C","t":"《三略》"},{"k":"D","t":"《李卫公问对》"}],"answer":"C","explain":""},{"id":"C31","no":31,"chapter":"第二章　军事思想","stem":"孙子军事思想的核心是（　　）。","options":[{"k":"A","t":"重战慎战思想"},{"k":"B","t":"以\"五事七计\"为中心的思想"},{"k":"C","t":"\"不战而屈人之兵\"思想"},{"k":"D","t":"\"胜兵先胜\"思想"}],"answer":"B","explain":""},{"id":"C32","no":32,"chapter":"第二章　军事思想","stem":"孙子治军思想的核心是（　　）。","options":[{"k":"A","t":"\"胜兵先胜\""},{"k":"B","t":"\"不战而屈人之兵\""},{"k":"C","t":"\"致人而不致于人\""},{"k":"D","t":"\"令之以文，齐之以武\""}],"answer":"D","explain":""},{"id":"C33","no":33,"chapter":"第二章　军事思想","stem":"第一个为《孙子兵法》作系统诠注、为后人研究该兵书打开方便之门的军事家是（　　）。","options":[{"k":"A","t":"吴起"},{"k":"B","t":"曹操"},{"k":"C","t":"姜尚"},{"k":"D","t":"茅元仪"}],"answer":"B","explain":""},{"id":"C34","no":34,"chapter":"第二章　军事思想","stem":"我国国防和军队建设的根本指导思想是（　　）。","options":[{"k":"A","t":"我国古代军事思想"},{"k":"B","t":"孙子军事思想"},{"k":"C","t":"毛泽东军事思想"},{"k":"D","t":"邓小平新时期军队建设思想"}],"answer":"C","explain":""},{"id":"C35","no":35,"chapter":"第二章　军事思想","stem":"我党独立领导革命战争和创建人民军队的开始是（　　）。","options":[{"k":"A","t":"南昌起义"},{"k":"B","t":"八七会议"},{"k":"C","t":"秋收起义"},{"k":"D","t":"广州起义"}],"answer":"A","explain":""},{"id":"C36","no":36,"chapter":"第二章　军事思想","stem":"毛泽东军事思想形成于（　　）。","options":[{"k":"A","t":"土地革命战争的前中期"},{"k":"B","t":"土地革命战争的末期和抗日战争时期"},{"k":"C","t":"解放战争时期"},{"k":"D","t":"新中国建立初期"}],"answer":"B","explain":""},{"id":"C37","no":37,"chapter":"第二章　军事思想","stem":"毛泽东指出，人民战争的两个基本特点是（　　）。","options":[{"k":"A","t":"战争的决定因素是人和物"},{"k":"B","t":"工农武装割据和土地革命"},{"k":"C","t":"武装斗争和其他各种形式的斗争"},{"k":"D","t":"战争的正义性和广泛的群众性"}],"answer":"D","explain":""},{"id":"C38","no":38,"chapter":"第二章　军事思想","stem":"\"我们的战略是'以一当十'，我们的战术是'以十当一'\"，体现了毛泽东（　　）。","options":[{"k":"A","t":"战略上藐视敌人、战术上重视敌人的方针"},{"k":"B","t":"积极防御的战略思想"},{"k":"C","t":"集中优势兵力打歼灭战的方法"},{"k":"D","t":"战略进攻和战略决战的思想"}],"answer":"A","explain":""},{"id":"C39","no":39,"chapter":"第二章　军事思想","stem":"我军十大军事原则的核心，也是我军的优良传统，是（　　）。","options":[{"k":"A","t":"战略进攻"},{"k":"B","t":"战略防御"},{"k":"C","t":"集中优势兵力，各个歼灭敌人"},{"k":"D","t":"游击战结合运动战"}],"answer":"C","explain":""},{"id":"C40","no":40,"chapter":"第二章　军事思想","stem":"邓小平军队和国防建设指导思想实行战略转变的实质是（　　）。","options":[{"k":"A","t":"从立足于早打、大打、打核战争的临战准备状态，转到和平时期建设的轨道"},{"k":"B","t":"从革命与战争转到和平与发展"},{"k":"C","t":"从积极防御转到积极进攻"},{"k":"D","t":"从人海战术转到精兵之路"}],"answer":"A","explain":""},{"id":"C41","no":41,"chapter":"第二章　军事思想","stem":"新时期走中国特色的精兵之路，其关键是（　　）。","options":[{"k":"A","t":"实施科技强军战略"},{"k":"B","t":"培养和造就一大批高素质的新型军事人才"},{"k":"C","t":"由数量规模型向质量效能型转变"},{"k":"D","t":"由人力密集型向科技密集型转变"}],"answer":"B","explain":""},{"id":"C42","no":42,"chapter":"第二章　军事思想","stem":"新时期走中国特色的精兵之路，其重心是（　　）。","options":[{"k":"A","t":"实施科技强军战略"},{"k":"B","t":"培养和造就一大批高素质的新型军事人才"},{"k":"C","t":"由数量规模型向质量效能型转变"},{"k":"D","t":"由人力密集型向科技密集型转变"}],"answer":"A","explain":""},{"id":"C43","no":43,"chapter":"第二章　军事思想","stem":"中国古代军事思想成熟的标志是（　　）。","options":[{"k":"A","t":"《武经七书》的问世"},{"k":"B","t":"《孙子兵法》的诞生"},{"k":"C","t":"《吴子》的出现"},{"k":"D","t":"《孙膑兵法》的诞生"}],"answer":"B","explain":""},{"id":"C44","no":44,"chapter":"第二章　军事思想","stem":"《孙子兵法》中提出的著名军事观点是（　　）。","options":[{"k":"A","t":"知己知彼，百战百胜"},{"k":"B","t":"知己知彼，百战不败"},{"k":"C","t":"知己知彼，百战不殆"},{"k":"D","t":"知人知彼，百战不殆"}],"answer":"C","explain":""},{"id":"C45","no":45,"chapter":"第二章　军事思想","stem":"（　　）的原则，是人民军队的军魂。","options":[{"k":"A","t":"为人民服务"},{"k":"B","t":"党指挥枪"},{"k":"C","t":"实事求是"},{"k":"D","t":"一切从实际出发"}],"answer":"B","explain":""},{"id":"C46","no":46,"chapter":"第二章　军事思想","stem":"构成战斗力的两个基本要素是（　　）。","options":[{"k":"A","t":"物质和精神"},{"k":"B","t":"人和武器"},{"k":"C","t":"谋略和勇气"},{"k":"D","t":"胆略和谋略"}],"answer":"B","explain":""},{"id":"C47","no":47,"chapter":"第二章　军事思想","stem":"\"海权论\"理论的提出者是（　　）。","options":[{"k":"A","t":"美国人马汉"},{"k":"B","t":"美国人尼米兹"},{"k":"C","t":"德国人邓尼茨"},{"k":"D","t":"美国人麦克阿瑟"}],"answer":"A","explain":""},{"id":"C48","no":48,"chapter":"第二章　军事思想","stem":"世界空军先期理论家（　　）将军最早系统地阐述了\"制空权\"。","options":[{"k":"A","t":"德国人邓尼茨"},{"k":"B","t":"美国人麦克阿瑟"},{"k":"C","t":"意大利人杜黑"},{"k":"D","t":"苏联人马柳科夫"}],"answer":"C","explain":""},{"id":"C49","no":49,"chapter":"第二章　军事思想","stem":"被称为西方军事思想\"兵经\"、与《孙子兵法》并称\"兵学双璧\"的是（　　）。","options":[{"k":"A","t":"《战争论》"},{"k":"B","t":"《战争艺术概论》"},{"k":"C","t":"《大战学理》"},{"k":"D","t":"《军事史》"}],"answer":"A","explain":""},{"id":"C50","no":50,"chapter":"第二章　军事思想","stem":"\"无武力国家，必至于灭亡\"这句军事名言出自（　　）。","options":[{"k":"A","t":"毛泽东"},{"k":"B","t":"孙中山"},{"k":"C","t":"李延寿"},{"k":"D","t":"林则徐"}],"answer":"B","explain":""},{"id":"C51","no":51,"chapter":"第三章　战略环境","stem":"当今时代的主题是（　　）。","options":[{"k":"A","t":"战争与灾难"},{"k":"B","t":"和平与发展"},{"k":"C","t":"和平与反恐"},{"k":"D","t":"战争与紧张"}],"answer":"B","explain":""},{"id":"C52","no":52,"chapter":"第三章　战略环境","stem":"当今国际战略格局是（　　）。","options":[{"k":"A","t":"单极格局"},{"k":"B","t":"两极格局"},{"k":"C","t":"多极格局"},{"k":"D","t":"一超多强"}],"answer":"D","explain":""},{"id":"C53","no":53,"chapter":"第三章　战略环境","stem":"一般认为，未来的国际战略格局将会是（　　）。","options":[{"k":"A","t":"单极格局"},{"k":"B","t":"两极格局"},{"k":"C","t":"多极格局"},{"k":"D","t":"一超多强"}],"answer":"C","explain":""},{"id":"C54","no":54,"chapter":"第三章　战略环境","stem":"目前我国边界地区存在划界争端，主要在（　　）。","options":[{"k":"A","t":"中俄边界"},{"k":"B","t":"中印边界"},{"k":"C","t":"中越边界"},{"k":"D","t":"中朝边界"}],"answer":"B","explain":""},{"id":"C55","no":55,"chapter":"第三章　战略环境","stem":"我国领海（海洋国土）面积达（　　）。","options":[{"k":"A","t":"960 万平方千米"},{"k":"B","t":"300 万平方千米"},{"k":"C","t":"400 万平方千米"},{"k":"D","t":"200 万平方千米"}],"answer":"B","explain":""},{"id":"C56","no":56,"chapter":"第三章　战略环境","stem":"与我国接壤的国家有（　　）个。","options":[{"k":"A","t":"13"},{"k":"B","t":"8"},{"k":"C","t":"10"},{"k":"D","t":"14"}],"answer":"D","explain":""},{"id":"C57","no":57,"chapter":"第三章　战略环境","stem":"《联合国海洋法公约》约定，主权国家（　　）海里内的海域为其专属经济区。","options":[{"k":"A","t":"100"},{"k":"B","t":"200"},{"k":"C","t":"300"},{"k":"D","t":"400"}],"answer":"B","explain":""},{"id":"C58","no":58,"chapter":"第三章　战略环境","stem":"战略方针是（　　），是指导军事行动的纲领和制订战略计划的基本依据。","options":[{"k":"A","t":"指导战役的方法"},{"k":"B","t":"指导局部战争的方针"},{"k":"C","t":"指导战争全局的方针"},{"k":"D","t":"指导局部作战的方法"}],"answer":"C","explain":""},{"id":"C59","no":59,"chapter":"第三章　战略环境","stem":"在军事领域里，层次最高、指挥范围最广，是各项工作的\"龙头\"和总纲、各种活动的依据的是（　　）。","options":[{"k":"A","t":"战术"},{"k":"B","t":"战略"},{"k":"C","t":"方针"},{"k":"D","t":"政策"}],"answer":"B","explain":""},{"id":"C60","no":60,"chapter":"第三章　战略环境","stem":"我国陆地边界长度是（　　）。","options":[{"k":"A","t":"3 万千米"},{"k":"B","t":"2.2 万千米"},{"k":"C","t":"5 万千米"},{"k":"D","t":"3.4 万千米"}],"answer":"B","explain":""},{"id":"C61","no":61,"chapter":"第三章　战略环境","stem":"我国新的国家安全观是（　　）。","options":[{"k":"A","t":"互信、互利、平等、合作"},{"k":"B","t":"互重、平等、合作"},{"k":"C","t":"对外防御体制"},{"k":"D","t":"构建和谐社会和世界"}],"answer":"A","explain":""},{"id":"C62","no":62,"chapter":"第三章　战略环境","stem":"TMD 是（　　）的缩写。","options":[{"k":"A","t":"国家导弹防御系统"},{"k":"B","t":"战区导弹防御系统"},{"k":"C","t":"全球定位系统"},{"k":"D","t":"安全防卫系统"}],"answer":"B","explain":""},{"id":"C63","no":63,"chapter":"第三章　战略环境","stem":"（　　）关系中华民族的生存与发展，是中国当前面临的最迫切、最复杂的安全问题。","options":[{"k":"A","t":"南海诸岛争议问题"},{"k":"B","t":"钓鱼岛问题"},{"k":"C","t":"台湾问题"},{"k":"D","t":"\"藏独\"问题"}],"answer":"C","explain":""},{"id":"C64","no":64,"chapter":"第三章　战略环境","stem":"美国的安全战略是追求绝对安全的（　　）战略。","options":[{"k":"A","t":"\"先发制人\""},{"k":"B","t":"\"专守防卫\""},{"k":"C","t":"\"主动防卫\""},{"k":"D","t":"\"基于威胁\""}],"answer":"A","explain":""},{"id":"C65","no":65,"chapter":"第三章　战略环境","stem":"新世纪新阶段中国奉行的军事战略方针是（　　）。","options":[{"k":"A","t":"被动防御"},{"k":"B","t":"主动出击"},{"k":"C","t":"积极防御"},{"k":"D","t":"军事扩张"}],"answer":"C","explain":""},{"id":"C66","no":66,"chapter":"第三章　战略环境","stem":"我国在南沙海域主权现状严峻，呈现出（　　）控制的局面。","options":[{"k":"A","t":"八国"},{"k":"B","t":"六国七方"},{"k":"C","t":"五国"},{"k":"D","t":"九国"}],"answer":"B","explain":""},{"id":"C67","no":67,"chapter":"第三章　战略环境","stem":"侵占我国南海岛礁最多的国家是（　　）。","options":[{"k":"A","t":"越南"},{"k":"B","t":"菲律宾"},{"k":"C","t":"马来西亚"},{"k":"D","t":"泰国"}],"answer":"A","explain":""},{"id":"C68","no":68,"chapter":"第三章　战略环境","stem":"全国人大通过《反分裂国家法》的时间是（　　）。","options":[{"k":"A","t":"2005 年 3 月"},{"k":"B","t":"2004 年 5 月"},{"k":"C","t":"2002 年 3 月"},{"k":"D","t":"2006 年 4 月"}],"answer":"A","explain":""},{"id":"C69","no":69,"chapter":"第三章　战略环境","stem":"在我国历来被称为\"东南之锁钥\"\"腹地之屏蔽\"的是（　　）。","options":[{"k":"A","t":"海南岛"},{"k":"B","t":"钓鱼岛"},{"k":"C","t":"台湾"},{"k":"D","t":"厦门"}],"answer":"C","explain":""},{"id":"C70","no":70,"chapter":"第三章　战略环境","stem":"中国和俄罗斯确立了（　　）伙伴关系，特点是不结盟、不对抗、不针对第三国。","options":[{"k":"A","t":"战略互惠"},{"k":"B","t":"战略同盟"},{"k":"C","t":"战略协作"},{"k":"D","t":"建设性合作"}],"answer":"C","explain":""},{"id":"C71","no":71,"chapter":"第三章　战略环境","stem":"1943 年，中、美、英三国发表的（　　）明确指出，日本用武力从中国夺去的东北、台湾、澎湖列岛等中国领土，战后必须归还中国。","options":[{"k":"A","t":"《德黑兰宣言》"},{"k":"B","t":"《开罗宣言》"},{"k":"C","t":"《雅尔塔协议》"},{"k":"D","t":"《波茨坦公告》"}],"answer":"B","explain":""},{"id":"C72","no":72,"chapter":"第三章　战略环境","stem":"1895 年甲午战争中国战败后与日本签订（　　），将台湾连同钓鱼岛割让给日本。","options":[{"k":"A","t":"《天津条约》"},{"k":"B","t":"《北京条约》"},{"k":"C","t":"《瑷珲条约》"},{"k":"D","t":"《马关条约》"}],"answer":"D","explain":""},{"id":"C73","no":73,"chapter":"第三章　战略环境","stem":"中共十六大提出的周边外交方针，也是新时期中国周边安全政策的根本指南，是（　　）。","options":[{"k":"A","t":"与邻为善，以邻为伴"},{"k":"B","t":"和平共处"},{"k":"C","t":"互信合作"},{"k":"D","t":"共建同盟"}],"answer":"A","explain":""},{"id":"C74","no":74,"chapter":"第三章　战略环境","stem":"在东海大陆架划分问题上，我国主张以（　　）原则进行划分。","options":[{"k":"A","t":"大陆架自然延伸"},{"k":"B","t":"大陆架共架法"},{"k":"C","t":"等距划分"},{"k":"D","t":"中间线划分"}],"answer":"A","explain":""},{"id":"C75","no":75,"chapter":"第三章　战略环境","stem":"在东海大陆架划分问题上，我国认为应以（　　）作为中日东海划界的天然分界线。","options":[{"k":"A","t":"琉球海沟"},{"k":"B","t":"钓鱼岛"},{"k":"C","t":"琉球群岛"},{"k":"D","t":"冲绳海槽"}],"answer":"D","explain":""},{"id":"C76","no":76,"chapter":"第四章　军事高技术","stem":"从宏观层面划分，不属于当代军事高技术六大技术群的是（　　）。","options":[{"k":"A","t":"信息技术"},{"k":"B","t":"核技术"},{"k":"C","t":"航天技术"},{"k":"D","t":"海洋技术"}],"answer":"B","explain":""},{"id":"C77","no":77,"chapter":"第四章　军事高技术","stem":"第四代核武器是（　　）。","options":[{"k":"A","t":"原子弹"},{"k":"B","t":"氢弹"},{"k":"C","t":"中子弹"},{"k":"D","t":"反物质武器"}],"answer":"D","explain":""},{"id":"C78","no":78,"chapter":"第四章　军事高技术","stem":"军用光电子技术包括的三个技术领域是（　　）。","options":[{"k":"A","t":"红外线、激光、紫外线"},{"k":"B","t":"红外线、激光、可见光"},{"k":"C","t":"红外线、激光、γ 射线"},{"k":"D","t":"红外线、激光、微波"}],"answer":"B","explain":""},{"id":"C79","no":79,"chapter":"第四章　军事高技术","stem":"近程导弹是指（　　）。","options":[{"k":"A","t":"射程在 1000 千米内"},{"k":"B","t":"射程 1000～5000 千米"},{"k":"C","t":"射程 5000～8000 千米"},{"k":"D","t":"射程 8000 千米以上"}],"answer":"A","explain":""},{"id":"C80","no":80,"chapter":"第四章　军事高技术","stem":"洲际导弹是指（　　）。","options":[{"k":"A","t":"射程在 1000 千米内"},{"k":"B","t":"射程 1000～5000 千米"},{"k":"C","t":"射程 5000～8000 千米"},{"k":"D","t":"射程 8000 千米以上"}],"answer":"D","explain":""},{"id":"C81","no":81,"chapter":"第四章　军事高技术","stem":"第三代核武器是（　　）。","options":[{"k":"A","t":"原子弹"},{"k":"B","t":"氢弹"},{"k":"C","t":"中子弹"},{"k":"D","t":"反物质武器"}],"answer":"C","explain":""},{"id":"C82","no":82,"chapter":"第四章　军事高技术","stem":"关于现代侦察监视技术特点的错误叙述是（　　）。","options":[{"k":"A","t":"空间上的立体化"},{"k":"B","t":"速度上的计量化"},{"k":"C","t":"手段上的综合化"},{"k":"D","t":"侦察与攻击一体化"}],"answer":"B","explain":""},{"id":"C83","no":83,"chapter":"第四章　军事高技术","stem":"关于电子对抗主要内容的错误叙述是（　　）。","options":[{"k":"A","t":"空天对抗"},{"k":"B","t":"光电对抗"},{"k":"C","t":"雷达对抗"},{"k":"D","t":"水声对抗"}],"answer":"A","explain":""},{"id":"C84","no":84,"chapter":"第四章　军事高技术","stem":"关于目前采用隐身技术措施的错误叙述是（　　）。","options":[{"k":"A","t":"雷达隐身技术"},{"k":"B","t":"红外隐身技术"},{"k":"C","t":"紫外隐身技术"},{"k":"D","t":"声波隐身技术"}],"answer":"C","explain":""},{"id":"C85","no":85,"chapter":"第四章　军事高技术","stem":"下列不属于定向能武器装备的是（　　）。","options":[{"k":"A","t":"高能激光武器装备"},{"k":"B","t":"高能粒子束武器装备"},{"k":"C","t":"高功率微波武器装备"},{"k":"D","t":"高速电磁炮武器装备"}],"answer":"D","explain":""},{"id":"C86","no":86,"chapter":"第四章　军事高技术","stem":"下列不属于反人员非致命武器的是（　　）。","options":[{"k":"A","t":"激光致盲武器"},{"k":"B","t":"声能武器"},{"k":"C","t":"化学毒气战剂"},{"k":"D","t":"动能弹"}],"answer":"C","explain":""},{"id":"C87","no":87,"chapter":"第四章　军事高技术","stem":"动能武器摧毁敌方目标的机理是（　　）。","options":[{"k":"A","t":"炸药爆炸"},{"k":"B","t":"聚能爆炸"},{"k":"C","t":"化学燃烧"},{"k":"D","t":"动能碰撞"}],"answer":"D","explain":""},{"id":"C88","no":88,"chapter":"第四章　军事高技术","stem":"下列反装备非致命武器中战争效能最高的是（　　）。","options":[{"k":"A","t":"超级润滑剂弹"},{"k":"B","t":"碳纤维弹"},{"k":"C","t":"超级腐蚀剂弹"},{"k":"D","t":"计算机病毒"}],"answer":"D","explain":""},{"id":"C89","no":89,"chapter":"第四章　军事高技术","stem":"下列制导武器中容易受到沙尘云雾天气影响的是（　　）。","options":[{"k":"A","t":"激光制导导弹"},{"k":"B","t":"雷达制导导弹"},{"k":"C","t":"GPS 制导导弹"},{"k":"D","t":"有线制导导弹"}],"answer":"A","explain":""},{"id":"C90","no":90,"chapter":"第四章　军事高技术","stem":"下列武器中最难干扰的制导方式是（　　）。","options":[{"k":"A","t":"激光制导"},{"k":"B","t":"雷达制导"},{"k":"C","t":"GPS 制导"},{"k":"D","t":"有线制导"}],"answer":"D","explain":""},{"id":"C91","no":91,"chapter":"第四章　军事高技术","stem":"美国\"爱国者\"PAC-3 型导弹属于（　　）。","options":[{"k":"A","t":"空对地导弹"},{"k":"B","t":"地对地导弹"},{"k":"C","t":"空对空导弹"},{"k":"D","t":"增程动能拦截弹"}],"answer":"D","explain":""},{"id":"C92","no":92,"chapter":"第四章　军事高技术","stem":"法国的\"飞鱼\"导弹属于（　　）。","options":[{"k":"A","t":"空对地导弹"},{"k":"B","t":"地对地导弹"},{"k":"C","t":"反舰导弹"},{"k":"D","t":"增程动能拦截弹"}],"answer":"C","explain":""},{"id":"C93","no":93,"chapter":"第四章　军事高技术","stem":"军事高技术包括两大类，即（　　）和军事应用高技术。","options":[{"k":"A","t":"军事基础高技术"},{"k":"B","t":"军事尖端技术"},{"k":"C","t":"军事工程技术"},{"k":"D","t":"军事前沿技术"}],"answer":"A","explain":""},{"id":"C94","no":94,"chapter":"第四章　军事高技术","stem":"（　　）是当今高技术群体的核心。","options":[{"k":"A","t":"新能源技术"},{"k":"B","t":"生物技术"},{"k":"C","t":"航空航天技术"},{"k":"D","t":"信息技术"}],"answer":"D","explain":""},{"id":"C95","no":95,"chapter":"第四章　军事高技术","stem":"（　　）是以大规模集成电路为基础发展起来的新技术。","options":[{"k":"A","t":"微电子技术"},{"k":"B","t":"光电子技术"},{"k":"C","t":"电子对抗技术"},{"k":"D","t":"夜视技术"}],"answer":"A","explain":""},{"id":"C96","no":96,"chapter":"第四章　军事高技术","stem":"军用核技术的重点在于发展（　　）。","options":[{"k":"A","t":"核武器"},{"k":"B","t":"原子弹"},{"k":"C","t":"氢弹"},{"k":"D","t":"中子弹"}],"answer":"A","explain":""},{"id":"C97","no":97,"chapter":"第四章　军事高技术","stem":"精确制导武器是一种作战效益很高的武器，其效费比通常为常规炸弹的（　　）倍。","options":[{"k":"A","t":"15～20"},{"k":"B","t":"25～30"},{"k":"C","t":"30～35"},{"k":"D","t":"35～40"}],"answer":"B","explain":""},{"id":"C98","no":98,"chapter":"第四章　军事高技术","stem":"精确制导武器是采用精确制导技术、直接命中率在（　　）以上的武器。","options":[{"k":"A","t":"30%"},{"k":"B","t":"50%"},{"k":"C","t":"70%"},{"k":"D","t":"90%"}],"answer":"B","explain":""},{"id":"C99","no":99,"chapter":"第四章　军事高技术","stem":"航天技术又称（　　），由运载器技术、航天器技术和航天测控技术三大部分组成。","options":[{"k":"A","t":"太空技术"},{"k":"B","t":"空间技术"},{"k":"C","t":"宇宙探索技术"},{"k":"D","t":"深空探测技术"}],"answer":"B","explain":""},{"id":"C100","no":100,"chapter":"第四章　军事高技术","stem":"在动能武器中，超高速通常指（　　）倍音速以上的速度。","options":[{"k":"A","t":"3"},{"k":"B","t":"4"},{"k":"C","t":"5"},{"k":"D","t":"8"}],"answer":"C","explain":""},{"id":"C101","no":101,"chapter":"第五章　信息化战争","stem":"以机械化战争的装备平台为载体，大量使用信息化武器和信息技术，以信息为主导、以能量为后盾、以网络为神经触角的战争形态是（　　）。","options":[{"k":"A","t":"信息化战争"},{"k":"B","t":"机械化战争"},{"k":"C","t":"核战争"},{"k":"D","t":"高技术战争"}],"answer":"A","explain":""},{"id":"C102","no":102,"chapter":"第五章　信息化战争","stem":"认识信息化战争，需要明确（　　）是战争成败的主导因素。","options":[{"k":"A","t":"武器"},{"k":"B","t":"指挥员"},{"k":"C","t":"信息"},{"k":"D","t":"国家经济实力"}],"answer":"C","explain":""},{"id":"C103","no":103,"chapter":"第五章　信息化战争","stem":"以微电子技术为基础、以计算机和通信技术为标志、渗透于各种传统技术中的综合性技术是（　　）。","options":[{"k":"A","t":"指挥艺术"},{"k":"B","t":"信息技术"},{"k":"C","t":"军事技术"},{"k":"D","t":"C4ISR 技术"}],"answer":"B","explain":""},{"id":"C104","no":104,"chapter":"第五章　信息化战争","stem":"信息化战争中军事领域交战的总形式是（　　），同时要与政治、经济、文化、外交、科技领域的斗争相配合。","options":[{"k":"A","t":"情报作战"},{"k":"B","t":"信息中心战"},{"k":"C","t":"网络空间作战"},{"k":"D","t":"电子战"}],"answer":"B","explain":""},{"id":"C105","no":105,"chapter":"第五章　信息化战争","stem":"信息化战争仍然是政治通过（　　）的继续，仍然是流血的政治。","options":[{"k":"A","t":"暴力手段"},{"k":"B","t":"和平手段"},{"k":"C","t":"经济手段"},{"k":"D","t":"科技手段"}],"answer":"A","explain":""},{"id":"C106","no":106,"chapter":"第五章　信息化战争","stem":"既包括平时的信息斗争、也包括战时的信息对抗，运用比较广泛的概念是（　　）。","options":[{"k":"A","t":"情报作战"},{"k":"B","t":"电子作战"},{"k":"C","t":"精确作战"},{"k":"D","t":"信息作战"}],"answer":"D","explain":""},{"id":"C107","no":107,"chapter":"第五章　信息化战争","stem":"在实质上是指挥控制作战，并成为信息化战争中一种非常重要基本作战样式的是（　　）。","options":[{"k":"A","t":"情报作战"},{"k":"B","t":"电子作战"},{"k":"C","t":"精确作战"},{"k":"D","t":"信息作战"}],"answer":"B","explain":""},{"id":"C108","no":108,"chapter":"第五章　信息化战争","stem":"（　　）样式的出现是信息战争的一个根本性标志，在信息战争中处于特殊地位。","options":[{"k":"A","t":"情报作战"},{"k":"B","t":"网络空间作战"},{"k":"C","t":"精确作战"},{"k":"D","t":"信息作战"}],"answer":"B","explain":""},{"id":"C109","no":109,"chapter":"第五章　信息化战争","stem":"信息化战争的全部作战手段从目标毁伤机制来说，可归纳为物理毁伤型或（　　）作战手段与软杀伤型作战手段两大类。","options":[{"k":"A","t":"硬杀伤型"},{"k":"B","t":"硬摧毁型"},{"k":"C","t":"致命性打击型"},{"k":"D","t":"精确制导型"}],"answer":"A","explain":""},{"id":"C110","no":110,"chapter":"第五章　信息化战争","stem":"战争大系统通常由五环组成，第一环（中心环）是（　　），包括政治和军事决策层的首脑及战略 C4I 系统。","options":[{"k":"A","t":"指挥控制系统"},{"k":"B","t":"野战部队环"},{"k":"C","t":"有机必需品环"},{"k":"D","t":"基础结构环"}],"answer":"A","explain":""},{"id":"C111","no":111,"chapter":"第五章　信息化战争","stem":"具有与时代发展密切相关的特殊作战目的、特殊作战武器、特殊作战方法的作战样式是（　　）。","options":[{"k":"A","t":"情报作战"},{"k":"B","t":"网络空间作战"},{"k":"C","t":"精确作战"},{"k":"D","t":"心理作战"}],"answer":"D","explain":""},{"id":"C112","no":112,"chapter":"第五章　信息化战争","stem":"从战略与其所处时代的关系看，信息时代决定了信息化战争的战略必须是（　　）的全胜战略。","options":[{"k":"A","t":"百战百胜"},{"k":"B","t":"上兵伐谋"},{"k":"C","t":"不战而屈人之兵"},{"k":"D","t":"兵不顿而利可全"}],"answer":"C","explain":""},{"id":"C113","no":113,"chapter":"第五章　信息化战争","stem":"冷兵器战争的起始时间是（　　）。","options":[{"k":"A","t":"1648 年"},{"k":"B","t":"奴隶社会"},{"k":"C","t":"1918 年"},{"k":"D","t":"1991 年"}],"answer":"B","explain":""},{"id":"C114","no":114,"chapter":"第五章　信息化战争","stem":"热兵器战争的主要武器是（　　）。","options":[{"k":"A","t":"刀、剑、弓等"},{"k":"B","t":"坦克、飞机"},{"k":"C","t":"滑膛枪、机枪等"},{"k":"D","t":"C4I 精确制导武器"}],"answer":"C","explain":""},{"id":"C115","no":115,"chapter":"第五章　信息化战争","stem":"信息化战争的特点是（　　）。","options":[{"k":"A","t":"大规模人力"},{"k":"B","t":"大规模火力"},{"k":"C","t":"局部毁灭"},{"k":"D","t":"控制信息"}],"answer":"D","explain":""},{"id":"C116","no":116,"chapter":"第五章　信息化战争","stem":"信息化战争的目的是（　　）。","options":[{"k":"A","t":"消耗"},{"k":"B","t":"消灭"},{"k":"C","t":"歼灭"},{"k":"D","t":"瘫痪"}],"answer":"D","explain":""},{"id":"C117","no":117,"chapter":"第五章　信息化战争","stem":"信息化条件下作战，（　　）的争夺将成为作战的重心。","options":[{"k":"A","t":"制信息权"},{"k":"B","t":"制空权"},{"k":"C","t":"制海权"},{"k":"D","t":"制电磁权"}],"answer":"A","explain":""},{"id":"C118","no":118,"chapter":"第五章　信息化战争","stem":"攻击敌信息网络将成为有效的制敌手段，必须确立（　　）的作战观念。","options":[{"k":"A","t":"控制空天，以高制胜"},{"k":"B","t":"整体对抗、全维攻防"},{"k":"C","t":"系统对抗、结构破坏"},{"k":"D","t":"信息对抗、网络攻击"}],"answer":"D","explain":""},{"id":"C119","no":119,"chapter":"第五章　信息化战争","stem":"信息化战争发展面临的最严峻挑战是国防人才培养问题，世界上信息技术的竞争，关键是（　　）。","options":[{"k":"A","t":"指挥官"},{"k":"B","t":"人才"},{"k":"C","t":"士兵"},{"k":"D","t":"军事专家"}],"answer":"B","explain":""},{"id":"C120","no":120,"chapter":"第五章　信息化战争","stem":"作战指挥系统是指挥部队作战的（　　）。","options":[{"k":"A","t":"调度中心"},{"k":"B","t":"保障基地"},{"k":"C","t":"神经中枢"},{"k":"D","t":"参谋机关"}],"answer":"C","explain":""}],"judge":[{"id":"J1","no":1,"chapter":"第一章　中国国防","stem":"香港是在 1997 年 10 月 1 日回归祖国的。","answer":false,"explain":"香港于 1997 年 7 月 1 日回归；10 月 1 日是国庆日，属时间混淆。"},{"id":"J2","no":2,"chapter":"第一章　中国国防","stem":"1999 年 12 月 20 日，澳门回归祖国。","answer":true,"explain":""},{"id":"J3","no":3,"chapter":"第一章　中国国防","stem":"我国近代的第一个不平等条约是《北京条约》。","answer":false,"explain":"第一个是 1842 年《南京条约》，《北京条约》是 1860 年第二次鸦片战争后签订。"},{"id":"J4","no":4,"chapter":"第一章　中国国防","stem":"第一次鸦片战争是从 1856 年 10 月至 1860 年 11 月。","answer":false,"explain":"第一次鸦片战争为 1840—1842 年；1856—1860 年是第二次鸦片战争。"},{"id":"J5","no":5,"chapter":"第一章　中国国防","stem":"军队是国家或政治集团所拥有的各种武装组织的统称。","answer":false,"explain":"\"各种武装组织的统称\"是武装力量，军队只是其中的主体部分。"},{"id":"J6","no":6,"chapter":"第一章　中国国防","stem":"中国人民解放军由现役部队和预备役部队、民兵组成。","answer":false,"explain":"解放军由现役部队和预备役部队组成；民兵与解放军、武警并列，同属国家武装力量。"},{"id":"J7","no":7,"chapter":"第一章　中国国防","stem":"中国人民解放军现役部队是国家的常备军，由陆军、海军、空军三军组成。","answer":false,"explain":"现役部队由陆、海、空和第二炮兵（今火箭军）组成，漏一个即错。"},{"id":"J8","no":8,"chapter":"第一章　中国国防","stem":"中国人民解放军的主要任务是巩固国防、抵抗侵略、保卫祖国、保卫人民的和平劳动，可以不用参加国家建设事业。","answer":false,"explain":"解放军同时担负参加国家建设事业的任务，\"可以不用参加\"是错的。"},{"id":"J9","no":9,"chapter":"第一章　中国国防","stem":"边防、消防、警卫部队是列入武警序列、由军委管理的部队。","answer":false,"explain":"这三类属列入武警序列、由国务院有关部门管理的部队，不由军委直接管理。"},{"id":"J10","no":10,"chapter":"第一章　中国国防","stem":"民兵积极参加社会主义现代化建设，是军队的中坚力量。","answer":false,"explain":"民兵是解放军的得力助手和强大后备力量，不是\"中坚力量\"。"},{"id":"J11","no":11,"chapter":"第一章　中国国防","stem":"陆军是以步兵、装甲兵、炮兵和少量战略导弹兵为主体，主要在陆地遂行作战任务的军种。","answer":false,"explain":"陆军不含战略导弹兵，战略导弹部队属第二炮兵（火箭军）。"},{"id":"J12","no":12,"chapter":"第一章　中国国防","stem":"中国人民解放军目前有八大战区，也叫军区。","answer":false,"explain":"2016 年改革后为五大战区（东、南、西、北、中），原七大军区体制已撤销。"},{"id":"J13","no":13,"chapter":"第一章　中国国防","stem":"第二炮兵是以地地战略导弹部队为基本装备、实施积极防御战略方针的重要核反击力量，实际上就是炮兵。","answer":false,"explain":"第二炮兵是独立兵种，与炮兵性质、任务完全不同，\"实际上就是炮兵\"错误。"},{"id":"J14","no":14,"chapter":"第一章　中国国防","stem":"第二炮兵的基本任务是生产和保卫战略导弹。","answer":false,"explain":"第二炮兵是使用战略导弹实施核反击的作战力量，不承担生产任务。"},{"id":"J15","no":15,"chapter":"第一章　中国国防","stem":"年满 18 岁的所有公民必须按规定进行兵役登记。","answer":false,"explain":"兵役登记针对符合条件（主要是男性）的适龄公民，并非\"所有公民\"。"},{"id":"J16","no":16,"chapter":"第一章　中国国防","stem":"18～35 岁符合条件的所有公民均服预备役。","answer":false,"explain":"预备役人员有类别与条件限定，不是该年龄段符合条件者\"全部\"服预备役。"},{"id":"J17","no":17,"chapter":"第一章　中国国防","stem":"进入战备状态是遏制战争的战略威慑力量。","answer":false,"explain":"进入战备状态是应对战争威胁的措施；充当战略威慑力量的是国防实力与国防动员准备。"},{"id":"J18","no":18,"chapter":"第一章　中国国防","stem":"\"保天下者，匹夫之贱，与有责焉耳矣\"这句话出自康有为。","answer":false,"explain":"出自明末清初顾炎武（《日知录》）。"},{"id":"J19","no":19,"chapter":"第一章　中国国防","stem":"预备役部队是国家平时以现役军人为骨干、以预备役军官士兵为基础，为战时能迅速转为现役部队而组建的部队。","answer":true,"explain":""},{"id":"J20","no":20,"chapter":"第一章　中国国防","stem":"我国武装力量建设的目标和要求是革命化、现代化、正规化。","answer":true,"explain":""},{"id":"J21","no":21,"chapter":"第二章　军事思想","stem":"人类军事思想的每一次创新和发展都离不开以往军事思想，这说明军事思想有深刻的实践性。","answer":false,"explain":"\"离不开以往军事思想\"讲的是继承性，不是实践性。"},{"id":"J22","no":22,"chapter":"第二章　军事思想","stem":"第三次军事革命是随着工业革命的出现而产生的，人类战争由人力向机械化转变。","answer":false,"explain":"随工业革命出现、由人力转向机械化的是第二次军事革命。"},{"id":"J23","no":23,"chapter":"第二章　军事思想","stem":"我国古代军事思想的丰富发展阶段是在春秋战国时期。","answer":false,"explain":"春秋战国是成熟阶段（以《孙子兵法》诞生为标志），丰富发展在秦至明清。"},{"id":"J24","no":24,"chapter":"第二章　军事思想","stem":"春秋时代吴起指出：\"兵者，国之大事，死生之地，存亡之道，不可不察也。\"","answer":false,"explain":"这是孙武在《孙子兵法·计篇》中的话，非吴起。"},{"id":"J25","no":25,"chapter":"第二章　军事思想","stem":"我国古代军事思想的成熟阶段在宋元明清时期。","answer":false,"explain":"成熟阶段为春秋战国时期；宋元明清是体系化、丰富发展时期。"},{"id":"J26","no":26,"chapter":"第二章　军事思想","stem":"第一个为《孙子兵法》作系统诠注、为后人研究打开方便之门的是吴起。","answer":false,"explain":"是曹操，其《孙子略解》为现存最早的系统注解。"},{"id":"J27","no":27,"chapter":"第二章　军事思想","stem":"邓小平新时期军队建设思想是我军的建军之魂、立军之本、制胜之道。","answer":false,"explain":"\"建军之本、强军之魂\"指党对军队的绝对领导，不能移植到某位领袖的思想上。"},{"id":"J28","no":28,"chapter":"第二章　军事思想","stem":"党对军队的绝对领导是在党的八七会议上确立的。","answer":false,"explain":"1927 年三湾改编确立\"支部建在连上\"，从组织上奠定党对军队领导的基础；八七会议提出\"枪杆子里面出政权\"。"},{"id":"J29","no":29,"chapter":"第二章　军事思想","stem":"毛泽东认为，人民战争的两个基本特点是战争的正义性和非正义性。","answer":false,"explain":"两个基本特点是正义性和群众性（广泛性）。"},{"id":"J30","no":30,"chapter":"第二章　军事思想","stem":"邓小平主政军队工作主要改变了积极防御的军事战略思想。","answer":false,"explain":"积极防御战略方针始终未变，改变的是国防和军队建设的指导思想（由临战状态转向和平时期建设轨道）。"},{"id":"J31","no":31,"chapter":"第二章　军事思想","stem":"随着我国综合国力和国防力量的不断强大，新时期我军不必奉行积极防御的军事战略。","answer":false,"explain":"积极防御是我国始终奉行的军事战略方针，与国力强弱无关。"},{"id":"J32","no":32,"chapter":"第二章　军事思想","stem":"军事思想是一切军事问题的头脑，是灵魂和核心。","answer":true,"explain":""},{"id":"J33","no":33,"chapter":"第二章　军事思想","stem":"孙子治军思想的核心可以用\"令之以文，齐之以武\"来概括。","answer":true,"explain":""},{"id":"J34","no":34,"chapter":"第二章　军事思想","stem":"以\"五事七计\"为中心内容的战略预测思想和运筹理论，是《孙子兵法》全书的核心思想。","answer":true,"explain":""},{"id":"J35","no":35,"chapter":"第二章　军事思想","stem":"实行正规军、地方军与民兵三结合的武装力量体制，是毛泽东人民战争思想的重要组成部分。","answer":true,"explain":""},{"id":"J36","no":36,"chapter":"第二章　军事思想","stem":"积极防御的战略思想，是毛泽东人民战争战略战术思想的核心。","answer":true,"explain":""},{"id":"J37","no":37,"chapter":"第二章　军事思想","stem":"毛泽东确立的发展\"两弹一星\"的国防科技战略，是对中华民族无法估量的伟大贡献。","answer":true,"explain":""},{"id":"J38","no":38,"chapter":"第二章　军事思想","stem":"建设一支强大的现代化、正规化的革命军队，是新时期军队建设的总目标和总任务。","answer":true,"explain":""},{"id":"J39","no":39,"chapter":"第二章　军事思想","stem":"\"打得赢、不变质\"是我国国防和军队建设面临的两大历史性课题。","answer":true,"explain":""},{"id":"J40","no":40,"chapter":"第二章　军事思想","stem":"《战争论》的作者是普鲁士军事理论家克劳塞维茨。","answer":true,"explain":""},{"id":"J41","no":41,"chapter":"第三章　战略环境","stem":"当前国际战略环境总体紧张、局部动荡。","answer":false,"explain":"正确概括是\"总体和平、局部战争，总体缓和、局部紧张，总体稳定、局部动荡\"。"},{"id":"J42","no":42,"chapter":"第三章　战略环境","stem":"中国战略环境总体来说是比较紧张的，必须高度警惕。","answer":false,"explain":"中国战略环境总体是好的、缓和的，只是局部存在挑战。"},{"id":"J43","no":43,"chapter":"第三章　战略环境","stem":"未来世界战略格局将会形成美国为主导的单极格局。","answer":false,"explain":"普遍认为未来走向多极格局，单极格局难以长期存活。"},{"id":"J44","no":44,"chapter":"第三章　战略环境","stem":"欧盟在联合国安理会五个常任理事国中占有三个席位。","answer":false,"explain":"欧盟成员国中英、法两国为常任理事国，占两个席位。"},{"id":"J45","no":45,"chapter":"第三章　战略环境","stem":"我国领土总面积为 960 万平方公里。","answer":false,"explain":"应为约 1260 万平方公里，即 960 万陆地国土加 300 万海洋国土。"},{"id":"J46","no":46,"chapter":"第三章　战略环境","stem":"李登辉、陈水扁、马英九都倡导\"台独\"。","answer":false,"explain":"马英九主张\"九二共识\"、反对\"台独\"，不能与前两人并列。"},{"id":"J47","no":47,"chapter":"第三章　战略环境","stem":"朝鲜和韩国以北纬 83 度线为界，处于军事对峙状态。","answer":false,"explain":"以北纬 38 度线（三八线）为界。"},{"id":"J48","no":48,"chapter":"第三章　战略环境","stem":"我国国防政策贯彻积极扩张的军事战略方针。","answer":false,"explain":"我国贯彻积极防御的军事战略方针，国防属自卫型。"},{"id":"J49","no":49,"chapter":"第三章　战略环境","stem":"欧盟于 1990 年启动了欧元，增强了欧盟的国际地位和竞争力。","answer":false,"explain":"欧元于 1999 年启动。"},{"id":"J50","no":50,"chapter":"第三章　战略环境","stem":"冷战后，国际安全最大的威胁来自恐怖主义。","answer":false,"explain":"最大威胁是霸权主义和强权政治，恐怖主义是重要威胁之一。"},{"id":"J51","no":51,"chapter":"第三章　战略环境","stem":"当今世界规模最大、一体化程度最高的地区经济集团是北约。","answer":false,"explain":"是欧盟；北约是军事政治集团。"},{"id":"J52","no":52,"chapter":"第三章　战略环境","stem":"我国与朝鲜等 15 个国家有陆地边界。","answer":false,"explain":"与我国陆地接壤的国家为 14 个。"},{"id":"J53","no":53,"chapter":"第三章　战略环境","stem":"南海诸岛包括东沙、南沙、西沙、北沙四大群岛。","answer":false,"explain":"四大群岛为东沙、西沙、中沙、南沙，无\"北沙\"。"},{"id":"J54","no":54,"chapter":"第三章　战略环境","stem":"新世纪，我国面临的第一位的安全问题是南海问题。","answer":false,"explain":"第一位的安全问题是台湾问题。"},{"id":"J55","no":55,"chapter":"第三章　战略环境","stem":"我国奉行积极的远海防御战略，因而台湾对于我国国防具有极其重要的战略意义。","answer":false,"explain":"我国奉行积极防御（近海防御）战略，\"远海防御\"表述错误。"},{"id":"J56","no":56,"chapter":"第三章　战略环境","stem":"战略是筹划和指导战争全局的方略。","answer":true,"explain":""},{"id":"J57","no":57,"chapter":"第三章　战略环境","stem":"发展综合国力、寓安全于发展、以发展促安全，是邓小平国家安全战略思想的一条主线。","answer":true,"explain":""},{"id":"J58","no":58,"chapter":"第三章　战略环境","stem":"欧盟是当今世界上规模最大、一体化程度最高的地区经济集团。","answer":true,"explain":""},{"id":"J59","no":59,"chapter":"第三章　战略环境","stem":"台湾问题的本质是中国的内政问题。","answer":true,"explain":""},{"id":"J60","no":60,"chapter":"第三章　战略环境","stem":"2002 年 9 月，美国正式推出\"先发制人\"战略，放弃了以往只有美国受到直接威胁时才使用武力的原则。","answer":true,"explain":""},{"id":"J61","no":61,"chapter":"第四章　军事高技术","stem":"军事高技术是指应用于军事领域的高技术，而航天科技、纳米材料技术是其关键的核心技术。","answer":false,"explain":"军事高技术的核心是信息技术，不是航天科技与纳米材料技术。"},{"id":"J62","no":62,"chapter":"第四章　军事高技术","stem":"反物质武器的能量比一般核武器能量高出 100 亿倍。","answer":false,"explain":"教材表述为高出约 1000 倍量级，\"100 亿倍\"是夸大。"},{"id":"J63","no":63,"chapter":"第四章　军事高技术","stem":"目前研发的定向能武器主要有激光武器、粒子束武器、微波束武器和各种定向动能武器。","answer":false,"explain":"定向能武器不含\"定向动能武器\"，动能武器是与定向能并列的另一类新概念武器。"},{"id":"J64","no":64,"chapter":"第四章　军事高技术","stem":"目前军用隐身材料重点是研发雷达隐身材料、红外及 γ 射线隐身材料。","answer":false,"explain":"重点是雷达隐身材料和红外隐身材料，不包括 γ 射线隐身材料。"},{"id":"J65","no":65,"chapter":"第四章　军事高技术","stem":"精确制导炸弹是指采用精确制导系统、具有很高命中精度的导弹。","answer":false,"explain":"制导炸弹缺少动力装置，属航空炸弹，不能称为导弹。"},{"id":"J66","no":66,"chapter":"第四章　军事高技术","stem":"现代侦察监视技术的基本原理是利用多媒体技术探测目标的红外、光波、声波、应力波、无线电波等物理特征信息。","answer":false,"explain":"是\"利用探测器材（传感器）\"探测目标特征信息，不是\"多媒体技术\"。"},{"id":"J67","no":67,"chapter":"第四章　军事高技术","stem":"高能激光武器的特点是速度快、机动灵活、打击精度高、无污染、效费比高，但易受电磁干扰。","answer":false,"explain":"激光武器的短板是受大雾、大雨、大雪影响，不能全天候作战，而非\"易受电磁干扰\"。"},{"id":"J68","no":68,"chapter":"第四章　军事高技术","stem":"动能武器是能发射超高速运动、具有极大动能的弹头，通过高爆破方式摧毁敌方目标的武器。","answer":false,"explain":"靠动能碰撞直接撞击摧毁目标，不是\"高爆破\"。"},{"id":"J69","no":69,"chapter":"第四章　军事高技术","stem":"\"响尾蛇\"导弹属于红外寻的的空对地导弹。","answer":false,"explain":"属红外寻的空对空导弹。"},{"id":"J70","no":70,"chapter":"第四章　军事高技术","stem":"第二次世界大战后期，德国人发明的 V1 和 V2 导弹是最早的精确制导武器。","answer":false,"explain":"V1、V2 属早期导弹，命中精度低，不属精确制导武器。"},{"id":"J71","no":71,"chapter":"第四章　军事高技术","stem":"美国的 F117 隐形战机是使用吸收电磁波涂层技术实现隐身的。","answer":false,"explain":"F117 主要靠多面体外形设计（减少雷达反射截面）隐身，涂层只是辅助手段。"},{"id":"J72","no":72,"chapter":"第四章　军事高技术","stem":"对于战机而言，搜寻雷达比跟踪雷达更具威胁。","answer":false,"explain":"跟踪雷达能锁定并引导攻击，威胁更大；搜寻雷达只负责发现。"},{"id":"J73","no":73,"chapter":"第四章　军事高技术","stem":"高技术实质上就是军事高技术。","answer":false,"explain":"军事高技术是高技术的主要组成部分，但二者不能等同。"},{"id":"J74","no":74,"chapter":"第四章　军事高技术","stem":"侦察监视技术是军用高技术的核心和基础，对整个军事高技术的发展起着巨大推动作用。","answer":false,"explain":"军用高技术的核心是信息技术（微电子技术为基础）。"},{"id":"J75","no":75,"chapter":"第四章　军事高技术","stem":"现代战争胜负的关键因素是先进的武器装备。","answer":false,"explain":"武器是重要因素但不是决定因素，决定因素是人不是物。"},{"id":"J76","no":76,"chapter":"第四章　军事高技术","stem":"即使是在高技术条件下，\"集中\"仍是指简单的兵力、兵器和作战物资的集中。","answer":false,"explain":"现代\"集中\"是效能集中、火力集中，强调在关键时间地点形成优势，不是简单堆兵力。"},{"id":"J77","no":77,"chapter":"第四章　军事高技术","stem":"精确制导武器是采用精确制导技术、直接命中概率在 80% 以上的武器。","answer":false,"explain":"门槛是 50% 以上；80% 以上是目前先进型号的实际水平，不是定义标准。"},{"id":"J78","no":78,"chapter":"第四章　军事高技术","stem":"精确制导武器是一种作战效益很高的武器，其效费比通常为常规炸弹的 25～30 倍。","answer":true,"explain":""},{"id":"J79","no":79,"chapter":"第四章　军事高技术","stem":"由于激光雷达受大气对激光散射、吸收和折射的影响大，因而不能全天候工作。","answer":true,"explain":""},{"id":"J80","no":80,"chapter":"第四章　军事高技术","stem":"在动能武器中，超高速通常指 5 倍音速以上的速度。","answer":true,"explain":""},{"id":"J81","no":81,"chapter":"第五章　信息化战争","stem":"信息化战争改变了战争的暴力本质，因为它已经不以大量杀伤作战人员为战争目的。","answer":false,"explain":"信息化战争没有改变战争的政治本质，也没有改变其暴力本质。"},{"id":"J82","no":82,"chapter":"第五章　信息化战争","stem":"信息化战争是人类战争史上演化的最终形态。","answer":false,"explain":"信息化战争仍在发展中，不是战争形态演变的终点。"},{"id":"J83","no":83,"chapter":"第五章　信息化战争","stem":"信息时代的战争，在一定时期内发展中国家间的战争主要打的还是信息化战争。","answer":false,"explain":"发展中国家间的战争主要打的仍是机械化战争。"},{"id":"J84","no":84,"chapter":"第五章　信息化战争","stem":"信息化战争作为机械化战争基础上的本质跃升，其战争形态没有发生变化。","answer":false,"explain":"\"本质跃升\"意味着战争形态已经由机械化战争转变为信息化战争。"},{"id":"J85","no":85,"chapter":"第五章　信息化战争","stem":"战争是不是正义的，不取决于它的政治动机和社会效果，而取决于战争手段的变化。","answer":false,"explain":"判定战争正义性的主要标准仍是政治动机与社会效果，与手段无关。"},{"id":"J86","no":86,"chapter":"第五章　信息化战争","stem":"精确作战是指作战双方通过精确确定对方位置、协调控制友军行动，以精确制导武器精确地大量杀伤敌人。","answer":false,"explain":"精确作战重在摧毁敌方重心、瘫痪体系，不以\"大量杀伤人员\"为目的。"},{"id":"J87","no":87,"chapter":"第五章　信息化战争","stem":"现代信息化战争作战力量构成复杂、整体性强，对实施集中统一的指挥控制并没有提出更高要求。","answer":false,"explain":"正因构成复杂、整体性强，对集中统一指挥控制提出了更高要求。"},{"id":"J88","no":88,"chapter":"第五章　信息化战争","stem":"现在战场上的任何一件武器，都是各种高技术综合运用的产物。","answer":false,"explain":"\"任何一件\"过于绝对，部分装备仍是成熟技术的组合。"},{"id":"J89","no":89,"chapter":"第五章　信息化战争","stem":"信息时代的战争工具为战略指导者实现\"不战而屈人之兵\"的全胜战略提供了必要手段。","answer":false,"explain":"只是提供了可能（可能手段），能否实现全胜还取决于条件，教材表述为\"提供了可能\"。"},{"id":"J90","no":90,"chapter":"第五章　信息化战争","stem":"20 世纪 90 年代末期英军提出的网络中心战理论是其争取网络化控制优势的缩影。","answer":false,"explain":"网络中心战由美军提出。"},{"id":"J91","no":91,"chapter":"第五章　信息化战争","stem":"信息化条件下作战，\"制信息权\"的争夺将成为作战的重心，战斗力形成建立在以信息为主的系统综合功能发挥上。","answer":true,"explain":""},{"id":"J92","no":92,"chapter":"第五章　信息化战争","stem":"随着信息高速公路的建立和 C4I 系统的不断完善，未来战场上每个战车都将成为作战网络的一个节点。","answer":false,"explain":"是每个\"士兵\"成为作战网络的节点，不是战车。"},{"id":"J93","no":93,"chapter":"第五章　信息化战争","stem":"信息技术发展对国防建设和军队建设产生了决定性影响，但却没有提出新的要求。","answer":false,"explain":"既产生决定性影响，也提出了新的更高要求。"},{"id":"J94","no":94,"chapter":"第五章　信息化战争","stem":"加强信息化战争指导原则和以劣胜优战法的研究、建立和完善信息化战争战略指导理论体系，目前看来没什么必要性。","answer":false,"explain":"理论指导是打赢的前提，此项恰恰是信息化战争准备的重要内容。"},{"id":"J95","no":95,"chapter":"第五章　信息化战争","stem":"在坚持自力更生为主的基础上积极引进外资、引进外国先进技术和设备，这一指导原则比较消极，没有太大参考意义。","answer":false,"explain":"这是我国国防科技发展的重要指导原则，具有现实意义。"},{"id":"J96","no":96,"chapter":"第五章　信息化战争","stem":"在信息化战争时代，信息是确定战争成败的主导因素。","answer":true,"explain":""},{"id":"J97","no":97,"chapter":"第五章　信息化战争","stem":"信息、物质与能量的结合是战争制胜的永恒主题；信息优势不可能完全撩开\"战争迷雾\"，人的判断力和科学决策在信息化战争中仍将发挥主导作用。","answer":true,"explain":""},{"id":"J98","no":98,"chapter":"第五章　信息化战争","stem":"信息作战是现代军用信息技术发展的产物，是以专门的信息武器和相应兵力在电子和计算机网络空间进行的战略、战役或战术作战。","answer":true,"explain":""},{"id":"J99","no":99,"chapter":"第五章　信息化战争","stem":"信息化战争最突出的特点是作战体系、作战行动和指挥控制的一体化，作战体系的一体化是一体化作战的基础。","answer":true,"explain":""},{"id":"J100","no":100,"chapter":"第五章　信息化战争","stem":"同近战相比，实施非接触作战能够真正达成\"你打我时打不着，我打你时跑不掉\"的作战目的，以较小代价获取较大胜利。","answer":true,"explain":""}],"material":[{"id":"M1","title":"从近代屈辱到民族复兴：国防的历史启示","chapter":"材料题","material":["材料一　1840 年英国发动鸦片战争，1842 年清政府被迫签订《南京条约》，割让香港岛、赔款、开放五口通商，中国开始沦为半殖民地半封建社会。1856—1860 年第二次鸦片战争，英法联军攻入北京，焚毁圆明园。1894 年甲午战争失败，1895 年签订《马关条约》，割台湾、澎湖、辽东，赔款两亿两白银。1900 年八国联军侵华，1901 年签订《辛丑条约》。","材料二　1931 年九一八事变，日本侵占我国东北；1937 年七七事变，全面侵华战争爆发。经过十四年抗战，中国人民终于取得近代以来反抗外敌入侵的第一次完全胜利。","材料三　新中国成立后，我国先后建立起门类齐全、综合配套的国防科技工业体系，人民解放军现代化、正规化、革命化建设取得突破性进展，国防后备力量建设长足发展。2020 年前后，我国国防和军队现代化建设进入新阶段，\"强军兴军开创新局面\"。"],"asks":[{"q":"设问（1）：结合材料一、二，说明中国国防历史给我们留下了哪些启示。","points":["①政治清明是国防巩固的根本。近代中国政治腐败、吏治废弛，虽有北洋水师的坚船利炮，仍不免甲午之败，说明没有清明的政治，再好的装备也形不成国防实力。","②经济发展是国防强盛的基础。两次鸦片战争时期，中国仍是农业国，财政拮据、工业薄弱，无力支撑近代战争消耗，国防的落后本质上是经济与技术的落后。","③国家统一、民族团结是国防强大的关键。近代中国军阀割据、一盘散沙，日本正是利用中国的分裂状态步步蚕食；而抗日民族统一战线形成后，全民族抗战才赢得胜利。","④军事技术优劣对国防成败有重要影响。从\"船坚炮利\"到信息化武器装备，技术代差直接决定战场主动权，落后就要挨打。","⑤国防必须有强大的精神支撑。抗战的胜利证明，全民国防观念、民族凝聚力和战斗精神，是物质条件之外决定国防成败的深层力量。"],"bolds":[["政治清明是国防巩固的根本。"],["经济发展是国防强盛的基础。"],["国家统一、民族团结是国防强大的关键。"],["军事技术优劣对国防成败有重要影响。"],["国防必须有强大的精神支撑。"]]},{"q":"设问（2）：为什么说国防是国家生存与发展的安全保障？","points":["①生存与发展是国家的两大基本利益，二者互为条件、互相依存。生存是人类繁衍延续的第一需要，是发展的前提；发展是国家繁荣富强的根本途径，是生存的条件。","②两大利益的实现都离不开国防。国家的生存与发展，离不开主权独立、领土完整、安全统一和稳定。确保内政不被干涉、主权不被侵犯、领土不被分裂和占领，实现祖国统一、长治久安和人民安居乐业，都不能没有强大的国防。","③历史反复证明这一结论。近代中国有国无防，任人宰割；新中国建立巩固的国防后，才赢得和平建设的外部环境。国防为国家安全提供保障、为国家独立自主提供基础、为国家繁荣发展提供条件。"],"bolds":[["生存与发展是国家的两大基本利益，二者互为条件、互相依存。"],["两大利益的实现都离不开国防。"],["历史反复证明这一结论。"]]}]},{"id":"M2","title":"军民融合发展上升为国家战略","chapter":"材料题","material":["材料　2016 年，在中央政治局审议通过后，中共中央、国务院和中央军委印发《关于经济建设和国防建设融合发展的意见》，把军民融合正式上升为国家战略。习近平指出：\"把军民融合发展上升为国家战略，是我们长期探索经济建设和国防建设协调发展规律的重大成果，是从国家安全和发展战略全局出发作出的重大决策。\""],"asks":[{"q":"设问（1）：简述军民融合发展上升为国家战略的时代背景。","points":["①理论背景：这是我国长期探索经济建设和国防建设协调发展规律的重大成果，是把\"富国\"与\"强军\"统一起来的历史经验总结。","②战略需求：是我国安全和发展相统一的战略需求，是从国家安全和发展战略全局出发作出的重大决策。任何富有生命力的发展战略，都是国家战略需求与历史规律相结合的产物。","③时代条件（三个形态变化）：与战争形态信息化、技术形态军民通用化、经济形态高度市场化紧密结合。战争形态信息化使军用技术与民用技术的界限日益模糊，技术形态军民通用化使\"民为军用\"成为可能，经济形态市场化则为融合提供了体制条件。","④现实意义：对于破解诸多发展难题、实现民族复兴具有重大现实意义；军民融合已成为各国加速发展国力军力的共同选择。"],"bolds":[["理论背景："],["战略需求："],["时代条件（三个形态变化）："],["现实意义："]]},{"q":"设问（2）：为什么说军民融合发展是\"兴国之举、强军之策\"？","points":["①从战斗力生成看：科技是核心战斗力，人民军队要实现由大向强的\"关键一跃\"，\"关键踏板\"就是科技创新。军民融合能把国家科技实力快速转化为军事能力。","②从资源配置看：避免重复建设、提高国防建设质量效益，把国防需求嵌入国家经济社会发展体系，实现一份投入、两份产出。","③从安全与发展关系看：坚持发展和安全兼顾、富国和强军统一，形成全要素、多领域、高效益的军民融合深度发展格局，构建一体化的国家战略体系和能力。","④从国际经验看：军民融合已成为各国加速发展国力军力的共同选择，谁融合得好，谁就能在军事竞争中占据主动。"],"bolds":[["从战斗力生成看："],["从资源配置看："],["从安全与发展关系看："],["从国际经验看："]]}]},{"id":"M3","title":"\"先发制人\"与\"印太战略\"","chapter":"材料题","material":["材料一　2002 年 9 月，美国正式推出\"先发制人\"战略，宣称美国必须\"在威胁进入美国边界前发现和摧毁之\"，将争取国际社会的支持，必要时\"果断地单独采取行动，行使自卫权力\"，对恐怖主义分子实施\"先发制人\"的打击。这放弃了以往只有在自身受到直接威胁时才使用武力的原则。","材料二　近年来，美国提出\"印太战略\"，其战略考量包括：适应国际地缘政治的变化；主动塑造\"印太\"战略格局；实现印太地区的\"自由开放\"。"],"asks":[{"q":"设问（1）：什么是美国的\"先发制人\"战略？其实质是什么？","points":["①含义：作为一种指导美国\"反恐\"行动的军事战略，\"先发制人\"是指以强大的军事实力为支撑，以国家核心利益为尺度，以绝对安全为目标，采取一种超前性和进攻性的战略态势，在恐怖主义势力和\"敌对国家\"对美国产生实质性威胁前将之摧毁。","②实质：是美国追求绝对安全、谋求单极霸权的战略表现。它把\"威胁\"的判定权单方面握在自己手中，以\"自卫\"之名行先发打击之实，突破了国际法和联合国集体安全体制的约束，是霸权主义和强权政治的典型形态。","③影响：加剧了国际战略力量失衡，刺激军备竞赛，为大国干涉他国内政提供了\"战略借口\"，也使国际安全环境的不确定性上升。"],"bolds":[["含义："],["实质："],["影响："]]},{"q":"设问（2）：\"印太战略\"的提出有哪些战略考量？对我国安全环境有何影响？","points":["①战略考量：一是适应国际地缘政治的变化，把战略重心从\"亚太\"扩展到\"印太\"；二是主动塑造\"印太\"战略格局，通过强化同盟体系与伙伴网络占据格局主导权；三是实现印太地区的\"自由开放\"，以规则话语权约束新兴大国。","②对我国的影响：其一，我国周边安全压力上升，海上方向成为大国博弈的焦点，东海、南海、台海问题被串联起来；其二，美国借\"印太\"强化美日、美澳、美印等双边多边安排，我国面临的联盟体系压力增大；其三，我国\"一带一路\"建设和海上通道安全面临更多干扰。","③应对思路：坚持\"与邻为善、以邻为伴\"的周边外交方针，深化与周边国家的互利合作；坚持积极防御的军事战略方针，提高维护海洋权益与国家统一的能力；坚持新安全观（互信、互利、平等、协作），以合作促安全，破解\"零和\"叙事。"],"bolds":[["战略考量："],["对我国的影响："],["应对思路："]]}]},{"id":"M4","title":"台湾问题：内政、法理与战略","chapter":"材料题","material":["材料一　1943 年，中、美、英三国发表《开罗宣言》，明确指出日本用武力从中国夺去的东北、台湾、澎湖列岛等中国领土，战后必须归还中国。1945 年《波茨坦公告》重申《开罗宣言》必须实施。","材料二　1950 年，美国总统杜鲁门命令第七舰队开赴台湾海峡，武装干涉中国内政。1971 年，联合国大会通过第 2758 号决议，恢复中华人民共和国在联合国的一切合法权利。","材料三　2005 年 3 月，全国人大通过《反分裂国家法》，以法律的形式明确了捍卫国家统一、反对分裂的决心。中国政府坚持\"一个中国\"原则，坚持\"一国两制、和平统一\"的基本方针，不承诺放弃使用武力。"],"asks":[{"q":"设问（1）：结合材料说明台湾问题的由来与实质。","points":["①法理上台湾自古是中国领土。《开罗宣言》《波茨坦公告》明确规定台湾、澎湖归还中国，战后中国政府恢复对台湾行使主权，具有国际法效力。","②台湾问题的产生是内战遗留与外部干涉的结果。1949 年国民党退据台湾，1950 年美国第七舰队侵入台湾海峡，使纯属中国内政的问题被人为国际化。","③实质：台湾问题的本质是中国的内政问题，是分裂与反分裂、\"台独\"与反\"台独\"的斗争；同时它又是中美关系中最重要、最敏感的核心问题。"],"bolds":[["法理上台湾自古是中国领土。"],["台湾问题的产生是内战遗留与外部干涉的结果。"],["实质："]]},{"q":"设问（2）：解决台湾问题、实现祖国统一有何重大意义？我国的基本立场是什么？","points":["①安全意义：台湾历来被称为\"东南之锁钥\"\"腹地之屏蔽\"，两岸统一可以极大地改善我国周边安全环境，使美国以台湾为枢纽构建的针对中国的新月形战略包围圈土崩瓦解。","②发展意义：两岸统一事关我国重大安全利益和长远发展利益，可以增强综合国力、提升我国的国际地位。","③民族意义：实现祖国完全统一是中华民族伟大复兴的必然要求，台湾问题不能无限期拖延下去。","④基本立场：坚持\"一个中国\"原则，这是发展两岸关系、实现和平统一的基础；坚持\"一国两制、和平统一\"的基本方针，这是实现两岸统一的最佳方式；不承诺放弃使用武力，统一是和平的前提；坚决反对\"台独\"分裂活动，在军事上贯彻\"文攻武备\"的反\"台独\"斗争总方略。"],"bolds":[["安全意义："],["发展意义："],["民族意义："],["基本立场："]]}]},{"id":"M5","title":"南海：资源、通道与主权","chapter":"材料题","material":["材料　南海总面积约 360 万平方千米，南海诸岛包括东沙、西沙、中沙、南沙四大群岛，其中南沙群岛分布最广、岛礁数量最多。目前南沙海域呈现\"六国七方\"控制的局面，岛屿被侵占、海域被分割、资源被掠夺的情况相当严重。2010 年 7 月，美国国务卿在出席东盟地区论坛外长会议时表示南海争端事关美国\"国家利益\"，这是美国政府首次公开明确表示介入南海争端。"],"asks":[{"q":"设问（1）：南海对于我国具有怎样的战略价值？当前争议的焦点是什么？","points":["①资源价值：南海蕴藏丰富的油气、渔业和矿产资源的开发潜力，是维护国家发展利益的重要空间。","②通道价值：南海是我国对外贸易和能源进口的主要海上通道，关系到国家经济命脉安全。","③安全价值：南海是我国南部的战略纵深和海洋方向的安全屏障，与台湾问题、东海问题相互关联，构成我国海洋安全整体。","④争议焦点：当前南海海域问题的争议主要是南沙问题，其关键是主权归属问题；同时存在岛礁被侵占、海域被分割、资源被掠夺的现状。"],"bolds":[["资源价值："],["通道价值："],["安全价值："],["争议焦点："]]},{"q":"设问（2）：我国处理南海问题的方针是什么？如何应对外部势力介入？","points":["①方针：\"主权属我、搁置争议、共同开发\"。主权属我是前提，搁置争议是策略，共同开发是途径。","②法理依据：依据《联合国海洋法公约》，沿海国享有 200 海里专属经济区和大陆架权利；我国对南海诸岛及其附近海域拥有无可争辩的主权。","③应对外部介入：坚持南海争议由直接当事国通过谈判协商解决，反对域外国家插手；推进与东盟国家的\"南海行为准则\"磋商；加强海上执法与防卫力量建设，提高维权能力；以合作促安全，通过共同开发、海上搜救、渔业合作等积累互信。","④战略定力：我国坚持永不称霸、永不扩张，同时坚持\"人不犯我、我不犯人\"，在维护主权问题上不退让。"],"bolds":[["方针："],["法理依据："],["应对外部介入："],["战略定力："]]}]},{"id":"M6","title":"伊拉克战争：一场典型的信息化战争","chapter":"材料题","material":["材料　2003 年伊拉克战争，美英联军在开战之初即以天基、空基、海基和陆基等各种侦察、监视、预警、通信手段，夺取制空制天权；以信息网络把指挥、控制、通信、情报、监视、侦察联为一体；以精确制导武器对伊拉克的指挥中心、通信枢纽实施\"斩首\"式打击；地面部队以信息主导下的新战术快速突进。伊军指挥体系迅速瘫痪，部队失去战场信息，抵抗软弱。"],"asks":[{"q":"设问（1）：为什么说伊拉克战争是一场典型的信息化战争？","points":["①战场信息网络化。美英联军以 C4ISR 系统把侦察、指挥、打击、保障联为一体，实现了战场态势的实时共享。","②信息主导下的新战术。作战行动围绕争夺制信息权展开，先瘫痪对方指挥体系，再实施快速突击，改变了传统的线式推进模式。","③信息能量施放的高效空袭。以精确制导武器实施\"点穴式\"打击，用少量弹药达成瘫痪效果，体现了\"信息流\"控制\"能量流\"。","④现代战争的信息\"斩首\"方式。直接攻击敌方指挥控制中心这一\"重心\"，达成\"系统对抗、结构破坏\"的效果。","⑤从战争形态看。战争以机械化装备平台为载体，大量使用信息化武器和信息技术，以信息为主导、以能量为后盾、以网络为神经触角，符合信息化战争的基本特征。"],"bolds":[["战场信息网络化。"],["信息主导下的新战术。"],["信息能量施放的高效空袭。"],["现代战争的信息\"斩首\"方式。"],["从战争形态看。"]]},{"q":"设问（2）：信息化战争是否改变了战争的政治本质和暴力本质？为什么？","points":["①没有改变战争的政治本质。信息化战争仍然是政治通过暴力手段的继续，仍然是流血的政治，仍然是\"用来解决阶级、民族、国家和国家、政治集团和政治集团之间矛盾的最高的斗争形式\"。战争与和平的界限没有消失，政治动机仍然是判定战争正义性的主要标准。","②没有改变战争的暴力本质。虽然信息化战争强调瘫痪而非歼灭、强调\"不战而屈人之兵\"，但作战手段从毁伤机制上仍分为硬杀伤型与软杀伤型两类，最终仍以暴力强制为基础，只是暴力的表现形式更隐蔽、更精准。","③改变的是战争形态，不是战争本质。信息化战争改变的是武器装备、作战样式、指挥方式，即战争的技术形态；而战争的政治属性、阶级属性、暴力属性由战争的社会性质决定，不因技术手段变化而消失。这也正是信息化战争\"变\"与\"不变\"的辩证关系。"],"bolds":[["没有改变战争的政治本质。"],["没有改变战争的暴力本质。"],["改变的是战争形态，不是战争本质。"]]}]},{"id":"M7","title":"军事高技术如何改写战争","chapter":"材料题","material":["材料一　1991 年海湾战争，多国部队以电子战先行、精确制导武器为主打，42 天结束地面作战，颠覆了人们对战争规模的认知。","材料二　1999 年科索沃战争，北约以空中精确打击为主，未投入地面部队即达成政治目的，被称为\"空袭制胜\"的典型。","材料三　我国北斗卫星导航系统具备短报文通信、精密授时、定位精度高、容纳用户数量大等功能，在运动目标定位导航、武器载具发射位置快速定位、人员搜救、水上排雷等方面广泛运用。"],"asks":[{"q":"设问（1）：结合材料说明军事高技术对现代战争产生了哪些影响。","points":["①作战空间空前扩大。战场由陆、海、空扩展到天、电、网，形成多维一体的作战空间。","②作战效能极大提高，战争节奏加快。精确制导武器效费比通常为常规炸弹的 25～30 倍，直接命中率在 50% 以上，使\"发现即摧毁\"成为可能，战争进程明显缩短。","③推进作战样式持续演变。由大规模消耗战转向\"系统对抗、结构破坏\"的瘫痪战、精确战、非接触作战。","④促进指挥控制智能化、自动化。C4ISR 系统成为作战的\"神经中枢\"，指挥周期缩短、指挥效率提高。","⑤制信息权成为作战取胜的关键。电子战、网络战先行，信息优势决定行动自由。","⑥战争消耗巨大。武器装备研制、采购、维修费用高，人员培训费用高，战场物资消耗巨大，一般国家难以承受。"],"bolds":[["作战空间空前扩大。"],["作战效能极大提高，战争节奏加快。"],["推进作战样式持续演变。"],["促进指挥控制智能化、自动化。"],["制信息权成为作战取胜的关键。"],["战争消耗巨大。"]]},{"q":"设问（2）：面对世界新军事变革，我国应如何应对？","points":["①坚持科技强军。科技是核心战斗力，必须向科技创新要战斗力，重点发展以信息技术为核心的高技术，掌握\"撒手锏\"。","②加强信息化战争理论研究。军事理论是战争的先导，要研究信息化战争的指导规律，建立和完善战略指导理论体系。","③培养高素质新型军事人才。信息化战争的关键是人才，要造就一大批高素质的新型军事人才。","④构建中国特色现代作战体系。推进武器装备标准化、通用化、系列化、规格化，先搞基本型再改型，梯次换装、新旧搭配。","⑤坚持自力更生为主、积极引进为辅。在自主创新的基础上引进先进技术与设备，提高国防科技水平。","⑥坚持军民融合。把国防建设融入国家经济社会发展体系，形成全要素、多领域、高效益的深度融合格局。"],"bolds":[["坚持科技强军。"],["加强信息化战争理论研究。"],["培养高素质新型军事人才。"],["构建中国特色现代作战体系。"],["坚持自力更生为主、积极引进为辅。"],["坚持军民融合。"]]}]},{"id":"M8","title":"国防动员：把潜力变成实力","chapter":"材料题","material":["材料　国防动员是国家根据国防的需要，使社会诸领域全部或部分由平时状态转入战争状态或紧急状态所进行的活动。1998 年抗洪、2008 年汶川抗震救灾、2020 年抗击新冠疫情中，我国都曾大规模征用交通运输、医疗卫生、通信和物资保障力量，迅速把社会资源转化为应对危机的实际能力。"],"asks":[{"q":"设问（1）：国防动员的地位和作用是什么？","points":["①国防动员是确定战略目的的重要依据。战略目的的确定必须建立在可动员的国防潜力之上。","②国防动员是国家迅速实现平战转换的根本措施。它使社会诸领域由平时状态转入战时状态，是战争活动的重要组成部分和前提条件。","③国防动员是保障战时军需民用的主要手段。通过人力、物力、财力的统一调度，支撑战争的持续进行。","④国防动员是调度和转化国防潜力应对战争或其他危机的基本形式和措施，是国防行为的重要组成部分。动员能力平时是威慑，战时是战力。"],"bolds":[["国防动员是确定战略目的的重要依据。"],["国防动员是国家迅速实现平战转换的根本措施。"],["国防动员是保障战时军需民用的主要手段。"],["国防动员是调度和转化国防潜力应对战争或其他危机的基本形式和措施，是国防行为的重要组成部分。"]]},{"q":"设问（2）：国防动员包括哪些基本内容？","points":["根据动员领域的不同，国防动员可分为：","①武装力量动员——人民解放军动员、人民武装警察部队动员和民兵动员，是动员的核心；","②国民经济动员——工业、农业、交通、财政金融、邮电通信、医疗卫生等部门转入战时体制，是动员的基础；","③人民防空动员——发动和组织人民群众防备敌人突袭，对增强国家总体防御能力具有重要战略意义；","④交通运输动员——调集交通力量保障战争需要；","⑤信息资源动员与政治动员——前者保障信息优势，后者凝聚民心士气。","此外，按规模可分为全国动员与局部动员，按方式可分为公开动员与秘密动员，按时间可分为初期动员与持续动员。"],"bolds":[[],["武装力量动员"],["国民经济动员"],["人民防空动员"],["交通运输动员"],["信息资源动员","政治动员"],[]]}]}],"discuss":[{"id":"D1","title":"大学生为什么必须学习国防知识？","chapter":"论述题","framework":"法定依据 → 国际形势 → 人才培养 → 后备力量，四层递进，最后落到\"个人成长与国家需要的统一\"。","points":["①贯彻落实法律法规的要求。《国防教育法》规定，普及和加强国防教育是全社会的共同责任，学校国防教育是全民国防教育的基础，是实施素质教育的重要内容。高等学校应当设置适当的国防教育课程，并将课堂教学与军事训练相结合。《宪法》《兵役法》也明确，依照法律服兵役和参加民兵组织是公民的光荣义务。大学生参加军事训练、学习国防知识，是履行法定公民义务的具体形式。","②适应当前国际形势的需要。当今世界多极化成为主流，军备竞赛由数量竞争转为质量竞争。尽管和平与发展仍是时代主题，但霸权主义和强权政治依然存在，国际敌对势力处心积虑遏制中国发展、推行西化分化，并把战略重点放在台湾、西藏、新疆等方向。大学生不了解国防，就难以看清国家安全形势的实质。","③培养学生德智体美劳全面发展的需要。国防知识的性质决定了它具有很强的德育功能。通过国防教育，学生可以系统学习无产阶级的国家观、战争观和方法论，学习人民军队的建军原则和光荣传统，接受爱国主义、革命英雄主义精神的熏陶；紧张而有规律的军训生活、艰苦而严格的技能训练，既能磨炼意志，又能增强体质。","④加强国防后备力量建设的需要。坚持走精干的常备军与强大的国防后备力量相结合的道路，是我国国防现代化建设的必由之路，是党中央、中央军委从加强国防后备力量建设出发作出的战略决策。大学生是后备兵员的重要来源，学生军训是加强国防后备力量建设的战略措施。","⑤提高学生综合素质的有效途径。国防教育兼有知识传授、意志磨炼、纪律养成、团队协作多重功能，是提高学生综合素质的有效途径。对个人而言，这也是把自身成长与国家需要统一起来的最好切口。"],"bolds":[["贯彻落实法律法规的要求。"],["适应当前国际形势的需要。"],["培养学生德智体美劳全面发展的需要。"],["加强国防后备力量建设的需要。"],["提高学生综合素质的有效途径。"]]},{"id":"D2","title":"国防的含义、基本要素与我国的国防政策","chapter":"论述题","framework":"概念（是什么）→ 四要素（主体、对象、目的、手段）→ 我国国防政策（怎么做的），层层收束。","points":["①含义。国防是国家为防备和抵抗侵略、制止武装颠覆，保卫国家的主权、统一、领土完整和安全所进行的军事活动，以及与军事有关的政治、经济、外交、科技、教育等方面的活动。现代国防是一个发展的概念，具有鲜明的时代性。","②主体是国家。国防的主体是国家，国防是随着国家的产生而产生的。国防活动由国家组织，公民和组织依法承担国防义务。","③对象是侵略和武装颠覆。《国防法》规定，国防的对象是\"防备和抵抗侵略、制止武装颠覆\"。","④目的是捍卫主权、统一、领土完整和安全。其中主权居第一位，统一是重要任务，领土是国家行使主权的对象，安全是主要目的之一。","⑤手段是军事及与军事有关的政治、经济、外交、科技、教育等活动。边防和海防是国防的重要内容；国防设施是国防的物质屏障，平时具有制约敌对力量的威慑作用，战时是打击敌人、抵抗侵略的重要依托。","⑥我国的国防政策。坚持走中国特色强军之路，全面推进国防和军队现代化；提高国防建设质量和效益；加强军队党的建设；军队一切工作都向能打仗、打胜仗聚焦；坚持富国和强军相统一。我国国防属自卫型，贯彻积极防御的军事战略方针，永不称霸、永不扩张。"],"bolds":[["含义。"],["主体是国家。"],["对象是侵略和武装颠覆。"],["目的是捍卫主权、统一、领土完整和安全。"],["手段是军事及与军事有关的政治、经济、外交、科技、教育等活动。"],["我国的国防政策。"]]},{"id":"D3","title":"试述中国国防历史的启示","chapter":"论述题","framework":"四句\"根本—基础—关键—影响\"，每句配一个史实，最后合到\"强国必须强军\"。","points":["①政治清明是国防巩固的根本。政治腐败必然导致国防废弛。晚清政治黑暗、吏治败坏，北洋水师成军时号称亚洲第一，却因体制腐朽、指挥失当而全军覆没。反之，新中国成立后政治清明、上下同心，国防建设才走上正轨。","②经济发展是国防强盛的基础。国防的实力基础在经济。近代中国是农业国，财政困窘、工业薄弱，无力支撑近代化战争；今天我国建立起门类齐全、综合配套的国防科技工业体系，正是经济实力支撑的结果。","③国家统一、民族团结是国防强大的关键。分裂则弱、统一则强。近代军阀割据、一盘散沙，列强得以各个击破；抗日民族统一战线形成后，全民族抗战才取得近代以来反侵略的第一次完全胜利。","④军事技术优劣对国防成败具有重要影响。从冷兵器到火器、从机械化到信息化，技术代差直接转化为战场胜负。必须坚持科技强军，向科技创新要战斗力。","⑤启示的归宿：强国必须强军。巩固国防和强大人民军队，是新时代坚持和发展中国特色社会主义、实现中华民族伟大复兴的战略支撑。必须坚持富国与强军相统一，走中国特色强军之路。"],"bolds":[["政治清明是国防巩固的根本。"],["经济发展是国防强盛的基础。"],["国家统一、民族团结是国防强大的关键。"],["军事技术优劣对国防成败具有重要影响。"],["启示的归宿：强国必须强军。"]]},{"id":"D4","title":"我国国防建设的主要成就与军民融合发展战略","chapter":"论述题","framework":"四项成就（军队建设、科技工业、后备力量、强军新局面）→ 一条主线（军民融合）→ 一个目标（世界一流军队）。","points":["①军队建设取得突破性进展。中国人民解放军的现代化、正规化、革命化建设取得突破性进展。2016 年按照\"军委管总、战区主战、军种主建\"的总原则，将原四总部改革为军委办公厅、联合参谋部、政治工作部、后勤保障部、装备发展部、训练管理部、国防动员部、纪律检查委员会、审计署等 15 个职能部门，形成\"军委—战区—部队\"的作战指挥体系和\"军委—军种—部队\"的领导管理体系。","②形成了门类齐全、综合配套的国防科技工业体系。从\"两弹一星\"到载人航天、北斗导航、航母入列、隐身战机，我国已具备自主研制先进武器装备的能力。","③国防后备力量建设取得长足发展。预备役部队和民兵建设不断规范，学生军事训练制度化，国防动员体系逐步完善。","④强军兴军开创新局面。政治建军、改革强军、科技兴军、依法治军协同推进，军队组织形态、军事力量体系、军事政策制度实现整体性重塑。","⑤军民融合是贯穿其中的主线。2016 年军民融合发展正式上升为国家战略。它是我国长期探索经济建设和国防建设协调发展规律的重大成果，是与战争形态信息化、技术形态军民通用化、经济形态高度市场化紧密结合的产物，对于破解发展难题、实现民族复兴具有重大现实意义。","⑥目标指向。力争到 2035 年基本实现国防和军队现代化，到本世纪中叶把人民军队全面建成世界一流军队。"],"bolds":[["军队建设取得突破性进展。"],["形成了门类齐全、综合配套的国防科技工业体系。"],["国防后备力量建设取得长足发展。"],["强军兴军开创新局面。"],["军民融合是贯穿其中的主线。"],["目标指向。"]]},{"id":"D5","title":"如何理解军事思想的含义、特点和作用","chapter":"论述题","framework":"下定义 → 四个特点（阶级性、实践性、时代性、继承性）→ 三大作用。","points":["①含义。军事思想是关于战争和军事问题的高层次的系统的理性认识，它揭示战争的本质、战争的基本规律以及进行战争的指导规律，阐明军事和国防建设的基本理论和原则，从总体上反映研究战争和军事问题的成果。","②阶级性。军事是以准备和实施战争为中心的社会活动，必然涉及社会的政治、经济、科学技术、文化教育以及意识形态等各个方面，因而军事思想本身有着明显的阶级性。","③实践性。军事思想来源于战争和军事实践，又对战争和军事实践起着巨大的指导作用，并在战争和军事实践中受到检验、得到发展。毛泽东指出：\"一切带有原则性的军事规律或军事理论，都是前人或者今人做的关于过去战争经验的总结。\"","④时代性。任何军事思想都是一定历史发展阶段的产物，不同历史时期的军事思想各有自己的特征。","⑤继承性。军事思想是在继承与发展的辩证运动中不断向前发展的，人类的军事思想总是在激烈的竞争中相互借鉴。","⑥作用是军事实践的指南。军事思想之所以能指导实践，就在于它是军事实践的能动反映，是实践经验的理论概括，并揭示了军事领域的一般规律；指导实践的军事思想是否正确，决定着军事实践的成败。","⑦作用是研究各军事学科的理论基础。它为应用理论研究指明方向、确定基本原则和方法；应用理论研究则是基础理论研究的深化。","⑧作用是军队和国防现代化建设的根本指针。适应现实军事斗争的需要，指导现实的国防、军队建设和军事斗争，是军事思想的强大生命力所在。"],"bolds":[["含义。"],["阶级性。"],["实践性。"],["时代性。"],["继承性。"],["作用是军事实践的指南。"],["作用是研究各军事学科的理论基础。"],["作用是军队和国防现代化建设的根本指针。"]]},{"id":"D6","title":"军事思想的发展规律有哪些","chapter":"论述题","framework":"四条规律，每条\"依赖—竞争—继承—哲学\"各一句，配例证。","points":["①军事思想的发展依赖于军事实践，特别是战争实践。战争实践是军事思想产生和发展的源泉。中国革命战争的特殊性，孕育了毛泽东军事思想；信息化战争的实践，催生了信息作战理论。","②军事思想在激烈尖锐的相互对抗竞争中发展。战争是敌我双方的对抗，军事思想在\"矛\"与\"盾\"的交替较量中螺旋上升：坦克出现催生反坦克战术，雷达出现催生电子对抗，隐身技术出现又催生反隐身技术。","③军事思想在继承和借鉴优秀成果中发展。任何军事思想都不能凭空产生。孙子\"知彼知己\"、克劳塞维茨\"战争是政治的继续\"，都被后世反复继承、改造和发展。","④军事思想在与哲学思想的相互促进中发展。军事思想受哲学世界观和方法论的支配。辩证唯物主义与历史唯物主义，是毛泽东军事思想观察和指导战争的根本方法。"],"bolds":[["军事思想的发展依赖于军事实践，特别是战争实践。"],["军事思想在激烈尖锐的相互对抗竞争中发展。"],["军事思想在继承和借鉴优秀成果中发展。"],["军事思想在与哲学思想的相互促进中发展。"]]},{"id":"D7","title":"毛泽东军事思想的科学含义与主要内容","chapter":"论述题","framework":"一个定义（科学理论体系）→ 三层\"是\"（结合产物、经验总结、集体智慧结晶）→ 五个组成部分（战争观方法论、人民军队、人民战争、战略战术、国防建设）。","points":["①科学含义。毛泽东军事思想是以毛泽东为主要代表的中国共产党人关于中国革命战争和国防问题的科学理论体系。","②它是马克思列宁主义基本原理和中国革命战争具体实践相结合的产物。马克思列宁主义揭示了自然和社会发展的普遍规律，为军事思想提供了科学的世界观和方法论。","③它是中国革命战争和国防建设、国防斗争实践经验的总结。其显著特点是鲜明的实践性，中国革命战争的伟大实践是它赖以产生和发展的源泉和基础。","④它是以毛泽东为主要代表的中国共产党人集体智慧的结晶。它是毛泽东思想的重要组成部分，是具有中国特色的马克思主义军事理论。","⑤主要内容（五个组成部分）：无产阶级的战争观和方法论；人民军队建设理论；人民战争思想；人民战争的战略战术；国防现代化建设理论。","⑥历史地位。它把中国军事思想发展到一个全新的阶段，是中国革命战争胜利和国防现代化建设的理论指南，在世界上影响和传播广泛，尤其对第三世界国家的民族解放斗争发挥了巨大作用。"],"bolds":[["科学含义。"],["它是马克思列宁主义基本原理和中国革命战争具体实践相结合的产物。"],["它是中国革命战争和国防建设、国防斗争实践经验的总结。"],["它是以毛泽东为主要代表的中国共产党人集体智慧的结晶。"],["主要内容（五个组成部分）："],["历史地位。"]]},{"id":"D8","title":"为什么必须坚持党对军队的绝对领导","chapter":"论述题","framework":"\"本质特征—政治优势—建军之本\"三定调，再讲历史根据与现实要求。","points":["①这是中国特色社会主义的本质特征。党的领导是中国特色社会主义最本质的特征，军队作为国家机器的核心组成部分，必须置于党的绝对领导之下，这是社会主义国家性质决定的。","②这是党和国家的重要政治优势。坚持党对军队的绝对领导，是我们建军的根本原则，是我们党的优良传统，是我军特有的政治优势，必须继续保持和发扬。","③这是人民军队的建军之本、强军之魂。我军是党缔造和领导的，从三湾改编\"支部建在连上\"开始，党对军队的领导就从组织上、制度上确立起来。军队的军魂就是党的绝对领导。","④这是历史检验过的真理。在血与火的斗争中，面对\"武装到牙齿\"的凶恶敌人，人民军队之所以越战越勇、越战越强，就是因为\"脚下有根、心中有魂\"，这个魂就是对党的赤胆忠心。","⑤这是新时代强军的根本要求。必须全面贯彻党领导军队的一系列根本原则和制度，确保部队绝对忠诚、绝对纯洁、绝对可靠。政治建军是我军的立军之本。"],"bolds":[["这是中国特色社会主义的本质特征。"],["这是党和国家的重要政治优势。"],["这是人民军队的建军之本、强军之魂。"],["这是历史检验过的真理。"],["这是新时代强军的根本要求。"]]},{"id":"D9","title":"习近平强军思想的主要内容","chapter":"论述题","framework":"按\"使命—目标—灵魂—要—基—布局—关键—动力—保障—路径\"十组关键词展开，最后落到\"能打仗、打胜仗\"。","points":["①强军使命：强国必须强军，巩固国防和强大人民军队是新时代坚持和发展中国特色社会主义、实现中华民族伟大复兴的战略支撑。","②强军目标：建设一支听党指挥、能打胜仗、作风优良的人民军队，同国家现代化进程相一致，力争到 2035 年基本实现国防和军队现代化，到本世纪中叶把人民军队全面建成世界一流军队。","③强军之魂：党对军队绝对领导是人民军队建军之本、强军之魂，必须全面贯彻党领导军队的一系列根本原则和制度。","④强军之要：军队是要准备打仗的，必须聚焦能打仗、打胜仗，创新发展军事战略指导，构建中国特色现代作战体系。","⑤强军之基：作风优良是我军鲜明特色和政治优势，必须加强作风建设、纪律建设，永葆人民军队性质、宗旨、本色。","⑥强军布局：坚持政治建军、改革强军、科技兴军、依法治军，更加注重聚焦实战、创新驱动、体系建设、集约高效、军民融合。","⑦强军关键：改革是强军的必由之路，必须推进军队组织形态现代化，构建中国特色现代军事力量体系。","⑧强军动力：创新是引领发展的第一动力，必须向科技创新要战斗力，建设创新型人民军队。","⑨强军保障：构建中国特色军事法治体系，推动治军方式根本性转变。","⑩强军路径：军民融合发展是兴国之举、强军之策，坚持发展和安全兼顾、富国和强军统一，构建一体化的国家战略体系和能力。"],"bolds":[["强军使命："],["强军目标："],["强军之魂："],["强军之要："],["强军之基："],["强军布局："],["强军关键："],["强军动力："],["强军保障："],["强军路径："]]},{"id":"D10","title":"新军事革命的内涵、动因与影响","chapter":"论述题","framework":"是什么（定义）→ 为什么（四个动因）→ 变什么（三个基本要素、四个特征）→ 怎么办。","points":["①内涵。新军事革命是指在工业社会走向信息社会的时代，以信息技术为核心的高技术的广泛运用，在军事领域引起武器装备、军事理论和组织体制等一系列根本变革，导致彻底改变战争形态和军队建设模式的一场革命。","②动因：高技术的强劲推动；大国战略需求的内在驱动；军事理论创新的牵引；战争实践的直接催生。","③三个基本要素：具有先进的武器系统；具有创新的军事学说；具有变革的体制编制。","④主要特征：军事变革发起的主动性、范围的广泛性、整体的系统性、发展的长期性。","⑤主要内容：创新军事理论、更新武器装备、改革军队编制体制、改变作战样式。","⑥影响。战争形态由机械化战争向信息化战争转变；军队组织向小型化、一体化、智能化发展；作战样式转向非线式、非接触、精确化；制信息权成为战场主动权的基础。","⑦应对。把握新军事革命的窗口期，坚持科技强军、人才强军，推进中国特色军事变革，实现由机械化向信息化的整体转型。"],"bolds":[["内涵。"],["动因："],["三个基本要素："],["主要特征："],["主要内容："],["影响。"],["应对。"]]},{"id":"D11","title":"信息化战争、信息战与信息作战的区别和联系","chapter":"论述题","framework":"三个概念各下一句定义 → 比较层次（战争形态 / 斗争领域 / 作战行动）→ 指出三者是\"形态—领域—行动\"的包含关系。","points":["①信息化战争是信息时代由信息化军队在陆、海、空、天、电、网等多维空间使用信息化武器装备进行的，以信息和知识为主要作战力量的战争。它是一个战争形态概念，回答\"打的是什么形态的战争\"。","②信息战有广义与狭义之分。广义的信息战已突破军事领域，是在国家安全层次上的战略信息战；狭义的信息战指军事领域的信息战，即敌对双方在军事领域内为夺取信息优势而进行的斗争。它是一个斗争领域概念，回答\"在哪个领域较量\"。","③信息作战的实质是以信息能为主要手段，以\"信息流\"控制\"能量流\"和\"物质流\"，剥夺敌方信息优势、保持己方信息优势，通过最终攻击敌方的认识与信念，迫使其放弃对抗意愿，从而在一定程度上达成\"不战而屈人之兵\"或\"少战而屈人之兵\"的效果。它是一个作战行动概念，回答\"具体怎么打\"。","④联系：三者是\"形态—领域—行动\"的层次包含关系。信息化战争是信息战与信息作战赖以存在的战争形态；信息战是信息化战争中贯穿全局的斗争领域；信息作战则是信息化战争的基本作战样式之一。信息化战争以信息为主导，信息战与信息作战的成效直接决定信息化战争的进程与结局。","⑤辨别要点：看到\"战争形态、多维空间、信息化军队\"选信息化战争；看到\"国家安全层次、夺取信息优势的斗争\"选信息战；看到\"信息流控制能量流、不战而屈人之兵\"选信息作战。"],"bolds":[["信息化战争","战争形态"],["信息战","斗争领域"],["信息作战","作战行动"],["联系："],["辨别要点："]]},{"id":"D12","title":"信息作战的本质、特征和基本规律","chapter":"论述题","framework":"本质三句 → 特征八个词（各配一句解释）→ 规律四条。","points":["①本质之一：信息作战是作战手段信息化的时代体现。它是信息技术嵌入作战体系后，作战手段由\"物质+能量\"主导转向\"信息主导\"的必然结果。","②本质之二：信息作战是信息时代争夺信息资源的信息暴力行动。它争夺的不是土地和人口，而是信息资源的获取权、控制权与使用权，其强制性以\"暴力\"为后盾。","③本质之三：信息作战是人类的冲突性交往在信息时代条件下的最高表现。它把人类冲突从物理空间延伸到认知与信息空间。","④主要特征：先导性（联合作战对信息支援的需求、制信息权的核心地位）；精确性（信息化武器装备、信息侦察、信息条件下火力打击与力量动员）；全程性（联合作战全程依赖信息支援）；高效性（打击目标有效、行动共时、装备先进）；全维性（战场空间、作战领域、作战行动全覆盖）；智能性（以信息为主导，系统信息与集成信息使智能性更突出）；多元化（联合作战方式与信息技术发展共同决定力量多元）；一体化（信息攻防一体、武器系统攻防一体、\"软打击\"与\"硬摧毁\"一体）。","⑤基本规律：争夺信息优势和制信息权是信息作战的根本目的和核心所在；信息作战只有在与硬杀伤手段紧密结合中才能发挥其特有功能；灵活巧妙地运用多种战法，是谋求信息作战优势的重要途径；技术创新和理论牵引是信息作战的强大动力和重要成因。"],"bolds":[["本质之一：信息作战是作战手段信息化的时代体现。"],["本质之二：信息作战是信息时代争夺信息资源的信息暴力行动。"],["本质之三：信息作战是人类的冲突性交往在信息时代条件下的最高表现。"],["主要特征："],["基本规律："]]},{"id":"D13","title":"信息化武器装备的特点及其对作战的影响","chapter":"论述题","framework":"定义 → 五个特点 → 八个影响，影响要落到\"战场空间、效能、节奏、样式、指挥、制信息权、消耗、理论\"。","points":["①定义。信息化武器装备是指信息技术对军事装备性能的提高及使用、操纵、指挥起主导作用，具有信息探测、传输、处理、控制、制导、对抗等功能的武器装备。","②特点：网络化、集成化（一体化）、精确化、隐身化、智能化。","③战场空间无限扩大。作战由陆海空扩展到天、电、网，形成多维一体的非线性战场。","④作战效能极大提高。精确制导武器的效费比通常为常规炸弹的 25～30 倍，直接命中率在 50% 以上。","⑤战斗节奏加快、时间缩短。\"发现即摧毁\"使战争进程大幅压缩，如海湾战争仅 42 天地面作战即告结束。","⑥推进现代作战样式持续演变。非接触作战、精确作战、网络空间作战、心理作战等新样式不断出现。","⑦促进指挥控制智能化发展。C4ISR 系统成为\"神经中枢\"，指挥周期缩短、决策效率提高。","⑧制信息权成为作战取胜的关键。只有掌握制信息权，军队才有行动自由。","⑨装备造价昂贵、战争消耗巨大。研制、采购、维修费用高，人员培训费用高，战场物资消耗巨大。","⑩促进现代作战理论创新发展。武器装备的变革倒逼军事理论、编制体制和作战方式的同步变革。"],"bolds":[["定义。"],["特点："],["战场空间无限扩大。"],["作战效能极大提高。"],["战斗节奏加快、时间缩短。"],["推进现代作战样式持续演变。"],["促进指挥控制智能化发展。"],["制信息权成为作战取胜的关键。"],["装备造价昂贵、战争消耗巨大。"],["促进现代作战理论创新发展。"]]},{"id":"D14","title":"信息化战争对国防建设的影响及我国的对策","chapter":"论述题","framework":"四个影响（科技工业、军事战略、装备更新、编制体制）→ 四项对策（理论、人才、科技政策、指挥系统）。","points":["①促进国防科技工业结构重新调整。各国把信息技术、电子计算机、微电子技术和各种柔性技术广泛应用于传统国防工业部门，使军工产品向\"轻、薄、短、小\"、性能更先进、效益更高的方向发展。","②引起军事战略思想不断变革。信息化战争要求把军事斗争准备的基点放在打赢信息化条件下的局部战争上，战略指导必须适应\"信息主导\"的新要求。","③加快武器装备更新换代。以信息化带动机械化，实现\"双重历史任务\"的复合发展。","⑤对策一：加强信息化战争理论研究。军事理论是战争的先导，要研究信息化战争的指导规律，建立和完善战略指导理论体系，研究以劣胜优的战法。","⑥对策二：培养高素质的信息国防人才。信息化战争发展面临的最严峻挑战是国防人才培养问题，世界上信息技术的竞争，关键是人才。要改善国防人才的知识结构、年龄结构，提高整体素质。","⑦对策三：确定新的国防科技政策。制定军事信息化发展战略，调整投资方向，跟踪信息技术发展大趋势，重点发展与国防工业有关的新科技工业群，建立具有中国特色的信息技术产业；武器装备研制坚持\"标准化、通用化、系列化、规格化\"，先搞基本型再改型。","⑧对策四：建立现代化的作战指挥系统。建成快速、高效、多功能、人机结合的指挥自动化系统，使其真正成为指挥部队作战的\"神经中枢\"。","⑨对策五：坚持军民融合与自主创新。把国防建设融入国家经济社会发展体系，在自力更生为主的基础上积极引进先进技术，形成军民融合深度发展格局。"],"bolds":[["促进国防科技工业结构重新调整。"],["引起军事战略思想不断变革。"],["加快武器装备更新换代。"],["对策一：加强信息化战争理论研究。"],["对策二：培养高素质的信息国防人才。"],["对策三：确定新的国防科技政策。"],["对策四：建立现代化的作战指挥系统。"],["对策五：坚持军民融合与自主创新。"]]},{"id":"D15","title":"我国周边安全环境的特点、挑战与对策","chapter":"论述题","framework":"\"总体缓和稳定\"定调 → 四大挑战 → 三大对策，最后回到\"和平发展\"。","points":["①总体判断：缓和与稳定是我国当前周边安全环境的主流。具体表现在：大规模外敌入侵的军事威胁已经消除或减弱；发展了同周边国家的睦邻友好关系；建立了多边的区域合作机制；解决了与大部分国家的边界问题。","②特点：我国是当今世界大国中地缘环境最复杂的国家之一；我国及周边是世界人口最密集、大国最集中的地区，也是世界热点和潜在热点最多的地区；陆海兼备、邻国众多，陆地边界 2.2 万千米、与 14 国接壤，海洋国土约 300 万平方千米。","③挑战一：祖国统一面临严峻形势。台湾问题关系中华民族的生存与发展，是我国当前面临的最迫切、最复杂的安全问题，也是中美关系中最重要、最敏感的核心问题。","④挑战二：海洋权益存在复杂纠纷。南海呈现\"六国七方\"控制局面，岛屿被侵占、海域被分割、资源被掠夺；东海大陆架划界与钓鱼岛争端未决。","⑤挑战三：边界争端尚未全部解决。中印边界全长约 2000 千米，分东、中、西三段，争议面积约 12.5 万平方千米，大部分争议地区被印度控制。","⑥挑战四：少数分裂势力影响边疆安全稳定。宗教极端势力、民族分裂势力、国际恐怖势力\"三股势力\"威胁国家领土完整和社会稳定。","⑦对策：坚持\"与邻为善、以邻为伴\"的周边外交方针；坚持新安全观，以互信、互利、平等、协作为核心，以合作促安全；坚持积极防御的军事战略方针，提高应对多种安全威胁、完成多样化军事任务的能力；坚持\"主权属我、搁置争议、共同开发\"处理海洋争端；坚决反对\"台独\"分裂活动，贯彻\"文攻武备\"总方略。"],"bolds":[["总体判断：缓和与稳定是我国当前周边安全环境的主流。"],["特点："],["挑战一：祖国统一面临严峻形势。"],["挑战二：海洋权益存在复杂纠纷。"],["挑战三：边界争端尚未全部解决。"],["挑战四：少数分裂势力影响边疆安全稳定。"],["对策："]]},{"id":"D16","title":"国际战略格局的演变与发展趋势","chapter":"论述题","framework":"概念 → 四次演变（威斯特伐利亚—维也纳—凡尔赛华盛顿—雅尔塔）→ 现状\"一超多强\" → 趋势\"多极化\"→ 曲折性原因。","points":["①概念。国际战略格局是指国际社会中战略力量之间在一定历史时期内相互联系、相互作用而形成的具有全球性的、相对稳定的力量对比结构及基本态势。其构成要素是国际战略力量。","②历史演变。大致经历\"威斯特伐利亚体系\"—\"维也纳体系\"—\"凡尔赛—华盛顿体系\"—\"雅尔塔体系（两极格局）\"四个阶段。历史表明，大国之间的战争往往是新格局产生的\"助产婆\"，格局总在单极与多极之间转换，单极格局难以长期存活。","③当前格局：一超多强。\"一超\"指美国，是当今世界对全球安全形势有决定性影响能力的唯一超级大国；\"多强\"指俄罗斯、欧盟、中国、日本等战略力量。1991 年苏联解体标志着两极格局结束。","④发展趋势：由一超多强向多极化演变。国际战略格局继续由一超多强向多极化演变；国际战略力量失衡的局面在短期内不会改变；全球反恐形势仍然严峻；热点问题将会持续升温。普遍认为未来将是多极格局，由美国、欧盟、俄罗斯、日本、中国等战略力量构成。","⑤多极化为何曲折。多极格局的形成取决于综合国力的消长和变化，是一个长期的渐进过程。冷战后流行的\"美、欧、中、日、俄五强鼎立\"看法，低估了中国以外其他发展中国家的地位和作用；21 世纪无论从政治、经济、文化各方面讲，都将是五彩纷呈的多元世界，因此多极化必然是长期、曲折、渐进的过程。"],"bolds":[["概念。"],["历史演变。"],["当前格局：一超多强。"],["发展趋势：由一超多强向多极化演变。"],["多极化为何曲折。"]]}]};
+</script>
+<script>
+/* 主观题按点给分：题内词频加权，通用词降权 + 分句语义覆盖；答得相近按比例给分 */
+(function (global) {
+  var PUNC = /[\s\u3000，。、；：""''‘’“”（）()《》〈〉【】\[\]{}<>!?,.;:'"`~@#$%^&*+=|\\/\-—–…·]/g;
+
+  function norm(s) {
+    return String(s == null ? '' : s).replace(PUNC, '');
+  }
+
+  function bigrams(s) {
+    var t = norm(s);
+    var arr = [];
+    for (var i = 0; i < t.length - 1; i++) arr.push(t.substr(i, 2));
+    return arr;
+  }
+
+  function uniqBigrams(s) {
+    var set = new Set();
+    bigrams(s).forEach(function (g) { set.add(g); });
+    return set;
+  }
+
+  // 普通覆盖率（导出备用）
+  function containment(user, ref) {
+    var R = uniqBigrams(ref);
+    if (!R.size || !norm(user)) return 0;
+    var U = uniqBigrams(user);
+    var hit = 0;
+    R.forEach(function (g) { if (U.has(g)) hit++; });
+    return hit / R.size;
+  }
+
+  var STOP = new Set([
+    '以及', '进行', '实现', '必须', '应该', '就是', '可以', '能够', '通过', '对于', '关于',
+    '其中', '这个', '这些', '那些', '各种', '一切', '不是', '而是', '具有', '形成', '成为',
+    '作为', '重要', '主要', '基本', '方面', '问题', '内容', '作用', '意义', '要求', '需要',
+    '根本', '关键', '基础', '核心', '前提', '条件', '措施', '途径', '目标', '任务', '原则',
+    '一是', '二是', '三是', '四是', '五是', '首先', '其次', '最后', '同时', '此外', '因此',
+    '所以', '但是', '然而', '并且', '而且', '坚持', '我国', '我们', '他们', '自己', '一个',
+    '这种', '那种', '这样', '那样', '不断', '进一步', '情况', '过程', '发展',
+    '含义', '实质', '影响', '背景', '表现', '原因', '对策', '特点', '地位', '必要性',
+    '可能性', '定义', '概念', '内涵', '理论背景', '战略需求', '现实意义', '时代条件',
+  ]);
+
+  // 去掉序号与“含义：”这类小标题，只留要点正文
+  function bodyOf(point) {
+    var s = String(point || '').replace(/^[①②③④⑤⑥⑦⑧⑨⑩\s]+/, '');
+    s = s.replace(/^(含义|实质|影响|背景|意义|表现|原因|对策|特点|内容|作用|地位|定义|概念|内涵|必要性|可能性)[：:]\s*/, '');
+    return s;
+  }
+
+  // 按标点切成短句：长句会稀释相似度，短句更容易识别“答到这层意思”
+  function clauses(text) {
+    return clausesRaw(text).filter(function (x) { return x.length >= 4; });
+  }
+  function clausesRaw(text) {
+    return String(text || '').replace(/^[①②③④⑤⑥⑦⑧⑨⑩\s]+/, '')
+      .split(/[，。；：!？]/)
+      .map(function (x) { return x.trim(); })
+      .filter(Boolean);
+  }
+
+  // 从要点正文抽核心词，作为命中锚点
+  function coreTerms(text) {
+    var clean = bodyOf(text);
+    var parts = clean.split(/[，。；：、（）()“”《》]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var out = [];
+    parts.forEach(function (p0) {
+      var p = p0.replace(/^(一是|二是|三是|四是|五是|首先|其次|再次|最后|同时|此外|因此|所以|但是|然而|并且|而且|坚持|必须|应该|要|应|可)/, '');
+      if (p.length >= 2 && p.length <= 12) out.push(p);
+      p.split(/[是的与和在对为把将使能要应可及以]/).forEach(function (x) {
+        x = x.trim();
+        if (x.length >= 2 && x.length <= 8) out.push(x);
+      });
+    });
+    var uniq = [];
+    for (var i = 0; i < out.length; i++) {
+      var t = out[i];
+      if (t.length < 2) continue;
+      if (STOP.has(t)) continue;
+      if (/^\d+$/.test(t)) continue;
+      if (/^[一二三四五六七八九十]+$/.test(t)) continue;
+      if (uniq.indexOf(t) >= 0) continue;
+      uniq.push(t);
+    }
+    return uniq.slice(0, 8);
+  }
+
+  var LABEL = /^(含义|实质|影响|意义|背景|表现|原因|对策|特点|内容|作用|地位|定义|概念|内涵|必要性|可能性|理论背景|战略需求|现实意义|时代条件|从.+看|在.+上)$/;
+
+  // 形如“强军使命：”的小标题必须点到，避免用相邻要点的口号蹭分
+  function headingOf(bolds) {
+    var arr = (bolds || []).map(function (x) { return String(x).trim(); }).filter(Boolean);
+    for (var i = 0; i < arr.length; i++) {
+      var x = arr[i];
+      if (/[：:]$/.test(x)) {
+        var t = x.replace(/[：:]$/, '');
+        if (t.length >= 3 && t.length <= 8 && !LABEL.test(t)) return t;
+      }
+    }
+    return '';
+  }
+
+  // 词频权重：只在本要点出现的词最值钱，全题都有的套话几乎不算分
+  function weightByDf(df, n) {
+    if (!df || !n) return 1;
+    if (df <= 1) return 1;
+    if (df === 2) return 0.45;
+    return 0.12;
+  }
+
+  function buildContext(points) {
+    var bdf = new Map();
+    var tdf = new Map();
+    points.forEach(function (p) {
+      uniqBigrams(p).forEach(function (g) { bdf.set(g, (bdf.get(g) || 0) + 1); });
+      new Set(coreTerms(p)).forEach(function (t) { tdf.set(t, (tdf.get(t) || 0) + 1); });
+    });
+    return { bdf: bdf, tdf: tdf, n: points.length };
+  }
+
+  function weightedSim(user, ref, ctx) {
+    var grams = bigrams(ref);
+    if (!grams.length) return 0;
+    var U = new Set(bigrams(user));
+    var total = 0, hit = 0;
+    for (var i = 0; i < grams.length; i++) {
+      var g = grams[i];
+      var w = ctx ? weightByDf(ctx.bdf.get(g) || 1, ctx.n) : 1;
+      total += w;
+      if (U.has(g)) hit += w;
+    }
+    return total ? hit / total : 0;
+  }
+
+  function weightedTermRatio(u, terms, ctx) {
+    var total = 0, hit = 0, hits = [];
+    terms.forEach(function (t) {
+      var w = ctx ? weightByDf(ctx.tdf.get(t) || 1, ctx.n) : 1;
+      total += w;
+      if (u.indexOf(norm(t)) >= 0) { hit += w; hits.push(t); }
+    });
+    return { ratio: total ? hit / total : 0, hits: hits };
+  }
+
+  function scorePoint(text, point, bolds, ctx) {
+    var u = norm(text);
+    if (u.length < 6) return { credit: 0, m: 0, terms: coreTerms(point), hits: [] };
+
+    var terms = coreTerms(point);
+    var tr = weightedTermRatio(u, terms, ctx);
+
+    var best = 0;
+    clauses(point).forEach(function (c) {
+      var v = weightedSim(text, c, ctx);
+      if (v > best) best = v;
+    });
+    var whole = weightedSim(text, point, ctx);
+    var sim = Math.max(best, whole * 0.95);
+
+    var m = 0.4 * tr.ratio + 0.6 * sim;
+
+    var hd = headingOf(bolds);
+    if (hd && String(text).indexOf(hd) < 0) m *= 0.12;
+
+    var credit = 0;
+    if (m >= 0.32) credit = 1;
+    else if (m >= 0.22) credit = 0.7;
+    else if (m >= 0.11) credit = 0.4;
+    else if (m >= 0.05) credit = 0.2;
+
+    return { credit: credit, m: m, terms: terms, hits: tr.hits };
+  }
+
+  function scoreAnswer(text, points, boldsList, max) {
+    var n = points.length || 1;
+    var each = max / n;
+    var ctx = buildContext(points);
+    var sum = 0;
+    var detail = [];
+    points.forEach(function (p, i) {
+      var r = scorePoint(text, p, boldsList ? boldsList[i] : null, ctx);
+      sum += r.credit * each;
+      detail.push({
+        point: p, credit: r.credit, m: r.m,
+        hits: r.hits, terms: r.terms,
+        got: Math.round(r.credit * each * 10) / 10,
+      });
+    });
+    var score = Math.min(max, sum);
+    var whole = weightedSim(text, points.join(''), ctx);
+    if (whole > 0.5 && score < max * 0.85) score += max * 0.05;
+    score = Math.min(max, score);
+    score = Math.round(score * 2) / 2;
+    return {
+      score: score, max: max, ratio: max ? score / max : 0,
+      detail: detail, coverage: whole,
+      hits: detail.filter(function (d) { return d.credit > 0; }).length,
+      total: n,
+    };
+  }
+
+  var API = {
+    scoreAnswer: scoreAnswer, scorePoint: scorePoint,
+    containment: containment, norm: norm, coreTerms: coreTerms,
+  };
+  global.SCORE = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = window.__QUESTIONS__ || { choice: [], judge: [], material: [], discuss: [] };
+  var S = window.SCORE;
+
+  /* ================= 基础工具 ================= */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function shuffle(a) {
+    var x = a.slice();
+    for (var i = x.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = x[i]; x[i] = x[j]; x[j] = t;
+    }
+    return x;
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtTime(ms) {
+    var t = Math.max(0, Math.floor(ms / 1000));
+    return pad2(Math.floor(t / 60)) + ':' + pad2(t % 60);
+  }
+  function round1(n) { return Math.round(n * 10) / 10; }
+  function fmtScore(n) { return Number.isInteger(n) ? String(n) : n.toFixed(1); }
+
+  /* ================= 图标 ================= */
+  var IC = {
+    practice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H19"/><path d="M8 7.5h7M8 11h5"/></svg>',
+    exam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="2.5"/><path d="M9 2.8h6v3.4H9z"/><path d="M8 11.5h8M8 15.5h5"/></svg>',
+    redo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.4 6.4"/><path d="M20 4v7h-7"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.6-6.5 9.5-6.5S21.5 12 21.5 12s-3.6 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>',
+    cross: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l2.95 6.2 6.75.92-4.95 4.72 1.23 6.66L12 17.72 6.02 20.9l1.23-6.66L2.3 9.52l6.75-.92z"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>',
+  };
+
+  /* ================= 题库索引 ================= */
+  var INDEX = {};
+  var LISTS = { choice: [], judge: [], material: [], discuss: [] };
+  var TYPE_NAME = { choice: '单选题', judge: '判断题', material: '材料题', discuss: '论述题' };
+  var TYPE_ORDER = { choice: 1, judge: 2, material: 3, discuss: 4 };
+  var FULL = { choice: 1, judge: 1, material: 2, discuss: 3 };
+  var PLAN = { choice: 20, judge: 20, material: 2, discuss: 3 };
+  var EXAM_COUNT = PLAN.choice + PLAN.judge + PLAN.material + PLAN.discuss;
+  var EXAM_MAX = PLAN.choice * FULL.choice + PLAN.judge * FULL.judge + PLAN.material * FULL.material + PLAN.discuss * FULL.discuss;
+  var TOTAL_Q = 0;
+
+  DATA.choice.forEach(function (q) { INDEX[q.id] = { type: 'choice', q: q }; LISTS.choice.push(q.id); });
+  DATA.judge.forEach(function (q) { INDEX[q.id] = { type: 'judge', q: q }; LISTS.judge.push(q.id); });
+  DATA.material.forEach(function (q) { INDEX[q.id] = { type: 'material', q: q }; LISTS.material.push(q.id); });
+  DATA.discuss.forEach(function (q) { INDEX[q.id] = { type: 'discuss', q: q }; LISTS.discuss.push(q.id); });
+  TOTAL_Q = LISTS.choice.length + LISTS.judge.length + LISTS.material.length + LISTS.discuss.length;
+
+  /* ================= 本地存储 ================= */
+  var STORE_KEY = 'mt_trainer_v1';
+  var store = loadStore();
+  function loadStore() {
+    var base = { wrong: { choice: [], judge: [], material: [], discuss: [] }, best: 0, rounds: 0 };
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && o.wrong) {
+          ['choice', 'judge', 'material', 'discuss'].forEach(function (t) {
+            if (!Array.isArray(o.wrong[t])) o.wrong[t] = [];
+          });
+          return { wrong: o.wrong, best: o.best || 0, rounds: o.rounds || 0 };
+        }
+      }
+    } catch (e) { /* 隐私模式下退化为内存 */ }
+    return base;
+  }
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { }
+  }
+  function wrongCount() {
+    return store.wrong.choice.length + store.wrong.judge.length + store.wrong.material.length + store.wrong.discuss.length;
+  }
+  function markWrong(key, isWrong) {
+    var t = INDEX[key] ? INDEX[key].type : null;
+    if (!t) return;
+    var arr = store.wrong[t];
+    var i = arr.indexOf(key);
+    if (isWrong && i < 0) arr.push(key);
+    if (!isWrong && i >= 0) arr.splice(i, 1);
+    saveStore();
+  }
+
+  /* ================= 状态 ================= */
+  var view = 'home';
+  var practice = { type: 'all', queue: [], idx: 0, answers: {}, reveal: {}, showPalette: false, started: false };
+  var exam = null;
+  var reviewKeys = [];
+  var timerId = null;
+
+  function go(v) {
+    view = v;
+    if (v !== 'exam' && v !== 'review') stopTimer();
+    window.scrollTo(0, 0);
+    render();
+  }
+
+  /* ================= 首页 ================= */
+  function viewHome() {
+    var wc = wrongCount();
+    var best = store.best ? fmtScore(store.best) : '—';
+    return '' +
+      '<div class="shell">' +
+      '<section class="hero">' +
+      '<div class="eyebrow">Military Theory · Trainer</div>' +
+      '<h1>把题库刷成<em>肌肉记忆</em></h1>' +
+      '<p class="lead">单选、判断、材料、论述四类题型，三种模式自由切换：平时分章乱序刷，考前按卷模考，错了再组一张卷重打一遍。</p>' +
+      '<div class="hero-line">' +
+      '<span class="chip">题库 <b>' + TOTAL_Q + '</b> 题</span>' +
+      '<span class="chip">单选 <b>' + LISTS.choice.length + '</b></span>' +
+      '<span class="chip">判断 <b>' + LISTS.judge.length + '</b></span>' +
+      '<span class="chip">主观题 <b>' + (LISTS.material.length + LISTS.discuss.length) + '</b></span>' +
+      '<span class="chip red">错题本 <b>' + wc + '</b></span>' +
+      (store.best ? '<span class="chip gold">历史最好 <b>' + store.best + '%</b></span>' : '') +
+      '</div></section>' +
+
+      '<div class="section-h"><h2>选择模式</h2><span>三种练法，建议「刷题 → 模考 → 错题再刷」循环</span></div>' +
+      '<div class="modes">' +
+
+      '<button class="mode m1" data-act="start-practice">' +
+      '<div class="mode-no"><span>01 / PRACTICE</span><span class="ic">' + IC.practice + '</span></div>' +
+      '<h3>刷题模式</h3>' +
+      '<p>四类题型分栏，题序全部打乱。做对做错即时判定，右侧随时可看答案与解析，适合第一遍过题库。</p>' +
+      '<div class="meta"><span>不限题量</span><span>顺序打乱</span><span>随时看答案</span></div>' +
+      '<div class="go"><span>开始刷题</span>' + IC.arrow + '</div></button>' +
+
+      '<button class="mode m2" data-act="start-exam">' +
+      '<div class="mode-no"><span>02 / EXAM</span><span class="ic">' + IC.exam + '</span></div>' +
+      '<h3>考试模式</h3>' +
+      '<p>按考试配比随机抽题：20 单选、20 判断、2 材料、3 论述。全程不露答案，交卷后统一判分并生成错题回顾。</p>' +
+      '<div class="meta"><span>' + EXAM_COUNT + ' 题</span><span>满分 ' + EXAM_MAX + ' 分</span><span>交卷判分</span></div>' +
+      '<div class="go"><span>开始模考</span>' + IC.arrow + '</div></button>' +
+
+      '<button class="mode m3' + (wc === 0 ? ' off' : '') + '" data-act="start-redo">' +
+      '<div class="mode-no"><span>03 / REVIEW</span><span class="ic">' + IC.redo + '</span></div>' +
+      '<h3>错题再刷</h3>' +
+      '<p>把错题本按考试标准重新组卷：题型齐全就按标准出，不够就有多少出多少，做对即移出错题本。</p>' +
+      '<div class="meta"><span>错题本 ' + wc + ' 题</span><span>同考试判分</span></div>' +
+      '<div class="go"><span>' + (wc ? '重做错题' : '错题本还是空的') + '</span>' + IC.arrow + '</div></button>' +
+
+      '</div>' +
+
+      '<div class="foot-note">' +
+      '<span>主观题按要点判分：命中关键词 + 语义相近即得分，答对大意不会因为措辞不同而丢分。</span>' +
+      '<span>成绩与错题保存在本机浏览器，换设备不同步。' +
+      '<button class="btn ghost sm" data-act="clear-data" style="margin-left:6px">清空记录</button></span>' +
+      '</div></div>';
+  }
+
+  /* ================= 刷题模式 ================= */
+  function startPractice() {
+    if (!practice.started) {
+      practice.started = true;
+      practice.type = 'all';
+      practice.queue = shuffle(LISTS.choice.concat(LISTS.judge, LISTS.material, LISTS.discuss));
+      practice.idx = 0;
+    }
+    go('practice');
+  }
+
+  function switchType(t) {
+    practice.type = t;
+    var pool = t === 'all'
+      ? LISTS.choice.concat(LISTS.judge, LISTS.material, LISTS.discuss)
+      : LISTS[t];
+    practice.queue = shuffle(pool);
+    practice.idx = 0;
+    practice.showPalette = false;
+    render();
+  }
+
+  function ansOf(key) {
+    var st = practice.answers[key];
+    if (!st) {
+      var n = 1;
+      if (INDEX[key].type === 'material') n = INDEX[key].q.asks.length;
+      st = practice.answers[key] = { pick: null, texts: new Array(n).fill(''), graded: null, revealed: false, ok: null };
+    }
+    return st;
+  }
+
+  function pStatus(key) {
+    var st = practice.answers[key];
+    if (!st) return '';
+    if (st.graded) return st.graded.ratio >= 0.6 ? 'right' : 'wrong';
+    if (st.pick !== null && st.pick !== undefined) return st.ok ? 'right' : 'wrong';
+    if (st.texts && st.texts.join('').trim()) return 'done';
+    return '';
+  }
+
+  function practiceDone() {
+    return practice.queue.filter(function (k) { return pStatus(k) === 'right' || pStatus(k) === 'wrong'; }).length;
+  }
+
+  function practiceRight() {
+    return practice.queue.filter(function (k) { return pStatus(k) === 'right'; }).length;
+  }
+
+  function viewPractice() {
+    if (!practice.queue.length) return '<div class="shell"><div class="empty"><h3>题库为空</h3></div></div>';
+    var key = practice.queue[practice.idx];
+    var it = INDEX[key];
+    var q = it.q;
+    var st = ansOf(key);
+    var total = practice.queue.length;
+    var done = practiceDone();
+    var rate = done ? Math.round(practiceRight() / done * 100) : 0;
+
+    var tabs = [['all', '全部', TOTAL_Q], ['choice', '单选', LISTS.choice.length], ['judge', '判断', LISTS.judge.length], ['material', '材料', LISTS.material.length], ['discuss', '论述', LISTS.discuss.length]]
+      .map(function (t) {
+        return '<button class="tab' + (practice.type === t[0] ? ' on' : '') + '" data-act="tab" data-type="' + t[0] + '">' + t[1] + '<i>' + t[2] + '</i></button>';
+      }).join('');
+
+    return '' +
+      '<div class="shell narrow">' +
+      '<div class="bar">' +
+      '<div class="bar-l"><button class="back" data-act="home">' + IC.back + '首页</button><span class="page-title">刷题模式</span></div>' +
+      '<div class="bar-r"><div class="tabs">' + tabs + '</div></div>' +
+      '</div>' +
+
+      '<div class="pbar"><i style="width:' + Math.round((practice.idx + 1) / total * 100) + '%"></i></div>' +
+      '<div class="pstat" id="pstat">' +
+      '<span>第 <b>' + (practice.idx + 1) + '</b> / ' + total + ' 题</span>' +
+      '<span>已作答 <b>' + done + '</b></span>' +
+      '<span>正确率 <b>' + rate + '%</b></span>' +
+      '<span>错题本 <b>' + wrongCount() + '</b></span>' +
+      '</div>' +
+
+      '<div style="height:14px"></div>' +
+      '<div class="qcard" id="qcard">' + qCardHtml(key, st, 'practice') + '</div>' +
+
+      '<div class="pfoot">' +
+      '<button class="btn" data-act="prev"' + (practice.idx === 0 ? ' disabled' : '') + '>上一题</button>' +
+      '<div class="mid">' +
+      '<button class="btn ghost" data-act="toggle-palette">' + IC.grid + '答题卡</button>' +
+      '<button class="btn ghost" data-act="shuffle">打乱重来</button>' +
+      '</div>' +
+      '<button class="btn primary" data-act="next"' + (practice.idx === total - 1 ? ' disabled' : '') + '>下一题</button>' +
+      '</div>' +
+
+      (practice.showPalette ? palettePanel() : '') +
+      '<div class="foot-note" style="margin-top:22px"><span>快捷键：<span class="kbd">A</span> <span class="kbd">B</span> <span class="kbd">C</span> <span class="kbd">D</span> 选项　<span class="kbd">←</span> <span class="kbd">→</span> 翻页</span><span>主观题写完点「提交批改」，系统按要点给分</span></div>' +
+      '</div>';
+  }
+
+  function palettePanel() {
+    var items = practice.queue.map(function (k, i) {
+      var s = pStatus(k);
+      return '<button class="pal ' + s + (i === practice.idx ? ' cur' : '') + '" data-act="goto" data-i="' + i + '">' + (i + 1) + '</button>';
+    }).join('');
+    return '<div class="side-card" style="margin-top:16px"><div class="side-h">答题卡 <span>' + practice.queue.length + ' 题</span></div><div class="palette">' + items + '</div>' +
+      '<div class="legend"><span class="l1"><i></i>未做</span><span class="l2"><i></i>做对</span><span class="l3"><i></i>做错</span></div></div>';
+  }
+
+  function matHtml(p) {
+    var m = String(p).match(/^(材料[一二三四五六七八九十]+)[　\s]*(.*)$/);
+    if (m) return '<p><b>' + esc(m[1]) + '</b>　' + esc(m[2]) + '</p>';
+    return '<p>' + esc(p) + '</p>';
+  }
+
+  function qCardHtml(key, st, mode) {
+    var it = INDEX[key];
+    var q = it.q;
+    var type = it.type;
+    var head = '' +
+      '<div class="qhead">' +
+      '<div class="qmeta">' +
+      '<span class="tag ' + type + '">' + TYPE_NAME[type] + '</span>' +
+      '<span>' + esc(type === 'material' ? '材料分析' : type === 'discuss' ? '论述' : q.chapter) + '</span>' +
+      '<span class="dot"></span>' +
+      '<span>' + (mode === 'practice'
+        ? '第 ' + (practice.idx + 1) + ' / ' + practice.queue.length + ' 题'
+        : '第 ' + (exam.items.findIndex(function (x) { return x.key === key; }) + 1) + ' 题') +
+      '</span>' +
+      '</div>' +
+      (mode === 'practice'
+        ? '<button class="btn sm" data-act="reveal">' + IC.eye + (st.revealed ? '收起答案' : '查看答案') + '</button>'
+        : '') +
+      '</div>';
+
+    var body = '';
+    if (type === 'choice') {
+      body = '<div class="qstem">' + esc(q.stem) + '</div><div class="opts">' +
+        q.options.map(function (o) {
+          var cls = 'opt';
+          var mark = '';
+          var picked = st.pick === o.k;
+          if (mode === 'practice') {
+            var showRight = st.revealed || (st.pick !== null && st.pick !== undefined && !st.ok);
+            if (picked) cls += st.ok ? ' ok' : ' bad';
+            else if (showRight && o.k === q.answer) cls += ' ok';
+            if (st.pick !== null) cls += ' lock';
+            if (picked) mark = '<span class="mark ' + (st.ok ? 'ok' : 'bad') + '">' + (st.ok ? '✓' : '✗') + '</span>';
+            else if (showRight && o.k === q.answer) mark = '<span class="mark ok">✓</span>';
+          } else {
+            if (picked) cls += ' sel';
+          }
+          return '<button class="' + cls + '" data-act="pick" data-key="' + key + '" data-k="' + o.k + '"' + (mode === 'practice' && st.pick !== null ? ' disabled' : '') + '>' +
+            '<span class="k">' + o.k + '</span><span class="t">' + esc(o.t) + '</span>' + mark + '</button>';
+        }).join('') + '</div>';
+    } else if (type === 'judge') {
+      var yesSel = st.pick === true, noSel = st.pick === false;
+      var yCls = 'jbtn yes', nCls = 'jbtn no';
+      if (mode === 'practice' && st.pick !== null && st.pick !== undefined) {
+        if (yesSel) yCls += st.ok ? ' ok' : ' bad';
+        if (noSel) nCls += st.ok ? ' ok' : ' bad';
+        if (!st.ok) { if (q.answer) yCls += ' ok'; else nCls += ' ok'; }
+      } else if (mode !== 'practice') {
+        if (yesSel) yCls += ' sel';
+        if (noSel) nCls += ' sel';
+      }
+      body = '<div class="qstem">' + esc(q.stem) + '</div>' +
+        '<div class="judge-wrap">' +
+        '<button class="' + yCls + '" data-act="judge" data-key="' + key + '" data-v="1"' + (mode === 'practice' && st.pick !== null && st.pick !== undefined ? ' disabled' : '') + '>' +
+        '<span class="ic">' + IC.check + '</span><span>正确</span></button>' +
+        '<button class="' + nCls + '" data-act="judge" data-key="' + key + '" data-v="0"' + (mode === 'practice' && st.pick !== null && st.pick !== undefined ? ' disabled' : '') + '>' +
+        '<span class="ic">' + IC.cross + '</span><span>错误</span></button>' +
+        '</div>';
+    } else if (type === 'material') {
+      body = '<div class="qstem">' + esc(q.title) + '</div>' +
+        '<div class="material-box">' + q.material.map(matHtml).join('') + '</div>' +
+        q.asks.map(function (a, i) {
+          return '<div class="ask"><span class="n">' + (i + 1) + '.</span><span>' + esc(a.q.replace(/^设问（[0-9]+）[：:]?/, '')) + '</span></div>' +
+            textareaHtml(key, i, st.texts[i] || '', 150, mode);
+        }).join('') +
+        (mode === 'practice'
+          ? '<div class="actions"><button class="btn primary" data-act="grade">' + (st.graded ? '重新批改' : '提交批改') + '</button><button class="btn" data-act="reveal">' + (st.revealed ? '收起答案' : '查看参考答案') + '</button></div>'
+          : '');
+    } else {
+      body = '<div class="qstem">' + esc(q.title) + '</div>' +
+        '<div class="stem-note">要求：先立总论点，再分点展开，最后回扣现实意义；建议 400 字以上。</div>' +
+        textareaHtml(key, 0, st.texts[0] || '', 260, mode) +
+        (mode === 'practice'
+          ? '<div class="actions"><button class="btn primary" data-act="grade">' + (st.graded ? '重新批改' : '提交批改') + '</button><button class="btn" data-act="reveal">' + (st.revealed ? '收起答案' : '查看参考答案') + '</button></div>'
+          : '');
+    }
+
+    var extra = '';
+    if (mode === 'practice' && st.revealed) extra += answerPanel(key, st);
+
+    return head + body + (mode === 'practice' ? gradeStrip(st) : '') + extra;
+  }
+
+  function textareaHtml(key, i, val, h, mode) {
+    return '<div class="ta-wrap"><textarea data-key="' + key + '" data-ask="' + i + '" style="min-height:' + h + 'px" placeholder="在这里作答，按要点分条写更易得分…">' + esc(val) + '</textarea><span class="count">' + (val ? val.length : 0) + ' 字</span></div>';
+  }
+
+  function pointsHtml(points, detail, showMarks) {
+    return '<ol class="points">' + points.map(function (p, i) {
+      var d = detail ? detail[i] : null;
+      var cls = '';
+      if (showMarks && d) cls = d.credit >= 0.99 ? 'hit' : d.credit > 0 ? 'half' : '';
+      var got = showMarks && d ? '<span class="got">' + (d.credit >= 0.99 ? '已答到' : d.credit > 0 ? '部分分' : '未答到') + '</span>' : '';
+      return '<li class="' + cls + '"><span class="idx">' + (i + 1) + '</span><span class="txt">' + esc(p.replace(/^[①②③④⑤⑥⑦⑧⑨⑩]\s*/, '')) + '</span>' + got + '</li>';
+    }).join('') + '</ol>';
+  }
+
+  function answerPanel(key, st) {
+    var it = INDEX[key], q = it.q, type = it.type;
+    if (type === 'choice') {
+      return '<div class="ans-panel"><div class="ans-head"><span class="lbl">Answer</span><span class="ans-key">正确答案 <b>' + q.answer + '</b></span></div>' +
+        (q.explain ? '<div class="ans-note">' + esc(q.explain) + '</div>' : '<div class="ans-note">本题为直接识记型考点，记住正确表述即可。</div>') +
+        '</div>';
+    }
+    if (type === 'judge') {
+      return '<div class="ans-panel"><div class="ans-head"><span class="lbl">Answer</span><span class="ans-key">正确答案 <b class="' + (q.answer ? 'tf-yes' : 'tf-no') + '">' + (q.answer ? '√ 正确' : '× 错误') + '</b></span></div>' +
+        (q.explain ? '<div class="ans-note">' + esc(q.explain) + '</div>' : '') + '</div>';
+    }
+    if (type === 'material') {
+      return q.asks.map(function (a, i) {
+        var det = st.graded ? st.graded.parts[i] : null;
+        return '<div class="ans-panel"><div class="ans-head"><span class="lbl">参考答案 · 第 ' + (i + 1) + ' 问</span>' +
+          (det ? '<span class="score-pill ' + pillCls(det.ratio) + '">' + fmtScore(det.score) + ' / ' + fmtScore(det.max) + '</span>' : '') +
+          '</div>' + pointsHtml(a.points, det ? det.detail : null, !!det) + '</div>';
+      }).join('');
+    }
+    return '<div class="ans-panel"><div class="ans-head"><span class="lbl">参考答案</span>' +
+      (st.graded ? '<span class="score-pill ' + pillCls(st.graded.ratio) + '">' + fmtScore(st.graded.score) + ' / ' + fmtScore(st.graded.max) + '</span>' : '') +
+      '</div>' +
+      (q.framework ? '<div class="ref-framework">答题结构：' + esc(q.framework) + '</div>' : '') +
+      pointsHtml(q.points, st.graded ? st.graded.parts[0].detail : null, !!st.graded) + '</div>';
+  }
+
+  function pillCls(r) { return r >= 0.85 ? 'good' : r >= 0.6 ? 'mid' : 'low'; }
+
+  function gradeStrip(st) {
+    if (!st.graded) return '';
+    var r = st.graded.ratio;
+    var cls = r >= 0.85 ? 'good' : r >= 0.6 ? 'mid' : 'low';
+    var parts = st.graded.parts;
+    var hits = parts.reduce(function (a, p) { return a + p.hits; }, 0);
+    var totalPt = parts.reduce(function (a, p) { return a + p.total; }, 0);
+    return '<div class="score-strip ' + cls + '">' +
+      '<div class="big">' + fmtScore(st.graded.score) + '<small> / ' + fmtScore(st.graded.max) + '</small></div>' +
+      '<div class="hint">答到 <b>' + hits + '</b> / ' + totalPt + ' 个要点' + (st.graded.score < st.graded.max ? '，与参考答案意思相近的要点已按比例给分' : '，要点齐全') + '。</div>' +
+      '<button class="btn sm" data-act="reveal">' + (st.revealed ? '收起评分细则' : '看评分细则') + '</button>' +
+      '</div>';
+  }
+
+  function gradeCurrent() {
+    var key = practice.queue[practice.idx];
+    var st = ansOf(key);
+    var it = INDEX[key];
+    if (it.type === 'material') {
+      var askFull = FULL.material / it.q.asks.length;
+      var sum = 0, parts = [];
+      it.q.asks.forEach(function (a, i) {
+        var r = S.scoreAnswer(st.texts[i] || '', a.points, a.bolds, askFull);
+        parts.push(r); sum += r.score;
+      });
+      var sc = Math.round(sum * 2) / 2;
+      st.graded = { score: sc, max: FULL.material, parts: parts, ratio: sc / FULL.material };
+    } else {
+      var r2 = S.scoreAnswer(st.texts[0] || '', it.q.points, it.q.bolds, FULL.discuss);
+      st.graded = { score: r2.score, max: FULL.discuss, parts: [r2], ratio: r2.ratio };
+    }
+    markWrong(key, st.graded.ratio < 0.6);
+    st.revealed = true;
+    render();
+    var strip = $('.score-strip');
+    if (strip) strip.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /* ================= 选项交互 ================= */
+  function pickChoice(k) {
+    var key = practice.queue[practice.idx];
+    var st = ansOf(key);
+    if (st.pick !== null && st.pick !== undefined) return;
+    var q = INDEX[key].q;
+    st.pick = k;
+    st.ok = (k === q.answer);
+    var card = $('#qcard');
+    var chosen = card.querySelector('.opt[data-k="' + k + '"]');
+    var good = st.ok;
+    if (good) {
+      chosen.classList.add('ok', 'fx-pop');
+    } else {
+      chosen.classList.add('bad', 'fx-shake');
+    }
+    insertMark(chosen, good ? 'ok' : 'bad', good ? '✓' : '✗');
+    $$('.opt', card).forEach(function (el) { el.classList.add('lock'); el.disabled = true; });
+    watermark(card, good);
+    card.classList.add(good ? 'fx-ring-ok' : 'fx-ring-bad');
+    setTimeout(function () {
+      card.classList.remove('fx-ring-ok', 'fx-ring-bad');
+      if (!good) {
+        var right = card.querySelector('.opt[data-k="' + q.answer + '"]');
+        if (right) {
+          right.classList.add('ok');
+          if (!right.querySelector('.mark')) insertMark(right, 'ok', '✓');
+        }
+      }
+      updatePracticeChrome();
+    }, good ? 60 : 260);
+    markWrong(key, !good);
+    updatePracticeChrome();
+  }
+
+  function pickJudge(v) {
+    var key = practice.queue[practice.idx];
+    var st = ansOf(key);
+    if (st.pick !== null && st.pick !== undefined) return;
+    var q = INDEX[key].q;
+    st.pick = v;
+    st.ok = (v === q.answer);
+    var card = $('#qcard');
+    var chosen = card.querySelector('.jbtn[data-v="' + (v ? 1 : 0) + '"]');
+    var good = st.ok;
+    chosen.classList.add(good ? 'ok' : 'bad', good ? 'fx-pop' : 'fx-shake');
+    watermark(card, good);
+    card.classList.add(good ? 'fx-ring-ok' : 'fx-ring-bad');
+    $$('.jbtn', card).forEach(function (el) { el.disabled = true; });
+    chosen.classList.remove('dim');
+    setTimeout(function () {
+      card.classList.remove('fx-ring-ok', 'fx-ring-bad');
+      if (!good) {
+        var right = card.querySelector('.jbtn[data-v="' + (q.answer ? 1 : 0) + '"]');
+        if (right) { right.classList.remove('dim'); right.classList.add('ok'); }
+      }
+      updatePracticeChrome();
+    }, good ? 60 : 260);
+    markWrong(key, !good);
+    updatePracticeChrome();
+  }
+
+  /* 考试模式下的选择：只标记，不判对错 */
+  function examPickChoice(key, k, card) {
+    if (!exam || !exam.answers[key]) return;
+    exam.answers[key].pick = k;
+    $$('.opt', card).forEach(function (o) {
+      o.classList.toggle('sel', o.getAttribute('data-k') === k);
+    });
+    updateExamChrome();
+  }
+
+  function examPickJudge(key, v, card) {
+    if (!exam || !exam.answers[key]) return;
+    exam.answers[key].pick = v;
+    $$('.jbtn', card).forEach(function (b) {
+      b.classList.toggle('sel', (b.getAttribute('data-v') === '1') === v);
+    });
+    updateExamChrome();
+  }
+
+  function updateExamChrome() {
+    var c = $('#examCount');
+    if (c && exam) c.textContent = examAnsweredCount() + '/' + exam.items.length;
+    $$('.pal[data-i]').forEach(function (p) {
+      var idx = parseInt(p.getAttribute('data-i'), 10);
+      if (isNaN(idx) || !exam || !exam.items[idx]) return;
+      var it = exam.items[idx];
+      var a = exam.answers[it.key];
+      var done = it.type === 'choice' ? !!a.pick
+        : it.type === 'judge' ? (a.pick === true || a.pick === false)
+          : a.texts.some(function (t) { return String(t || '').trim(); });
+      p.className = 'pal ' + (done ? 'done' : '');
+    });
+  }
+
+  function insertMark(el, kind, ch) {    var m = document.createElement('span');
+    m.className = 'mark ' + kind;
+    m.textContent = ch;
+    el.appendChild(m);
+  }
+
+  function watermark(card, good) {
+    if (!card) return;
+    var w = document.createElement('div');
+    w.className = 'fx-chip ' + (good ? 'ok' : 'bad');
+    w.textContent = good ? '✓ 答对了' : '✗ 答错了';
+    card.appendChild(w);
+    setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 900);
+  }
+
+  function updatePracticeChrome() {
+    var stat = $('#pstat');
+    if (!stat) return;
+    var done = practiceDone(), right = practiceRight();
+    stat.innerHTML = '<span>第 <b>' + (practice.idx + 1) + '</b> / ' + practice.queue.length + ' 题</span>' +
+      '<span>已作答 <b>' + done + '</b></span>' +
+      '<span>正确率 <b>' + (done ? Math.round(right / done * 100) : 0) + '%</b></span>' +
+      '<span>错题本 <b>' + wrongCount() + '</b></span>';
+    $$('.pal').forEach(function (el, i) {
+      var k = practice.queue[i];
+      if (!k) return;
+      el.className = 'pal ' + pStatus(k) + (i === practice.idx ? ' cur' : '');
+    });
+  }
+
+  /* ================= 考试模式 ================= */
+  function buildPaper(mode) {
+    var items = [];
+    var pool;
+    if (mode === 'redo') {
+      ['choice', 'judge', 'material', 'discuss'].forEach(function (t) {
+        pool = shuffle(store.wrong[t]).slice(0, PLAN[t]);
+        pool.forEach(function (k) {
+          if (INDEX[k]) items.push({ key: k, type: t, full: FULL[t] });
+        });
+      });
+      items.sort(function (a, b) { return TYPE_ORDER[a.type] - TYPE_ORDER[b.type]; });
+    } else {
+      ['choice', 'judge', 'material', 'discuss'].forEach(function (t) {
+        pool = shuffle(LISTS[t]).slice(0, PLAN[t]);
+        pool.forEach(function (k) { items.push({ key: k, type: t, full: FULL[t] }); });
+      });
+    }
+    return items;
+  }
+
+  function startExam(mode) {
+    var items = mode === 'redo' ? null : buildPaper('exam');
+    if (mode === 'redo') {
+      items = buildPaper('redo');
+      if (!items.length) { go('redoEmpty'); return; }
+    }
+    exam = {
+      mode: mode, items: items, answers: {}, start: Date.now(), submitted: false, result: null,
+      max: items.reduce(function (a, it) { return a + it.full; }, 0),
+    };
+    items.forEach(function (it) {
+      var n = 1;
+      if (it.type === 'material') n = INDEX[it.key].q.asks.length;
+      exam.answers[it.key] = it.type === 'choice' || it.type === 'judge'
+        ? { pick: null }
+        : { texts: new Array(n).fill('') };
+    });
+    view = 'exam';
+    window.scrollTo(0, 0);
+    render();
+    startTimer();
+  }
+
+  function startTimer() {
+    stopTimer();
+    timerId = setInterval(function () {
+      var el = $('#clock');
+      if (!el || !exam) return;
+      el.textContent = fmtTime(Date.now() - exam.start);
+    }, 1000);
+  }
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+  function examAnsweredCount() {
+    if (!exam) return 0;
+    return exam.items.filter(function (it) {
+      var a = exam.answers[it.key];
+      if (it.type === 'choice') return !!a.pick;
+      if (it.type === 'judge') return a.pick === true || a.pick === false;
+      return a.texts.some(function (t) { return String(t || '').trim().length > 0; });
+    }).length;
+  }
+
+  function examUnanswered() {
+    return exam.items.filter(function (it) {
+      var a = exam.answers[it.key];
+      if (it.type === 'choice') return !a.pick;
+      if (it.type === 'judge') return a.pick !== true && a.pick !== false;
+      return !a.texts.some(function (t) { return String(t || '').trim().length > 0; });
+    });
+  }
+
+  function examItemSt(key, mode) {
+    var a = exam.answers[key];
+    var it = INDEX[key];
+    if (it.type === 'choice' || it.type === 'judge') return { pick: a.pick, texts: [], ok: null, revealed: false, graded: null };
+    return { pick: null, texts: a.texts, ok: null, revealed: false, graded: null };
+  }
+
+  function viewExam() {
+    if (!exam) return '';
+    var groups = [
+      ['choice', '一、单选题'],
+      ['judge', '二、判断题'],
+      ['material', '三、材料题'],
+      ['discuss', '四、论述题'],
+    ];
+    var paper = groups.map(function (g) {
+      var list = exam.items.map(function (it, i) { return { it: it, i: i }; }).filter(function (x) { return x.it.type === g[0]; });
+      if (!list.length) return '';
+      return '<section class="paper-sec" id="sec-' + g[0] + '">' +
+        '<div class="sec-h"><b>' + g[1] + '</b><span>' + list.length + ' 题 × ' + FULL[g[0]] + ' 分</span></div>' +
+        list.map(function (x) {
+          return '<div class="qcard" id="qi-' + x.i + '">' + qCardHtml(x.it.key, examItemSt(x.it.key, 'exam'), 'exam') + '</div>';
+        }).join('') + '</section>';
+    }).join('');
+
+    var pal = groups.map(function (g) {
+      var list = exam.items.map(function (it, i) { return { it: it, i: i }; }).filter(function (x) { return x.it.type === g[0]; });
+      if (!list.length) return '';
+      return '<div style="margin-bottom:10px"><div style="font-size:10.5px;letter-spacing:.1em;color:#9a9384;margin-bottom:5px">' + g[1].slice(0, 1) + '、' + TYPE_NAME[g[0]] + '</div><div class="palette">' +
+        list.map(function (x) {
+          var a = exam.answers[x.it.key];
+          var done = x.it.type === 'choice' ? !!a.pick : x.it.type === 'judge' ? (a.pick === true || a.pick === false) : a.texts.some(function (t) { return String(t || '').trim(); });
+          return '<button class="pal ' + (done ? 'done' : '') + '" data-act="jump" data-i="' + x.i + '">' + (x.i + 1) + '</button>';
+        }).join('') + '</div></div>';
+    }).join('');
+
+    return '' +
+      '<div class="exam-shell">' +
+      '<div class="exam-head">' +
+      '<div><div class="eyebrow">' + (exam.mode === 'redo' ? 'Wrong-Answer Drill' : 'Mock Examination') + '</div>' +
+      '<h1>' + (exam.mode === 'redo' ? '错题重做卷' : '军事理论模拟试卷') + '</h1>' +
+      '<p>' + exam.items.length + ' 题 · 满分 ' + fmtScore(exam.max) + ' 分 · 交卷后统一判分，考试过程中不显示答案</p></div>' +
+      '<div class="exam-timer"><div class="clock" id="clock">00:00</div></div>' +
+      '</div>' +
+
+      '<div class="exam-wrap">' +
+      '<div class="paper">' + paper +
+      '<div class="exam-actions"><button class="btn primary lg" data-act="submit">' + IC.check + '提交试卷</button></div>' +
+      '</div>' +
+
+      '<aside class="side">' +
+      '<div class="side-card"><div class="side-h">答题卡 <span id="examCount">' + examAnsweredCount() + '/' + exam.items.length + '</span></div>' +
+      pal +
+      '<div class="legend"><span class="l1"><i></i>未答</span><span class="l2"><i></i>已答</span></div>' +
+      '<button class="btn primary" data-act="submit" style="margin-top:6px">提交试卷</button></div>' +
+      '<div class="side-card"><div class="side-h" style="margin-bottom:6px">考试说明</div>' +
+      '<div class="side-tip">· 主观题按要点判分，尽量分条作答；<br>· 交卷前可随时回看修改；<br>· 交卷后生成成绩单与错题回顾。</div></div>' +
+      '</aside></div></div>';
+  }
+
+  function submitExam() {
+    var un = examUnanswered();
+    var byType = { choice: 0, judge: 0, material: 0, discuss: 0 };
+    un.forEach(function (it) { byType[it.type]++; });
+    var lines = [];
+    ['choice', 'judge', 'material', 'discuss'].forEach(function (t) {
+      if (byType[t]) lines.push('<div><span>' + TYPE_NAME[t] + '</span><b>' + byType[t] + ' 题未答</b></div>');
+    });
+    var body = un.length
+      ? '<p>还有 <b>' + un.length + '</b> 题没有作答，未答按 0 分计。</p><div class="m-list">' + lines.join('') + '</div>'
+      : '<p>全部 ' + exam.items.length + ' 题均已作答，确认交卷？</p>';
+    modal('确认交卷', body, [
+      { text: '再检查一下', cls: 'btn', act: 'close-modal' },
+      { text: '确认交卷', cls: 'btn primary', act: 'do-submit' },
+    ]);
+  }
+
+  function doSubmit() {
+    closeModal();
+    var r = gradeExam();
+    exam.result = r;
+    exam.submitted = true;
+    stopTimer();
+    store.rounds++;
+    var pct = r.max ? Math.round(r.score / r.max * 1000) / 10 : 0;
+    if (pct > store.best) store.best = pct;
+    saveStore();
+    go('result');
+  }
+
+  function gradeExam() {
+    var byType = {};
+    ['choice', 'judge', 'material', 'discuss'].forEach(function (t) { byType[t] = { total: 0, got: 0, right: 0, count: 0, max: 0 }; });
+    var wrong = [];
+    var details = {};
+    var score = 0;
+
+    exam.items.forEach(function (it) {
+      var a = exam.answers[it.key];
+      var q = INDEX[it.key].q;
+      var got = 0, max = it.full, right = false;
+      var sub = null;
+
+      if (it.type === 'choice') {
+        got = a.pick === q.answer ? max : 0;
+        right = got > 0;
+        details[it.key] = { mine: a.pick || '未答', right: q.answer, got: got, max: max };
+      } else if (it.type === 'judge') {
+        got = (a.pick === q.answer) ? max : 0;
+        right = got > 0;
+        details[it.key] = { mine: a.pick === true ? '√' : a.pick === false ? '×' : '未答', right: q.answer ? '√' : '×', got: got, max: max };
+      } else if (it.type === 'material') {
+        var askFull = max / q.asks.length;
+        var sum = 0, parts = [];
+        q.asks.forEach(function (ask, i) {
+          var rr = S.scoreAnswer(a.texts[i] || '', ask.points, ask.bolds, askFull);
+          parts.push(rr); sum += rr.score;
+        });
+        got = Math.round(sum * 2) / 2;
+        right = got >= max * 0.6;
+        sub = { parts: parts };
+        details[it.key] = { mineArr: a.texts.slice(), mine: a.texts.join('\n'), right: '', got: got, max: max, sub: sub };
+      } else {
+        var rd = S.scoreAnswer(a.texts[0] || '', q.points, q.bolds, max);
+        got = rd.score;
+        right = got >= max * 0.6;
+        sub = { parts: [rd] };
+        details[it.key] = { mine: a.texts[0] || '', right: '', got: got, max: max, sub: sub };
+      }
+
+      score += got;
+      var bt = byType[it.type];
+      bt.total += 1; bt.max += max; bt.got += got; bt.count += 1; if (right) bt.right += 1;
+
+      if (!right) {
+        wrong.push(it.key);
+        markWrong(it.key, true);
+      } else {
+        markWrong(it.key, false);
+      }
+    });
+
+    score = Math.round(score * 2) / 2;
+    return {
+      score: score, max: exam.max, wrong: wrong, details: details, byType: byType,
+      time: Date.now() - exam.start, mode: exam.mode,
+    };
+  }
+
+  /* ================= 成绩页 ================= */
+  function viewResult() {
+    if (!exam || !exam.result) return '';
+    var r = exam.result;
+    var pct = r.max ? r.score / r.max * 100 : 0;
+    var grade = pct >= 90 ? '优秀' : pct >= 80 ? '良好' : pct >= 70 ? '中等' : pct >= 60 ? '及格' : '不及格';
+    var sub = pct >= 90 ? '题库已经很熟了，保持手感即可。' : pct >= 80 ? '基本扎实，重点看错题里的细节表述。' : pct >= 60 ? '及格线上下，建议错题再刷一遍。' : '基础还不牢，先回刷题模式把四类题型过一遍。';
+    var C = 2 * Math.PI * 76;
+    var offset = C * (1 - pct / 100);
+    var color = pct >= 60 ? '#16324f' : '#b4232a';
+
+    var rows = [['choice', '单选题'], ['judge', '判断题'], ['material', '材料题'], ['discuss', '论述题']].map(function (x) {
+      var b = r.byType[x[0]];
+      if (!b.total) return '';
+      var rate = b.total ? Math.round(b.right / b.total * 100) : 0;
+      return '<tr><td>' + x[1] + '</td><td class="num">' + b.total + '</td><td class="num">' + fmtScore(round1(b.got)) + ' / ' + fmtScore(b.max) + '</td>' +
+        '<td><span class="bar-mini"><i style="width:' + rate + '%"></i></span> <span style="font-size:12px;color:#6f7682">' + rate + '%</span></td></tr>';
+    }).join('');
+
+    var objTotal = r.byType.choice.total + r.byType.judge.total;
+    var objRight = r.byType.choice.right + r.byType.judge.right;
+
+    return '' +
+      '<div class="shell narrow">' +
+      '<div class="bar"><div class="bar-l"><button class="back" data-act="home">' + IC.back + '首页</button><span class="page-title">' + (r.mode === 'redo' ? '错题重刷结果' : '考试结果') + '</span></div>' +
+      '<div class="bar-r"><button class="btn sm" data-act="again">再考一次</button></div></div>' +
+
+      '<div class="result-hero">' +
+      '<div class="ring"><svg width="172" height="172" viewBox="0 0 172 172">' +
+      '<circle class="track" cx="86" cy="86" r="76" fill="none" stroke-width="11"/>' +
+      '<circle class="val" id="ringVal" cx="86" cy="86" r="76" fill="none" stroke-width="11" style="stroke:' + color + '" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-off="' + offset.toFixed(1) + '"/>' +
+      '</svg><div class="core"><div class="num">' + fmtScore(r.score) + '<small> / ' + fmtScore(r.max) + '</small></div><div class="cap">SCORE · ' + Math.round(pct) + '%</div></div></div>' +
+      '<div class="result-main"><div class="eyebrow">Result</div><h2 class="grade">本次成绩：<em>' + grade + '</em></h2><p>' + sub + '</p>' +
+      '<div class="result-stats">' +
+      '<div class="rstat"><b>' + objRight + '/' + objTotal + '</b><span>客观题答对</span></div>' +
+      '<div class="rstat"><b>' + r.wrong.length + '</b><span>错题数</span></div>' +
+      '<div class="rstat"><b>' + fmtTime(r.time) + '</b><span>用时</span></div>' +
+      '<div class="rstat"><b>' + store.best + '%</b><span>历史最好</span></div>' +
+      '</div></div></div>' +
+
+      '<div class="table-wrap"><table class="bt"><thead><tr><th>题型</th><th class="num">题数</th><th class="num">得分</th><th>正确率</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+
+      '<div class="exam-actions">' +
+      (r.wrong.length
+        ? '<button class="btn primary lg" data-act="review">' + IC.alert + '查看错题（' + r.wrong.length + '）</button>'
+        : '<button class="btn lg" disabled style="opacity:1;color:#1f7a53;border-color:#cfe7da;background:#e9f5ee">✓ 全对，没有错题</button>') +
+      '<button class="btn lg" data-act="again">再考一次</button>' +
+      '<button class="btn lg ghost" data-act="home">返回首页</button>' +
+      '</div></div>';
+  }
+
+  /* ================= 错题回顾 ================= */
+  function viewReview() {
+    if (!exam || !exam.result) return '';
+    var r = exam.result;
+    var groups = [['choice', '一、单选题'], ['judge', '二、判断题'], ['material', '三、材料题'], ['discuss', '四、论述题']];
+    var paper = groups.map(function (g) {
+      var keys = reviewKeys.filter(function (k) { return INDEX[k].type === g[0]; });
+      if (!keys.length) return '';
+      return '<section class="paper-sec"><div class="sec-h"><b>' + g[1] + '</b><span>' + keys.length + ' 题</span></div>' +
+        keys.map(function (k) { return '<div class="qcard" id="rk-' + k + '">' + reviewCardHtml(k, r.details[k]) + '</div>'; }).join('') + '</section>';
+    }).join('');
+
+    var list = [['choice', '单选题'], ['judge', '判断题'], ['material', '材料题'], ['discuss', '论述题']].map(function (g) {
+      var ks = reviewKeys.filter(function (k) { return INDEX[k].type === g[0]; });
+      if (!ks.length) return '';
+      return '<div style="margin-bottom:10px"><div style="font-size:10.5px;letter-spacing:.1em;color:#9a9384;margin-bottom:5px">' + g[1] + '</div><div class="palette">' +
+        ks.map(function (k) {
+          return '<button class="pal wrong" data-act="jump-key" data-key="' + k + '">' + (reviewKeys.indexOf(k) + 1) + '</button>';
+        }).join('') + '</div></div>';
+    }).join('');
+
+    return '' +
+      '<div class="exam-shell">' +
+      '<div class="exam-head"><div><div class="eyebrow">Review</div><h1>错题回顾</h1>' +
+      '<p>只显示做错的 ' + reviewKeys.length + ' 题，含你的作答、正确答案与评分要点</p></div>' +
+      '<div class="exam-timer"><button class="btn" data-act="back-result">' + IC.back + '返回成绩</button></div></div>' +
+      '<div class="exam-wrap">' +
+      '<div class="paper">' +
+      '<div class="review-banner"><span class="ico">' + IC.alert + '</span><b>本次共 ' + r.wrong.length + ' 题失分</b><span>逐题对照，重点看标红的表述差异</span></div>' +
+      paper +
+      '<div class="exam-actions"><button class="btn" data-act="back-result">返回成绩单</button><button class="btn primary" data-act="again">再考一次</button></div>' +
+      '</div>' +
+      '<aside class="side"><div class="side-card"><div class="side-h">错题清单 <span>' + reviewKeys.length + '</span></div><div class="palette">' + list + '</div>' +
+      '<button class="btn" data-act="back-result" style="margin-top:12px">返回成绩单</button></div></aside>' +
+      '</div></div>';
+  }
+
+  function reviewCardHtml(key, d) {
+    var it = INDEX[key], q = it.q, type = it.type;
+    var head = '<div class="qhead"><div class="qmeta"><span class="tag ' + type + '">' + TYPE_NAME[type] + '</span><span>' + esc(type === 'material' ? '材料分析' : type === 'discuss' ? '论述' : q.chapter) + '</span>' +
+      '<span class="dot"></span><span>得分 ' + fmtScore(d.got) + ' / ' + fmtScore(d.max) + '</span></div>' +
+      '<span class="score-pill ' + pillCls(d.max ? d.got / d.max : 0) + '">' + (d.got >= d.max * 0.6 ? '部分得分' : '失分') + '</span></div>';
+
+    if (type === 'choice') {
+      var opts = q.options.map(function (o) {
+        var cls = 'opt lock';
+        var mark = '';
+        if (o.k === q.answer) { cls += ' ok'; mark = '<span class="mark ok">✓</span>'; }
+        else if (o.k === d.mine) { cls += ' bad'; mark = '<span class="mark bad">✗</span>'; }
+        return '<div class="' + cls + '"><span class="k">' + o.k + '</span><span class="t">' + esc(o.t) + '</span>' + mark + '</div>';
+      }).join('');
+      return head + '<div class="qstem">' + esc(q.stem) + '</div><div class="opts">' + opts + '</div>' +
+        '<div class="sol"><div class="sol-h">答案对照</div><p>你的答案：<span class="mine">' + esc(d.mine) + '</span>　正确答案：<span class="right">' + q.answer + '</span></p>' +
+        (q.explain ? '<p>解析：' + esc(q.explain) + '</p>' : '') + '</div>';
+    }
+    if (type === 'judge') {
+      var mineYes = d.mine === '√';
+      var mineNo = d.mine === '×';
+      return head + '<div class="qstem">' + esc(q.stem) + '</div>' +
+        '<div class="judge-wrap">' +
+        '<div class="jbtn yes lock' + (q.answer ? ' ok' : (mineYes ? ' bad' : '')) + '"><span class="ic">' + IC.check + '</span><span>正确</span></div>' +
+        '<div class="jbtn no lock' + (!q.answer ? ' ok' : (mineNo ? ' bad' : '')) + '"><span class="ic">' + IC.cross + '</span><span>错误</span></div>' +
+        '</div>' +
+        '<div class="sol"><div class="sol-h">答案对照</div><p>你的答案：<span class="' + (d.mine === d.right ? 'right' : 'mine') + '">' + esc(d.mine) + '</span>　正确答案：<span class="right">' + esc(d.right) + '</span></p>' +
+        (q.explain ? '<p>解析：' + esc(q.explain) + '</p>' : '') + '</div>';
+    }
+
+    if (type === 'material') {
+      var asks = q.asks.map(function (a, i) {
+        var part = d.sub.parts[i];
+        var mine = d.mineArr ? d.mineArr[i] : '';
+        return '<div class="ask"><span class="n">' + (i + 1) + '.</span><span>' + esc(a.q.replace(/^设问（[0-9]+）[：:]?/, '')) + '　' +
+          '<span class="score-pill ' + pillCls(part.ratio) + '">' + fmtScore(part.score) + '/' + fmtScore(part.max) + '</span></span></div>' +
+          '<div class="ans-note" style="font-size:12px;color:#8a8477">你的作答</div>' +
+          '<div class="answer-quote' + (String(mine).trim() ? '' : ' empty') + '">' + (String(mine).trim() ? esc(mine) : '未作答') + '</div>' +
+          '<div style="font-size:12px;color:#8a8477;margin:6px 0 2px">参考答案（答到 ' + part.hits + '/' + part.total + ' 个要点）</div>' +
+          pointsHtml(a.points, part.detail, true);
+      }).join('');
+      return head + '<div class="qstem">' + esc(q.title) + '</div>' +
+        '<div class="material-box">' + q.material.map(matHtml).join('') + '</div>' + asks;
+    }
+
+    var r0 = d.sub.parts[0];
+    return head + '<div class="qstem">' + esc(q.title) + '</div>' +
+      '<div class="ans-note" style="font-size:12px;color:#8a8477">你的作答</div>' +
+      '<div class="answer-quote' + (String(d.mine).trim() ? '' : ' empty') + '">' + (String(d.mine).trim() ? esc(d.mine) : '未作答') + '</div>' +
+      '<div class="ans-note" style="font-size:12px;color:#8a8477;margin:10px 0 2px">参考答案（答到 ' + r0.hits + '/' + r0.total + ' 个要点，得 ' + fmtScore(r0.score) + ' 分）</div>' +
+      (q.framework ? '<div class="ref-framework">答题结构：' + esc(q.framework) + '</div>' : '') +
+      pointsHtml(q.points, r0.detail, true);
+  }
+
+  /* ================= 错题再刷空状态 ================= */
+  function viewRedoEmpty() {
+    return '<div class="shell narrow"><div class="bar"><div class="bar-l"><button class="back" data-act="home">' + IC.back + '首页</button></div></div>' +
+      '<div class="empty"><div class="ic">' + IC.redo + '</div><h3>错题本还是空的</h3>' +
+      '<p>先去做一套题或刷几道题，做错的题会自动收进错题本，之后就能按考试标准重新组卷了。</p>' +
+      '<div class="actions"><button class="btn primary" data-act="start-practice">去刷题</button><button class="btn" data-act="start-exam">直接模考</button></div></div></div>';
+  }
+
+  /* ================= 顶栏与渲染 ================= */
+  function renderTop() {
+    var box = $('#topActions');
+    if (view === 'home') {
+      box.innerHTML = '<button class="tlink" data-act="start-practice">刷题</button>' +
+        '<button class="tlink" data-act="start-exam">模考</button>' +
+        '<button class="tlink" data-act="start-redo">错题本 ' + wrongCount() + '</button>';
+    } else if (view === 'practice') {
+      box.innerHTML = '<button class="tlink" data-act="home">首页</button><button class="tlink on">刷题模式</button>';
+    } else if (view === 'exam') {
+      box.innerHTML = '<button class="tlink" data-act="quit-exam">退出考试</button>';
+    } else if (view === 'result') {
+      box.innerHTML = '<button class="tlink" data-act="home">首页</button><button class="tlink on">成绩单</button>';
+    } else if (view === 'review') {
+      box.innerHTML = '<button class="tlink" data-act="back-result">成绩单</button><button class="tlink on">错题回顾</button>';
+    } else {
+      box.innerHTML = '<button class="tlink" data-act="home">首页</button>';
+    }
+  }
+
+  function render() {
+    renderTop();
+    var el = $('#view');
+    if (view === 'home') el.innerHTML = viewHome();
+    else if (view === 'practice') el.innerHTML = viewPractice();
+    else if (view === 'exam') el.innerHTML = viewExam();
+    else if (view === 'result') el.innerHTML = viewResult();
+    else if (view === 'review') el.innerHTML = viewReview();
+    else if (view === 'redoEmpty') el.innerHTML = viewRedoEmpty();
+    afterRender();
+  }
+
+  function afterRender() {
+    $$('textarea[data-key]').forEach(function (ta) {
+      ta.style.height = 'auto';
+      ta.style.height = Math.min(520, ta.scrollHeight + 2) + 'px';
+    });
+    if (view === 'result') {
+      var ring = $('#ringVal');
+      if (ring) {
+        setTimeout(function () { ring.style.strokeDashoffset = ring.getAttribute('data-off'); }, 60);
+      }
+    }
+  }
+
+  /* ================= 弹窗 / toast ================= */
+  function modal(title, body, actions) {
+    var root = $('#modal-root');
+    root.innerHTML = '<div class="overlay" data-act="overlay"><div class="modal"><h3>' + title + '</h3>' + body +
+      '<div class="m-actions">' + actions.map(function (a) {
+        return '<button class="' + (a.cls || 'btn') + '" data-act="' + a.act + '">' + a.text + '</button>';
+      }).join('') + '</div></div></div>';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    $('#modal-root').innerHTML = '';
+    document.body.style.overflow = '';
+  }
+  function toast(msg) {
+    var box = $('#toast');
+    var t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = msg;
+    box.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 1800);
+  }
+
+  /* ================= 事件 ================= */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+
+    if (act === 'overlay') { if (e.target === el) closeModal(); return; }
+
+    switch (act) {
+      case 'home':
+        go('home'); break;
+
+      case 'start-practice':
+        startPractice(); break;
+
+      case 'start-exam':
+        startExam('exam'); break;
+
+      case 'start-redo':
+        if (!wrongCount()) { toast('错题本还是空的，先做几道题吧'); go('redoEmpty'); break; }
+        startExam('redo'); break;
+
+      case 'tab':
+        switchType(el.getAttribute('data-type')); break;
+
+      case 'pick': {
+        var pk = el.getAttribute('data-key');
+        if (view === 'exam') examPickChoice(pk, el.getAttribute('data-k'), el.closest('.qcard'));
+        else pickChoice(el.getAttribute('data-k'));
+        break;
+      }
+
+      case 'judge': {
+        var jk = el.getAttribute('data-key');
+        var jv = el.getAttribute('data-v') === '1';
+        if (view === 'exam') examPickJudge(jk, jv, el.closest('.qcard'));
+        else pickJudge(jv);
+        break;
+      }
+
+      case 'reveal': {
+        var key = practice.queue[practice.idx];
+        if (!key) break;
+        var st = ansOf(key);
+        st.revealed = !st.revealed;
+        render(); break;
+      }
+
+      case 'grade':
+        gradeCurrent(); break;
+
+      case 'prev':
+        if (practice.idx > 0) { practice.idx--; render(); window.scrollTo(0, 0); }
+        break;
+
+      case 'next':
+        if (practice.idx < practice.queue.length - 1) { practice.idx++; render(); window.scrollTo(0, 0); }
+        break;
+
+      case 'shuffle':
+        practice.queue = shuffle(practice.queue);
+        practice.idx = 0;
+        render();
+        toast('题序已重新打乱');
+        break;
+
+      case 'toggle-palette':
+        practice.showPalette = !practice.showPalette;
+        render();
+        if (practice.showPalette) {
+          var pp = $('.shell .side-card');
+          if (pp) pp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        break;
+
+      case 'goto':
+        practice.idx = parseInt(el.getAttribute('data-i'), 10) || 0;
+        render();
+        window.scrollTo(0, 0);
+        break;
+
+      case 'jump': {
+        var i = parseInt(el.getAttribute('data-i'), 10);
+        var target = document.getElementById('qi-' + i);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        break;
+      }
+
+      case 'jump-key': {
+        var kk = el.getAttribute('data-key');
+        var node = document.getElementById('rk-' + kk);
+        if (node) node.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        break;
+      }
+
+      case 'submit':
+        submitExam(); break;
+
+      case 'do-submit':
+        doSubmit(); break;
+
+      case 'close-modal':
+        closeModal(); break;
+
+      case 'review':
+        reviewKeys = exam.result.wrong.slice();
+        go('review');
+        break;
+
+      case 'back-result':
+        go('result'); break;
+
+      case 'again':
+        startExam(exam && exam.mode === 'redo' ? 'redo' : 'exam');
+        break;
+
+      case 'quit-exam':
+        modal('退出考试', '<p>当前作答不会保存，确定退出吗？</p>', [
+          { text: '继续答题', cls: 'btn', act: 'close-modal' },
+          { text: '退出', cls: 'btn red', act: 'do-quit' },
+        ]);
+        break;
+
+      case 'do-quit':
+        closeModal();
+        exam = null;
+        stopTimer();
+        go('home');
+        break;
+
+      case 'clear-data':
+        modal('清空记录', '<p>将清空错题本、历史最高分与练习记录，且无法恢复。</p>', [
+          { text: '取消', cls: 'btn', act: 'close-modal' },
+          { text: '确认清空', cls: 'btn red', act: 'do-clear' },
+        ]);
+        break;
+
+      case 'do-clear':
+        store = { wrong: { choice: [], judge: [], material: [], discuss: [] }, best: 0, rounds: 0 };
+        saveStore();
+        practice = { type: 'all', queue: [], idx: 0, answers: {}, reveal: {}, showPalette: false, started: false };
+        closeModal();
+        render();
+        toast('记录已清空');
+        break;
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    var ta = e.target.closest ? e.target.closest('textarea[data-key]') : null;
+    if (!ta) return;
+    var key = ta.getAttribute('data-key');
+    var i = parseInt(ta.getAttribute('data-ask'), 10) || 0;
+    var wrap = ta.parentElement;
+    var cnt = wrap ? wrap.querySelector('.count') : null;
+    if (cnt) cnt.textContent = ta.value.length + ' 字';
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(520, ta.scrollHeight + 2) + 'px';
+
+    if (view === 'practice') {
+      var st = practice.answers[key];
+      if (st) { st.texts[i] = ta.value; updatePracticeChrome(); }
+    } else if (view === 'exam' && exam) {
+      var a = exam.answers[key];
+      if (a) {
+        a.texts[i] = ta.value;
+        var c = $('#examCount');
+        if (c) c.textContent = examAnsweredCount() + '/' + exam.items.length;
+        $$('.pal').forEach(function (p) {
+          var idx = parseInt(p.getAttribute('data-i'), 10);
+          if (isNaN(idx)) return;
+          var it = exam.items[idx];
+          var aa = exam.answers[it.key];
+          var done = it.type === 'choice' ? !!aa.pick : it.type === 'judge' ? (aa.pick === true || aa.pick === false) : aa.texts.some(function (t) { return String(t || '').trim(); });
+          p.className = 'pal ' + (done ? 'done' : '');
+        });
+      }
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'textarea' || tag === 'input' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (view !== 'practice') return;
+    var k = e.key.toUpperCase();
+    if (k === 'ARROWLEFT') { if (practice.idx > 0) { practice.idx--; render(); window.scrollTo(0, 0); } return; }
+    if (k === 'ARROWRIGHT') { if (practice.idx < practice.queue.length - 1) { practice.idx++; render(); window.scrollTo(0, 0); } return; }
+    var key = practice.queue[practice.idx];
+    if (!key) return;
+    var it = INDEX[key];
+    if (it.type === 'choice' && /^[ABCD]$/.test(k)) {
+      e.preventDefault();
+      pickChoice(k);
+    } else if (it.type === 'judge' && (k === '1' || k === '2')) {
+      e.preventDefault();
+      pickJudge(k === '1');
+    }
+  });
+
+  /* ================= 启动 ================= */
+  render();
+  window.MT_APP = { go: go, startExam: startExam, startPractice: startPractice };
+})();
+
+</script>
+</body>
+</html>
