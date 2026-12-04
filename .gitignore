@@ -15,3 +15,6 @@ extract/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# 线上部署目录（本地发布用，不进仓库）
+site/
