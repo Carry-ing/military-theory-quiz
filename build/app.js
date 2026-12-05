@@ -51,6 +51,7 @@
   var TYPE_ORDER = { choice: 1, judge: 2, material: 3, discuss: 4 };
   var FULL = { choice: 1, judge: 1, material: 2, discuss: 3 };
   var PLAN = { choice: 20, judge: 20, material: 2, discuss: 3 };
+  var PRACTICE_PLAN = { choice: 10, judge: 10, material: 3, discuss: 3 };
   var EXAM_COUNT = PLAN.choice + PLAN.judge + PLAN.material + PLAN.discuss;
   var EXAM_MAX = PLAN.choice * FULL.choice + PLAN.judge * FULL.judge + PLAN.material * FULL.material + PLAN.discuss * FULL.discuss;
   var TOTAL_Q = 0;
@@ -62,34 +63,68 @@
   TOTAL_Q = LISTS.choice.length + LISTS.judge.length + LISTS.material.length + LISTS.discuss.length;
 
   /* ================= 本地存储 ================= */
-  var STORE_KEY = 'mt_trainer_v1';
+  var STORE_KEY = 'mt_trainer_v2';
+  var LEGACY_KEY = 'mt_trainer_v1';
+  var TYPES = ['choice', 'judge', 'material', 'discuss'];
   var store = loadStore();
+
+  function emptyBook() { return { choice: [], judge: [], material: [], discuss: [] }; }
+  function emptyWrong() { return { practice: emptyBook(), exam: emptyBook() }; }
+
+  function normalizeBook(b) {
+    var o = {};
+    TYPES.forEach(function (t) {
+      var arr = (b && Array.isArray(b[t])) ? b[t] : [];
+      // 过滤题库里已不存在的题，避免旧数据造成空卡
+      o[t] = arr.filter(function (k) { return !!INDEX[k]; });
+    });
+    return o;
+  }
+
   function loadStore() {
-    var base = { wrong: { choice: [], judge: [], material: [], discuss: [] }, best: 0, rounds: 0 };
+    var base = { wrong: emptyWrong(), best: 0, rounds: 0 };
     try {
       var raw = localStorage.getItem(STORE_KEY);
       if (raw) {
         var o = JSON.parse(raw);
-        if (o && o.wrong) {
-          ['choice', 'judge', 'material', 'discuss'].forEach(function (t) {
-            if (!Array.isArray(o.wrong[t])) o.wrong[t] = [];
-          });
-          return { wrong: o.wrong, best: o.best || 0, rounds: o.rounds || 0 };
+        if (o && o.wrong && o.wrong.practice && o.wrong.exam) {
+          return {
+            wrong: { practice: normalizeBook(o.wrong.practice), exam: normalizeBook(o.wrong.exam) },
+            best: o.best || 0,
+            rounds: o.rounds || 0
+          };
+        }
+      }
+      // 旧版错题本不分来源，统一并入「考试模式错题」
+      var legacy = localStorage.getItem(LEGACY_KEY);
+      if (legacy) {
+        var p = JSON.parse(legacy);
+        if (p && p.wrong) {
+          base.wrong.exam = normalizeBook(p.wrong);
+          base.best = p.best || 0;
+          base.rounds = p.rounds || 0;
         }
       }
     } catch (e) { /* 隐私模式下退化为内存 */ }
     return base;
   }
+
   function saveStore() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { }
   }
-  function wrongCount() {
-    return store.wrong.choice.length + store.wrong.judge.length + store.wrong.material.length + store.wrong.discuss.length;
+
+  function bookCount(b) {
+    return b.choice.length + b.judge.length + b.material.length + b.discuss.length;
   }
-  function markWrong(key, isWrong) {
+
+  function wrongCount() {
+    return bookCount(store.wrong.practice) + bookCount(store.wrong.exam);
+  }
+
+  function markWrong(key, isWrong, src) {
     var t = INDEX[key] ? INDEX[key].type : null;
     if (!t) return;
-    var arr = store.wrong[t];
+    var arr = store.wrong[src][t];
     var i = arr.indexOf(key);
     if (isWrong && i < 0) arr.push(key);
     if (!isWrong && i >= 0) arr.splice(i, 1);
@@ -98,7 +133,22 @@
 
   /* ================= 状态 ================= */
   var view = 'home';
-  var practice = { type: 'all', queue: [], idx: 0, answers: {}, reveal: {}, showPalette: false, started: false };
+  var IID = 0;
+  function newItem(key) { IID++; return { key: key, iid: 's' + IID }; }
+
+  function blankPractice() {
+    return {
+      type: null,        // 当前练的题型
+      mode: 'normal',    // normal | sprint（错题冲刺）
+      queue: [],         // [{ key, iid }]
+      idx: 0,
+      answers: {},       // iid -> 作答状态
+      showPalette: false,
+      finished: false,   // 是否已经跳过庆祝页
+      baseTotal: 0       // 本次起始题量（冲刺追加后会变）
+    };
+  }
+  var practice = blankPractice();
   var exam = null;
   var reviewKeys = [];
   var timerId = null;
@@ -113,13 +163,14 @@
   /* ================= 首页 ================= */
   function viewHome() {
     var wc = wrongCount();
-    var best = store.best ? fmtScore(store.best) : '—';
+    var pc = bookCount(store.wrong.practice);
+    var ec = bookCount(store.wrong.exam);
     return '' +
       '<div class="shell">' +
       '<section class="hero">' +
       '<div class="eyebrow">Military Theory · Trainer</div>' +
       '<h1>把题库刷成<em>肌肉记忆</em></h1>' +
-      '<p class="lead">单选、判断、材料、论述四类题型，三种模式自由切换：平时分章乱序刷，考前按卷模考，错了再组一张卷重打一遍。</p>' +
+      '<p class="lead">单选、判断、材料、论述四类题型分开练。平时按类刷题、错的当场再扫一遍；考前按卷模考；做错的题还能按来源单独回炉。</p>' +
       '<div class="hero-line">' +
       '<span class="chip">题库 <b>' + TOTAL_Q + '</b> 题</span>' +
       '<span class="chip">单选 <b>' + LISTS.choice.length + '</b></span>' +
@@ -129,15 +180,15 @@
       (store.best ? '<span class="chip gold">历史最好 <b>' + store.best + '%</b></span>' : '') +
       '</div></section>' +
 
-      '<div class="section-h"><h2>选择模式</h2><span>三种练法，建议「刷题 → 模考 → 错题再刷」循环</span></div>' +
+      '<div class="section-h"><h2>选择模式</h2><span>三种练法，建议「分类刷题 → 模考 → 错题回炉」循环</span></div>' +
       '<div class="modes">' +
 
       '<button class="mode m1" data-act="start-practice">' +
       '<div class="mode-no"><span>01 / PRACTICE</span><span class="ic">' + IC.practice + '</span></div>' +
       '<h3>刷题模式</h3>' +
-      '<p>四类题型分栏，题序全部打乱。做对做错即时判定，右侧随时可看答案与解析，适合第一遍过题库。</p>' +
-      '<div class="meta"><span>不限题量</span><span>顺序打乱</span><span>随时看答案</span></div>' +
-      '<div class="go"><span>开始刷题</span>' + IC.arrow + '</div></button>' +
+      '<p>先选题型，一次只刷一类。单选、判断各 10 题，材料、论述各 3 题；做完有结算动画，还能把这一轮错的题接着扫到全对。</p>' +
+      '<div class="meta"><span>单选 10</span><span>判断 10</span><span>做完扫错题</span></div>' +
+      '<div class="go"><span>选择题型</span>' + IC.arrow + '</div></button>' +
 
       '<button class="mode m2" data-act="start-exam">' +
       '<div class="mode-no"><span>02 / EXAM</span><span class="ic">' + IC.exam + '</span></div>' +
@@ -149,9 +200,9 @@
       '<button class="mode m3' + (wc === 0 ? ' off' : '') + '" data-act="start-redo">' +
       '<div class="mode-no"><span>03 / REVIEW</span><span class="ic">' + IC.redo + '</span></div>' +
       '<h3>错题再刷</h3>' +
-      '<p>把错题本按考试标准重新组卷：题型齐全就按标准出，不够就有多少出多少，做对即移出错题本。</p>' +
-      '<div class="meta"><span>错题本 ' + wc + ' 题</span><span>同考试判分</span></div>' +
-      '<div class="go"><span>' + (wc ? '重做错题' : '错题本还是空的') + '</span>' + IC.arrow + '</div></button>' +
+      '<p>错题按来源分成两本：刷题时做错的，用刷题方式一题一题过到全对；考试时做错的，按考试标准重新组一张卷。</p>' +
+      '<div class="meta"><span>刷题错题 ' + pc + '</span><span>考试错题 ' + ec + '</span></div>' +
+      '<div class="go"><span>' + (wc ? '选择错题来源' : '错题本还是空的') + '</span>' + IC.arrow + '</div></button>' +
 
       '</div>' +
 
@@ -162,40 +213,94 @@
       '</div></div>';
   }
 
+  /* ================= 刷题模式：选题型 ================= */
+  var TYPE_CARDS = [
+    { t: 'choice', code: '01 / CHOICE', name: '单选题', cls: 'm1', desc: '四个选项挑一个，点完立刻判对错，错了会直接标出正确项。' },
+    { t: 'judge', code: '02 / JUDGE', name: '判断题', cls: 'm1', desc: '看题干点 ✓ 或 ✗，不用打字，练的是记忆准头。' },
+    { t: 'material', code: '03 / MATERIAL', name: '材料题', cls: 'm2', desc: '读材料、答设问，写完提交，系统按要点给分。' },
+    { t: 'discuss', code: '04 / DISCUSS', name: '论述题', cls: 'm2', desc: '长论述，先立论点再分点展开，按参考要点评分。' }
+  ];
+
+  function viewTypePick() {
+    var cards = TYPE_CARDS.map(function (c) {
+      var n = Math.min(PRACTICE_PLAN[c.t], LISTS[c.t].length);
+      return '<button class="mode ' + c.cls + '" data-act="pick-type" data-type="' + c.t + '">' +
+        '<div class="mode-no"><span>' + c.code + '</span><span class="ic">' + IC.practice + '</span></div>' +
+        '<h3>' + c.name + '<span class="mode-count">' + n + ' 题</span></h3>' +
+        '<p>' + c.desc + '</p>' +
+        '<div class="meta"><span>题库 ' + LISTS[c.t].length + '</span><span>本次 ' + n + ' 题</span><span>做完扫错题</span></div>' +
+        '<div class="go"><span>开始</span>' + IC.arrow + '</div></button>';
+    }).join('');
+
+    return '<div class="shell">' +
+      '<div class="bar"><div class="bar-l"><button class="back" data-act="home">' + IC.back + '首页</button><span class="page-title">刷题模式</span></div></div>' +
+      '<div class="section-h" style="margin-top:6px"><h2>选一类开始</h2><span>一次只刷一类，做完当场结算</span></div>' +
+      '<div class="modes four">' + cards + '</div>' +
+      '<div class="foot-note"><span>单选、判断各 10 题，材料、论述各 3 题。每次从题库里随机抽，题序也会打乱。</span></div>' +
+      '</div>';
+  }
+
+  /* ================= 错题再刷：选来源 ================= */
+  function viewWrongPick() {
+    var pc = bookCount(store.wrong.practice);
+    var ec = bookCount(store.wrong.exam);
+    return '<div class="shell">' +
+      '<div class="bar"><div class="bar-l"><button class="back" data-act="home">' + IC.back + '首页</button><span class="page-title">错题再刷</span></div></div>' +
+      '<div class="section-h" style="margin-top:6px"><h2>错题从哪来</h2><span>两本错题本分开记、分开刷</span></div>' +
+      '<div class="modes two">' +
+      '<button class="mode m1' + (pc ? '' : ' off') + '" data-act="redo-practice">' +
+      '<div class="mode-no"><span>01 / PRACTICE WRONG</span><span class="ic">' + IC.practice + '</span></div>' +
+      '<h3>刷题模式错题<span class="mode-count">' + pc + ' 题</span></h3>' +
+      '<p>用刷题的方式一题一题过：答完立刻判对错，做错的题会补到队尾再来一遍，一直做到全对为止。</p>' +
+      '<div class="meta"><span>' + pc + ' 题</span><span>即时判定</span><span>错了补到队尾</span></div>' +
+      '<div class="go"><span>' + (pc ? '开始回炉' : '这本还是空的') + '</span>' + IC.arrow + '</div></button>' +
+      '<button class="mode m2' + (ec ? '' : ' off') + '" data-act="redo-exam">' +
+      '<div class="mode-no"><span>02 / EXAM WRONG</span><span class="ic">' + IC.exam + '</span></div>' +
+      '<h3>考试模式错题<span class="mode-count">' + ec + ' 题</span></h3>' +
+      '<p>按考试标准重新组一张卷：20 单选、20 判断、2 材料、3 论述的配比，不够就有多少出多少，交卷统一判分。</p>' +
+      '<div class="meta"><span>' + ec + ' 题</span><span>交卷判分</span><span>错题回顾</span></div>' +
+      '<div class="go"><span>' + (ec ? '组卷重考' : '这本还是空的') + '</span>' + IC.arrow + '</div></button>' +
+      '</div>' +
+      '<div class="foot-note"><span>刷题时做错的进「刷题错题」，考试时做错的进「考试错题」，互不干扰。</span></div>' +
+      '</div>';
+  }
+
   /* ================= 刷题模式 ================= */
-  function startPractice() {
-    if (!practice.started) {
-      practice.started = true;
-      practice.type = 'all';
-      practice.queue = shuffle(LISTS.choice.concat(LISTS.judge, LISTS.material, LISTS.discuss));
-      practice.idx = 0;
-    }
+  function startPracticeType(t) {
+    var n = Math.min(PRACTICE_PLAN[t], LISTS[t].length);
+    var pool = shuffle(LISTS[t]).slice(0, n);
+    practice = blankPractice();
+    practice.type = t;
+    practice.mode = 'normal';
+    practice.queue = pool.map(function (k) { return newItem(k); });
+    practice.baseTotal = practice.queue.length;
     go('practice');
   }
 
-  function switchType(t) {
-    practice.type = t;
-    var pool = t === 'all'
-      ? LISTS.choice.concat(LISTS.judge, LISTS.material, LISTS.discuss)
-      : LISTS[t];
-    practice.queue = shuffle(pool);
-    practice.idx = 0;
-    practice.showPalette = false;
-    render();
+  function startSprint(keys) {
+    if (!keys.length) { go('redoEmpty'); return; }
+    practice = blankPractice();
+    practice.type = 'mix';
+    practice.mode = 'sprint';
+    practice.queue = keys.map(function (k) { return newItem(k); });
+    practice.baseTotal = practice.queue.length;
+    go('practice');
   }
 
-  function ansOf(key) {
-    var st = practice.answers[key];
+  function ansOf(it) {
+    var st = practice.answers[it.iid];
     if (!st) {
       var n = 1;
-      if (INDEX[key].type === 'material') n = INDEX[key].q.asks.length;
-      st = practice.answers[key] = { pick: null, texts: new Array(n).fill(''), graded: null, revealed: false, ok: null };
+      if (INDEX[it.key].type === 'material') n = INDEX[it.key].q.asks.length;
+      st = practice.answers[it.iid] = {
+        key: it.key, iid: it.iid, pick: null,
+        texts: new Array(n).fill(''), graded: null, revealed: false, ok: null
+      };
     }
     return st;
   }
 
-  function pStatus(key) {
-    var st = practice.answers[key];
+  function statusOf(st) {
     if (!st) return '';
     if (st.graded) return st.graded.ratio >= 0.6 ? 'right' : 'wrong';
     if (st.pick !== null && st.pick !== undefined) return st.ok ? 'right' : 'wrong';
@@ -203,34 +308,67 @@
     return '';
   }
 
-  function practiceDone() {
-    return practice.queue.filter(function (k) { return pStatus(k) === 'right' || pStatus(k) === 'wrong'; }).length;
+  function practiceAnswered() {
+    return practice.queue.filter(function (it) { return statusOf(practice.answers[it.iid]) !== ''; }).length;
   }
 
   function practiceRight() {
-    return practice.queue.filter(function (k) { return pStatus(k) === 'right'; }).length;
+    return practice.queue.filter(function (it) { return statusOf(practice.answers[it.iid]) === 'right'; }).length;
+  }
+
+  /* 去重后仍未做对的题（用于结算页与「刷错题」按钮） */
+  function practiceWrongKeys() {
+    var first = {}, ok = {};
+    practice.queue.forEach(function (it) {
+      var s = statusOf(practice.answers[it.iid]);
+      if (first[it.key] === undefined) first[it.key] = s;
+      if (s === 'right') ok[it.key] = 1;
+    });
+    return Object.keys(first).filter(function (k) { return !ok[k]; });
+  }
+
+  function practiceSolvedCount() {
+    var ok = {};
+    practice.queue.forEach(function (it) {
+      if (statusOf(practice.answers[it.iid]) === 'right') ok[it.key] = 1;
+    });
+    return Object.keys(ok).length;
+  }
+
+  /* 错题冲刺里做错的题补到队尾，之后再做一次 */
+  function pushRetry(it) {
+    if (practice.mode !== 'sprint') return;
+    practice.queue.push(newItem(it.key));
+  }
+
+  /* 全部答完 → 结算页 */
+  function maybeFinish() {
+    if (practice.finished) return;
+    if (!practice.queue.length) return;
+    if (practiceAnswered() < practice.queue.length) return;
+    practice.finished = true;
+    setTimeout(function () {
+      if (view === 'practice') go('celebrate');
+    }, 950);
   }
 
   function viewPractice() {
     if (!practice.queue.length) return '<div class="shell"><div class="empty"><h3>题库为空</h3></div></div>';
-    var key = practice.queue[practice.idx];
-    var it = INDEX[key];
-    var q = it.q;
-    var st = ansOf(key);
+    var it = practice.queue[practice.idx];
+    var st = ansOf(it);
     var total = practice.queue.length;
-    var done = practiceDone();
+    var done = practiceAnswered();
     var rate = done ? Math.round(practiceRight() / done * 100) : 0;
-
-    var tabs = [['all', '全部', TOTAL_Q], ['choice', '单选', LISTS.choice.length], ['judge', '判断', LISTS.judge.length], ['material', '材料', LISTS.material.length], ['discuss', '论述', LISTS.discuss.length]]
-      .map(function (t) {
-        return '<button class="tab' + (practice.type === t[0] ? ' on' : '') + '" data-act="tab" data-type="' + t[0] + '">' + t[1] + '<i>' + t[2] + '</i></button>';
-      }).join('');
+    var isSprint = practice.mode === 'sprint';
+    var title = isSprint ? '错题冲刺' : (TYPE_NAME[practice.type] || '刷题');
+    var pending = total - done;
 
     return '' +
       '<div class="shell narrow">' +
       '<div class="bar">' +
-      '<div class="bar-l"><button class="back" data-act="home">' + IC.back + '首页</button><span class="page-title">刷题模式</span></div>' +
-      '<div class="bar-r"><div class="tabs">' + tabs + '</div></div>' +
+      '<div class="bar-l"><button class="back" data-act="home">' + IC.back + '首页</button><span class="page-title">' + title + '</span>' +
+      (isSprint ? '<span class="sprint-tag">做错补到队尾</span>' : '') + '</div>' +
+      '<div class="bar-r"><button class="btn ghost sm" data-act="end-practice">结束本轮</button></div>' +
       '</div>' +
 
       '<div class="pbar"><i style="width:' + Math.round((practice.idx + 1) / total * 100) + '%"></i></div>' +
@@ -238,11 +376,11 @@
       '<span>第 <b>' + (practice.idx + 1) + '</b> / ' + total + ' 题</span>' +
       '<span>已作答 <b>' + done + '</b></span>' +
       '<span>正确率 <b>' + rate + '%</b></span>' +
-      '<span>错题本 <b>' + wrongCount() + '</b></span>' +
+      '<span>' + (isSprint ? '待清 <b>' : '错题本 <b>') + (isSprint ? pending : bookCount(store.wrong.practice)) + '</b></span>' +
       '</div>' +
 
       '<div style="height:14px"></div>' +
-      '<div class="qcard" id="qcard">' + qCardHtml(key, st, 'practice') + '</div>' +
+      '<div class="qcard" id="qcard">' + qCardHtml(it.key, st, 'practice') + '</div>' +
 
       '<div class="pfoot">' +
       '<button class="btn" data-act="prev"' + (practice.idx === 0 ? ' disabled' : '') + '>上一题</button>' +
@@ -259,12 +397,51 @@
   }
 
   function palettePanel() {
-    var items = practice.queue.map(function (k, i) {
-      var s = pStatus(k);
+    var items = practice.queue.map(function (it, i) {
+      var s = statusOf(practice.answers[it.iid]);
       return '<button class="pal ' + s + (i === practice.idx ? ' cur' : '') + '" data-act="goto" data-i="' + i + '">' + (i + 1) + '</button>';
     }).join('');
     return '<div class="side-card" style="margin-top:16px"><div class="side-h">答题卡 <span>' + practice.queue.length + ' 题</span></div><div class="palette">' + items + '</div>' +
       '<div class="legend"><span class="l1"><i></i>未做</span><span class="l2"><i></i>做对</span><span class="l3"><i></i>做错</span></div></div>';
+  }
+
+  /* ================= 结算页（庆祝） ================= */
+  function viewCelebrate() {
+    var total = practice.baseTotal || practice.queue.length;
+    var solved = practiceSolvedCount();
+    var wrongs = practiceWrongKeys();
+    var isSprint = practice.mode === 'sprint';
+    var allRight = wrongs.length === 0;
+    var rate = total ? Math.round(solved / total * 100) : 100;
+
+    var headline = allRight ? '全对了！' : '这一轮刷完了';
+    var sub = allRight
+      ? (isSprint ? '错题已经全部拿下，这几道可以放心了。' : total + ' 道题全对，手感正热。')
+      : '还有 ' + wrongs.length + ' 道没吃透，趁热再来一遍效果最好。';
+
+    return '<div class="shell narrow celebrate">' +
+      '<div class="confetti" id="confetti"></div>' +
+      '<div class="cel-box">' +
+      '<div class="cel-stamp ' + (allRight ? 'ok' : 'part') + '">' + (allRight ? IC.check : IC.redo) + '</div>' +
+      '<div class="eyebrow">Round Complete</div>' +
+      '<h2 class="cel-title">' + headline + '</h2>' +
+      '<p class="cel-sub">' + sub + '</p>' +
+
+      '<div class="cel-stats">' +
+      '<div class="rstat"><b>' + total + '</b><span>本轮题数</span></div>' +
+      '<div class="rstat"><b>' + solved + '</b><span>已做对</span></div>' +
+      '<div class="rstat"><b>' + wrongs.length + '</b><span>' + (allRight ? '剩余错题' : '待巩固') + '</span></div>' +
+      '<div class="rstat"><b>' + rate + '%</b><span>一次通过率</span></div>' +
+      '</div>' +
+
+      '<div class="cel-actions">' +
+      (allRight
+        ? '<button class="btn primary lg" data-act="home">回到主页</button>' +
+        '<button class="btn lg" data-act="again-round">再刷一组</button>'
+        : '<button class="btn primary lg" data-act="sprint-now">' + IC.redo + '把这几道错的再刷一遍（' + wrongs.length + '）</button>' +
+        '<button class="btn lg" data-act="home">回到主页</button>') +
+      '</div>' +
+      '</div></div>';
   }
 
   function matHtml(p) {
@@ -413,35 +590,39 @@
   }
 
   function gradeCurrent() {
-    var key = practice.queue[practice.idx];
-    var st = ansOf(key);
-    var it = INDEX[key];
-    if (it.type === 'material') {
-      var askFull = FULL.material / it.q.asks.length;
+    var it = practice.queue[practice.idx];
+    var st = ansOf(it);
+    var item = INDEX[it.key];
+    var q = item.q;
+    if (item.type === 'material') {
+      var askFull = FULL.material / q.asks.length;
       var sum = 0, parts = [];
-      it.q.asks.forEach(function (a, i) {
+      q.asks.forEach(function (a, i) {
         var r = S.scoreAnswer(st.texts[i] || '', a.points, a.bolds, askFull);
         parts.push(r); sum += r.score;
       });
       var sc = Math.round(sum * 2) / 2;
       st.graded = { score: sc, max: FULL.material, parts: parts, ratio: sc / FULL.material };
     } else {
-      var r2 = S.scoreAnswer(st.texts[0] || '', it.q.points, it.q.bolds, FULL.discuss);
+      var r2 = S.scoreAnswer(st.texts[0] || '', q.points, q.bolds, FULL.discuss);
       st.graded = { score: r2.score, max: FULL.discuss, parts: [r2], ratio: r2.ratio };
     }
-    markWrong(key, st.graded.ratio < 0.6);
+    var good = st.graded.ratio >= 0.6;
+    markWrong(it.key, !good, 'practice');
     st.revealed = true;
+    if (!good) pushRetry(it);
     render();
     var strip = $('.score-strip');
     if (strip) strip.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    maybeFinish();
   }
 
   /* ================= 选项交互 ================= */
   function pickChoice(k) {
-    var key = practice.queue[practice.idx];
-    var st = ansOf(key);
+    var it = practice.queue[practice.idx];
+    var st = ansOf(it);
     if (st.pick !== null && st.pick !== undefined) return;
-    var q = INDEX[key].q;
+    var q = INDEX[it.key].q;
     st.pick = k;
     st.ok = (k === q.answer);
     var card = $('#qcard');
@@ -467,15 +648,17 @@
       }
       updatePracticeChrome();
     }, good ? 60 : 260);
-    markWrong(key, !good);
+    markWrong(it.key, !good, 'practice');
+    if (!good) pushRetry(it);
     updatePracticeChrome();
+    maybeFinish();
   }
 
   function pickJudge(v) {
-    var key = practice.queue[practice.idx];
-    var st = ansOf(key);
+    var it = practice.queue[practice.idx];
+    var st = ansOf(it);
     if (st.pick !== null && st.pick !== undefined) return;
-    var q = INDEX[key].q;
+    var q = INDEX[it.key].q;
     st.pick = v;
     st.ok = (v === q.answer);
     var card = $('#qcard');
@@ -494,8 +677,10 @@
       }
       updatePracticeChrome();
     }, good ? 60 : 260);
-    markWrong(key, !good);
+    markWrong(it.key, !good, 'practice');
+    if (!good) pushRetry(it);
     updatePracticeChrome();
+    maybeFinish();
   }
 
   /* 考试模式下的选择：只标记，不判对错 */
@@ -550,45 +735,46 @@
   function updatePracticeChrome() {
     var stat = $('#pstat');
     if (!stat) return;
-    var done = practiceDone(), right = practiceRight();
-    stat.innerHTML = '<span>第 <b>' + (practice.idx + 1) + '</b> / ' + practice.queue.length + ' 题</span>' +
+    var done = practiceAnswered(), right = practiceRight();
+    var total = practice.queue.length;
+    var rate = done ? Math.round(right / done * 100) : 0;
+    var isSprint = practice.mode === 'sprint';
+    stat.innerHTML = '<span>第 <b>' + (practice.idx + 1) + '</b> / ' + total + ' 题</span>' +
       '<span>已作答 <b>' + done + '</b></span>' +
-      '<span>正确率 <b>' + (done ? Math.round(right / done * 100) : 0) + '%</b></span>' +
-      '<span>错题本 <b>' + wrongCount() + '</b></span>';
-    $$('.pal').forEach(function (el, i) {
-      var k = practice.queue[i];
-      if (!k) return;
-      el.className = 'pal ' + pStatus(k) + (i === practice.idx ? ' cur' : '');
-    });
+      '<span>正确率 <b>' + rate + '%</b></span>' +
+      '<span>' + (isSprint ? '待清 <b>' + (total - done) + '</b>' : '错题本 <b>' + bookCount(store.wrong.practice) + '</b>') + '</span>';
+
+    // 冲刺模式会把题追加到队尾，答题卡需要跟着变长
+    var palBox = $('.palette');
+    if (palBox) {
+      palBox.innerHTML = practice.queue.map(function (it, i) {
+        var s = statusOf(practice.answers[it.iid]);
+        return '<button class="pal ' + s + (i === practice.idx ? ' cur' : '') + '" data-act="goto" data-i="' + i + '">' + (i + 1) + '</button>';
+      }).join('');
+      var hd = $('.side-card .side-h span');
+      if (hd) hd.textContent = total + ' 题';
+    }
+    var bar = $('.pbar i');
+    if (bar) bar.style.width = Math.round((practice.idx + 1) / total * 100) + '%';
   }
 
   /* ================= 考试模式 ================= */
   function buildPaper(mode) {
     var items = [];
-    var pool;
-    if (mode === 'redo') {
-      ['choice', 'judge', 'material', 'discuss'].forEach(function (t) {
-        pool = shuffle(store.wrong[t]).slice(0, PLAN[t]);
-        pool.forEach(function (k) {
-          if (INDEX[k]) items.push({ key: k, type: t, full: FULL[t] });
-        });
+    var src = mode === 'redo' ? store.wrong.exam : null;
+    ['choice', 'judge', 'material', 'discuss'].forEach(function (t) {
+      var pool = shuffle(src ? src[t] : LISTS[t]).slice(0, PLAN[t]);
+      pool.forEach(function (k) {
+        if (INDEX[k]) items.push({ key: k, type: t, full: FULL[t] });
       });
-      items.sort(function (a, b) { return TYPE_ORDER[a.type] - TYPE_ORDER[b.type]; });
-    } else {
-      ['choice', 'judge', 'material', 'discuss'].forEach(function (t) {
-        pool = shuffle(LISTS[t]).slice(0, PLAN[t]);
-        pool.forEach(function (k) { items.push({ key: k, type: t, full: FULL[t] }); });
-      });
-    }
+    });
+    items.sort(function (a, b) { return TYPE_ORDER[a.type] - TYPE_ORDER[b.type]; });
     return items;
   }
 
   function startExam(mode) {
-    var items = mode === 'redo' ? null : buildPaper('exam');
-    if (mode === 'redo') {
-      items = buildPaper('redo');
-      if (!items.length) { go('redoEmpty'); return; }
-    }
+    var items = buildPaper(mode === 'redo' ? 'redo' : 'exam');
+    if (!items.length) { go('redoEmpty'); return; }
     exam = {
       mode: mode, items: items, answers: {}, start: Date.now(), submitted: false, result: null,
       max: items.reduce(function (a, it) { return a + it.full; }, 0),
@@ -771,9 +957,9 @@
 
       if (!right) {
         wrong.push(it.key);
-        markWrong(it.key, true);
+        markWrong(it.key, true, 'exam');
       } else {
-        markWrong(it.key, false);
+        markWrong(it.key, false, 'exam');
       }
     });
 
@@ -926,11 +1112,11 @@
       pointsHtml(q.points, r0.detail, true);
   }
 
-  /* ================= 错题再刷空状态 ================= */
+  /* ================= 错题本空状态 ================= */
   function viewRedoEmpty() {
     return '<div class="shell narrow"><div class="bar"><div class="bar-l"><button class="back" data-act="home">' + IC.back + '首页</button></div></div>' +
-      '<div class="empty"><div class="ic">' + IC.redo + '</div><h3>错题本还是空的</h3>' +
-      '<p>先去做一套题或刷几道题，做错的题会自动收进错题本，之后就能按考试标准重新组卷了。</p>' +
+      '<div class="empty"><div class="ic">' + IC.redo + '</div><h3>这本错题本还是空的</h3>' +
+      '<p>先去做几道题，做错的题会自动收进对应的错题本。刷题做错的进「刷题错题」，考试做错的进「考试错题」。</p>' +
       '<div class="actions"><button class="btn primary" data-act="start-practice">去刷题</button><button class="btn" data-act="start-exam">直接模考</button></div></div></div>';
   }
 
@@ -941,8 +1127,15 @@
       box.innerHTML = '<button class="tlink" data-act="start-practice">刷题</button>' +
         '<button class="tlink" data-act="start-exam">模考</button>' +
         '<button class="tlink" data-act="start-redo">错题本 ' + wrongCount() + '</button>';
-    } else if (view === 'practice') {
+    } else if (view === 'typePick') {
       box.innerHTML = '<button class="tlink" data-act="home">首页</button><button class="tlink on">刷题模式</button>';
+    } else if (view === 'wrongPick') {
+      box.innerHTML = '<button class="tlink" data-act="home">首页</button><button class="tlink on">错题再刷</button>';
+    } else if (view === 'practice') {
+      box.innerHTML = '<button class="tlink" data-act="home">首页</button><button class="tlink on">' +
+        (practice.mode === 'sprint' ? '错题冲刺' : '刷题模式') + '</button>';
+    } else if (view === 'celebrate') {
+      box.innerHTML = '<button class="tlink" data-act="home">首页</button><button class="tlink on">本轮结算</button>';
     } else if (view === 'exam') {
       box.innerHTML = '<button class="tlink" data-act="quit-exam">退出考试</button>';
     } else if (view === 'result') {
@@ -958,7 +1151,10 @@
     renderTop();
     var el = $('#view');
     if (view === 'home') el.innerHTML = viewHome();
+    else if (view === 'typePick') el.innerHTML = viewTypePick();
+    else if (view === 'wrongPick') el.innerHTML = viewWrongPick();
     else if (view === 'practice') el.innerHTML = viewPractice();
+    else if (view === 'celebrate') el.innerHTML = viewCelebrate();
     else if (view === 'exam') el.innerHTML = viewExam();
     else if (view === 'result') el.innerHTML = viewResult();
     else if (view === 'review') el.innerHTML = viewReview();
@@ -977,6 +1173,30 @@
         setTimeout(function () { ring.style.strokeDashoffset = ring.getAttribute('data-off'); }, 60);
       }
     }
+    if (view === 'celebrate') paintConfetti();
+  }
+
+  /* 结算页的纸屑 */
+  function paintConfetti() {
+    var box = document.getElementById('confetti');
+    if (!box) return;
+    var colors = ['#b4232a', '#16324f', '#b08a2e', '#1f7a53', '#d24a45', '#5b7d9e', '#d8bb72'];
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 64; i++) {
+      var s = document.createElement('i');
+      var w = 5 + Math.random() * 6;
+      s.style.left = (Math.random() * 100).toFixed(2) + '%';
+      s.style.width = w.toFixed(1) + 'px';
+      s.style.height = (w * (0.5 + Math.random())).toFixed(1) + 'px';
+      s.style.background = colors[Math.floor(Math.random() * colors.length)];
+      s.style.animationDuration = (1.6 + Math.random() * 1.6).toFixed(2) + 's';
+      s.style.animationDelay = (Math.random() * 0.9).toFixed(2) + 's';
+      s.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
+      s.style.transform = 'rotate(' + Math.floor(Math.random() * 360) + 'deg)';
+      frag.appendChild(s);
+    }
+    box.innerHTML = '';
+    box.appendChild(frag);
   }
 
   /* ================= 弹窗 / toast ================= */
@@ -1014,17 +1234,61 @@
         go('home'); break;
 
       case 'start-practice':
-        startPractice(); break;
+        go('typePick'); break;
+
+      case 'pick-type':
+        startPracticeType(el.getAttribute('data-type')); break;
 
       case 'start-exam':
         startExam('exam'); break;
 
       case 'start-redo':
         if (!wrongCount()) { toast('错题本还是空的，先做几道题吧'); go('redoEmpty'); break; }
-        startExam('redo'); break;
+        go('wrongPick'); break;
 
-      case 'tab':
-        switchType(el.getAttribute('data-type')); break;
+      case 'redo-practice': {
+        var wp = [];
+        TYPES.forEach(function (t) { wp = wp.concat(store.wrong.practice[t]); });
+        if (!wp.length) { toast('刷题错题本还是空的'); go('wrongPick'); break; }
+        startSprint(shuffle(wp));
+        break;
+      }
+
+      case 'redo-exam':
+        if (!bookCount(store.wrong.exam)) { toast('考试错题本还是空的'); go('wrongPick'); break; }
+        startExam('redo');
+        break;
+
+      case 'sprint-now': {
+        var wk = practiceWrongKeys();
+        if (!wk.length) { toast('这一轮已经没有错题了'); break; }
+        startSprint(wk);
+        break;
+      }
+
+      case 'again-round': {
+        if (practice.mode === 'sprint' || !practice.type || practice.type === 'mix') {
+          var pool = [];
+          TYPES.forEach(function (t) { pool = pool.concat(store.wrong.practice[t]); });
+          if (pool.length) startSprint(shuffle(pool));
+          else { toast('错题本清空了，回首页再刷一组吧'); go('home'); }
+        } else {
+          startPracticeType(practice.type);
+        }
+        break;
+      }
+
+      case 'end-practice':
+        modal('结束本轮', '<p>没答完的题不会计入成绩，已答过的错题仍会保留在错题本里。确定结束吗？</p>', [
+          { text: '继续做题', cls: 'btn', act: 'close-modal' },
+          { text: '结束本轮', cls: 'btn red', act: 'do-end-practice' },
+        ]);
+        break;
+
+      case 'do-end-practice':
+        closeModal();
+        go(practiceAnswered() > 0 ? 'celebrate' : 'home');
+        break;
 
       case 'pick': {
         var pk = el.getAttribute('data-key');
@@ -1042,9 +1306,9 @@
       }
 
       case 'reveal': {
-        var key = practice.queue[practice.idx];
-        if (!key) break;
-        var st = ansOf(key);
+        var cur = practice.queue[practice.idx];
+        if (!cur) break;
+        var st = ansOf(cur);
         st.revealed = !st.revealed;
         render(); break;
       }
@@ -1139,9 +1403,9 @@
         break;
 
       case 'do-clear':
-        store = { wrong: { choice: [], judge: [], material: [], discuss: [] }, best: 0, rounds: 0 };
+        store = { wrong: emptyWrong(), best: 0, rounds: 0 };
         saveStore();
-        practice = { type: 'all', queue: [], idx: 0, answers: {}, reveal: {}, showPalette: false, started: false };
+        practice = blankPractice();
         closeModal();
         render();
         toast('记录已清空');
@@ -1161,8 +1425,11 @@
     ta.style.height = Math.min(520, ta.scrollHeight + 2) + 'px';
 
     if (view === 'practice') {
-      var st = practice.answers[key];
-      if (st) { st.texts[i] = ta.value; updatePracticeChrome(); }
+      var cit = practice.queue[practice.idx];
+      if (cit && cit.key === key) {
+        var st = practice.answers[cit.iid];
+        if (st) { st.texts[i] = ta.value; updatePracticeChrome(); }
+      }
     } else if (view === 'exam' && exam) {
       var a = exam.answers[key];
       if (a) {
@@ -1188,9 +1455,9 @@
     var k = e.key.toUpperCase();
     if (k === 'ARROWLEFT') { if (practice.idx > 0) { practice.idx--; render(); window.scrollTo(0, 0); } return; }
     if (k === 'ARROWRIGHT') { if (practice.idx < practice.queue.length - 1) { practice.idx++; render(); window.scrollTo(0, 0); } return; }
-    var key = practice.queue[practice.idx];
-    if (!key) return;
-    var it = INDEX[key];
+    var cur = practice.queue[practice.idx];
+    if (!cur) return;
+    var it = INDEX[cur.key];
     if (it.type === 'choice' && /^[ABCD]$/.test(k)) {
       e.preventDefault();
       pickChoice(k);
@@ -1202,5 +1469,5 @@
 
   /* ================= 启动 ================= */
   render();
-  window.MT_APP = { go: go, startExam: startExam, startPractice: startPractice };
+  window.MT_APP = { go: go, startExam: startExam, startPracticeType: startPracticeType, startSprint: startSprint };
 })();
